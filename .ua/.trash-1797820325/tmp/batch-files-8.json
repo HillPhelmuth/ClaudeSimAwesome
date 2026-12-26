@@ -1,0 +1,26 @@
+[
+ {
+  "path": "awesome-fantasy-town-simulator/README.md",
+  "language": "markdown",
+  "sizeLines": 118,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/index.html",
+  "language": "html",
+  "sizeLines": 19,
+  "fileCategory": "markup"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/package.json",
+  "language": "json",
+  "sizeLines": 32,
+  "fileCategory": "config"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/tsconfig.json",
+  "language": "json",
+  "sizeLines": 19,
+  "fileCategory": "config"
+ }
+]

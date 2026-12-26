@@ -1,0 +1,13 @@
+{
+ "batchImportData": {
+  "awesome-fighter/docs/01-vision-and-pillars.md": [],
+  "awesome-fighter/docs/02-core-combat.md": [],
+  "awesome-fighter/docs/03-roster.md": [],
+  "awesome-fighter/docs/04-tech-and-netcode.md": [],
+  "awesome-fighter/docs/05-training-and-learning.md": [],
+  "awesome-fighter/docs/06-presentation-and-modes.md": [],
+  "awesome-fighter/docs/07-roadmap.md": []
+ },
+ "neighborMap": {},
+ "semanticContext": null
+}

@@ -1,0 +1,2947 @@
+{
+ "nodes": [
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "summary": "Static building catalogue for the town simulator: costs, production recipes, workers, coverage, town tiers and house upgrade levels.",
+   "tags": [
+    "data-model",
+    "game-content",
+    "configuration",
+    "buildings"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/goods.ts",
+   "summary": "Defines the tradeable goods (food, materials, luxuries) with prices and the list of food good IDs.",
+   "tags": [
+    "data-model",
+    "game-content",
+    "economy"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/magic.ts",
+   "summary": "Content tables for magic schools, castable spells and the research tech tree, including people-specific affinities.",
+   "tags": [
+    "data-model",
+    "game-content",
+    "magic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "summary": "Defines the playable fantasy peoples with their traits, preferences, modifiers and appearance data.",
+   "tags": [
+    "data-model",
+    "game-content",
+    "peoples"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/politics.ts",
+   "summary": "Content definitions for council factions and enactable town laws with their effects.",
+   "tags": [
+    "data-model",
+    "game-content",
+    "politics"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/units.ts",
+   "summary": "Defines military unit stats, hero classes and monster lair kinds used by combat and questing.",
+   "tags": [
+    "data-model",
+    "game-content",
+    "combat"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/game/client.ts",
+   "summary": "Main-thread wrapper around the simulation Web Worker that posts commands and dispatches typed worker messages to listeners.",
+   "tags": [
+    "service",
+    "web-worker",
+    "messaging"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/game/client.ts:GameClient",
+   "summary": "Wraps the simulation worker, sending typed commands and routing incoming messages to handlers.",
+   "tags": [
+    "class",
+    "core",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/game/game.ts",
+   "summary": "Central main-thread game controller singleton: boots the renderer, owns the worker client, handles menus, saves, input tools, placement and per-frame view updates.",
+   "tags": [
+    "entry-point",
+    "singleton",
+    "controller",
+    "input-handling",
+    "rendering"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/game/game.ts:randomSeed",
+   "summary": "Generates a random seed string for new games.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/game/game.ts:Game",
+   "summary": "Main game controller class managing worker lifecycle, views, menus, saves, player tools and frame updates.",
+   "tags": [
+    "class",
+    "core",
+    "implementation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/game/saves.ts",
+   "summary": "IndexedDB-backed save slot persistence with compressed serialization and import/export of save files.",
+   "tags": [
+    "persistence",
+    "utility",
+    "indexeddb",
+    "serialization"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/game/saves.ts:saveGame",
+   "summary": "Compresses and stores a game state into an IndexedDB save slot.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/game/saves.ts:loadGame",
+   "summary": "Loads and decompresses a saved game state from IndexedDB.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/game/saves.ts:listSaves",
+   "summary": "Lists metadata for all saved game slots.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/game/saves.ts:deleteSave",
+   "summary": "Deletes a save slot from IndexedDB.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/game/saves.ts:exportSave",
+   "summary": "Exports a save slot as a downloadable compressed blob.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/game/saves.ts:importSave",
+   "summary": "Imports a save file blob into a slot.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/game/store.ts",
+   "summary": "Lightweight observable store holding UI state from worker snapshots, plus a React useStore hook built on useSyncExternalStore.",
+   "tags": [
+    "state-management",
+    "hook",
+    "store"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/game/store.ts:createStore",
+   "summary": "Creates a minimal subscribe/set/get observable store.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "summary": "React hook subscribing a component to the UI store.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/main.tsx",
+   "summary": "Browser entry point that mounts the React UI overlay and boots the game on the canvas.",
+   "tags": [
+    "entry-point",
+    "bootstrap",
+    "react"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "summary": "Type definitions for messages exchanged between the main thread and the simulation worker, plus snapshot buffer stride constants.",
+   "tags": [
+    "type-definition",
+    "protocol",
+    "messaging",
+    "web-worker"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+   "summary": "Simple AI policy that automatically places buildings and roads, used by headless runs and determinism tests.",
+   "tags": [
+    "ai",
+    "simulation",
+    "testing-support"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/autoplay.ts:autoPlay",
+   "summary": "Picks and places buildings and roads automatically to grow the town.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "summary": "Citizen agent simulation: movement, daily decisions, socializing, marriage, notable marking and job assignment.",
+   "tags": [
+    "simulation",
+    "agents",
+    "ai",
+    "social"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:citizensTick",
+   "summary": "Per-tick update moving and progressing all citizens.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:move",
+   "summary": "Advances a citizen along its path.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:arrive",
+   "summary": "Handles a citizen reaching its destination.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo",
+   "summary": "Routes a citizen to a building via the pathfinder.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTile",
+   "summary": "Routes a citizen to a specific tile.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:wander",
+   "summary": "Helper wander in citizens.ts.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:leaveTown",
+   "summary": "Makes a citizen walk to the edge and leave town.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:decide",
+   "summary": "Chooses a citizen next activity based on time, needs and job.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:citizensDaily",
+   "summary": "Daily citizen aging, births, deaths and needs updates.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:socialize",
+   "summary": "Forms relationships between citizens.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:adjust",
+   "summary": "Adjusts relationship opinion between two citizens.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:marry",
+   "summary": "Marries two citizens and sets up a household.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:markNotables",
+   "summary": "Flags notable citizens for the chronicle.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:assignJobs",
+   "summary": "Assigns unemployed citizens to buildings with open jobs.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:ticksToday",
+   "summary": "Returns ticks elapsed in current day.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "summary": "Combat simulation covering raids, dragon attacks, unit targeting, militia mobilization, deaths and building damage or fire.",
+   "tags": [
+    "simulation",
+    "combat",
+    "ai"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:spawnUnit",
+   "summary": "Creates a combat unit.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:startRaid",
+   "summary": "Spawns a raiding party attacking the town.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:dragonAttack",
+   "summary": "Triggers a dragon attack on the town.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:combatTick",
+   "summary": "Per-tick combat update: movement, targeting, attacks and resolution.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:pickTarget",
+   "summary": "Selects the nearest valid target for a unit.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:mobilize",
+   "summary": "Mobilizes garrison defenders when enemies appear.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:musterMilitia",
+   "summary": "Drafts citizens into militia.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:demobilize",
+   "summary": "Returns defenders to normal life after combat.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:onDeath",
+   "summary": "Handles unit death consequences.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:damageBuilding",
+   "summary": "Applies damage to a building.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:destroyBuilding",
+   "summary": "Destroys a building and cleans up.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:burn",
+   "summary": "Spreads and resolves building fires.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/commands.ts",
+   "summary": "Dispatches player commands from the UI to the appropriate simulation subsystems (build, research, cast, laws, diplomacy, heroes).",
+   "tags": [
+    "command-handler",
+    "simulation",
+    "api-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "summary": "Switch over player command types that invokes the matching simulation action.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "summary": "Town economy simulation: production, construction, feeding, housing needs and upgrades, happiness, money and immigration.",
+   "tags": [
+    "simulation",
+    "economy",
+    "game-logic"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:productionMultiplier",
+   "summary": "Computes a building production multiplier from workers, modifiers and laws.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:resourceFactor",
+   "summary": "Computes resource availability factor for extractive buildings.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyTick",
+   "summary": "Per-tick production and construction progress.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:fellTree",
+   "summary": "Removes a tree tile and yields wood.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:completeConstruction",
+   "summary": "Finishes a construction site into a building.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyDaily",
+   "summary": "Daily economic update orchestrating feeding, housing, money and immigration.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:feed",
+   "summary": "Distributes food to households.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:houseNeeds",
+   "summary": "Evaluates which needs a house satisfies.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:nextLevelMissing",
+   "summary": "Reports what a house lacks for its next level.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:housing",
+   "summary": "Upgrades or downgrades houses based on needs.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:happiness",
+   "summary": "Recomputes citizen happiness.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:money",
+   "summary": "Collects taxes and pays upkeep.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:immigration",
+   "summary": "Spawns immigrant families based on attractiveness.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:randomEdge",
+   "summary": "Picks a random walkable map-edge tile.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:forestry",
+   "summary": "Regrows trees over time.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+   "summary": "Storyteller event system with a table of narrative events, each having weight, setup and resolve logic, plus daily event scheduling.",
+   "tags": [
+    "simulation",
+    "events",
+    "narrative",
+    "game-logic"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/events.ts:findFeud",
+   "summary": "Finds a pair of feuding citizens for events.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/events.ts:storytellerDaily",
+   "summary": "Daily scheduler that picks and triggers weighted storyteller events.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/events.ts:resolveEvent",
+   "summary": "Applies the chosen option of a pending event.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "summary": "Hero party simulation: arrivals, departures, quest generation and assignment, quest resolution, rewards and leveling.",
+   "tags": [
+    "simulation",
+    "heroes",
+    "quests"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:heroesDaily",
+   "summary": "Daily hero party arrivals, departures and quest updates.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyArrives",
+   "summary": "Creates a hero party arriving in town.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyLeaves",
+   "summary": "Removes a departing hero party.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:refreshQuests",
+   "summary": "Generates available quests from realm sites.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:assignQuest",
+   "summary": "Sends a hero party on a quest.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyPower",
+   "summary": "Computes combined party strength.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:resolveQuest",
+   "summary": "Resolves quest outcomes, casualties and rewards.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:ruinReward",
+   "summary": "Generates loot from explored ruins.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:levelUp",
+   "summary": "Levels up a hero.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+   "summary": "Magic and research simulation: research eligibility, daily knowledge accrual and spell casting effects.",
+   "tags": [
+    "simulation",
+    "magic",
+    "research"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:canResearch",
+   "summary": "Checks whether a tech can be researched.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:magicDaily",
+   "summary": "Daily knowledge accrual and research progress.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:magicTick",
+   "summary": "Per-tick magic effects update.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:castSpell",
+   "summary": "Casts a spell applying its effects to the town or realm.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/pathfind.ts",
+   "summary": "A* grid pathfinder over the town tiles with a binary heap, respecting roads and building walkability.",
+   "tags": [
+    "algorithm",
+    "pathfinding",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/sim/pathfind.ts:Pathfinder",
+   "summary": "A* pathfinder over the town grid with heap-based open set and cached walkability.",
+   "tags": [
+    "class",
+    "core",
+    "implementation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+   "summary": "Council politics: faction support calculation, daily political drift and law changes.",
+   "tags": [
+    "simulation",
+    "politics",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:councilSupport",
+   "summary": "Computes council support for a faction.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:politicsDaily",
+   "summary": "Daily faction approval drift and political effects.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:changeLaw",
+   "summary": "Enacts or repeals a law.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "summary": "Realm-level simulation of rival towns, diplomacy, wars, marches, monster lairs and trade on the hex map.",
+   "tags": [
+    "simulation",
+    "diplomacy",
+    "ai",
+    "realm"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:hexDist",
+   "summary": "Hex distance helper.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalSite",
+   "summary": "Looks up a rival home site.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:playerStrength",
+   "summary": "Estimates player military strength.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+   "summary": "Adjusts rival opinion of the player.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:realmDaily",
+   "summary": "Daily realm update for rivals, lairs and trade.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalAI",
+   "summary": "Rival town decision making.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:declareWar",
+   "summary": "Declares war between player and a rival.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:makePeace",
+   "summary": "Ends a war with a rival.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:marchOn",
+   "summary": "Resolves an army march against a town.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:lairs",
+   "summary": "Spawns and grows monster lairs.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:trade",
+   "summary": "Executes caravan trade with rivals.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "summary": "Core deterministic simulation class owning game state, the fixed tick loop, daily/seasonal cycles, buildings, citizens, stocks and serialization.",
+   "tags": [
+    "simulation",
+    "core",
+    "game-state",
+    "deterministic"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/sim/sim.ts:Sim",
+   "summary": "Core simulation class owning state, RNG, tick/daily/seasonal cycles, buildings, citizens, stock and serialization.",
+   "tags": [
+    "class",
+    "core",
+    "implementation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+   "summary": "Builds compact snapshot payloads (typed agent/unit buffers, building views, UI state, inspect views) sent from the worker to the main thread.",
+   "tags": [
+    "serialization",
+    "snapshot",
+    "web-worker"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:agentBuffer",
+   "summary": "Packs citizen positions into a transferable typed array.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:unitBuffer",
+   "summary": "Packs unit positions into a typed array.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:buildingViews",
+   "summary": "Builds the building view list.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:uiState",
+   "summary": "Builds the UI state snapshot.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:inspectView",
+   "summary": "Builds detailed inspect data for a building or citizen.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/types.ts",
+   "summary": "Core type definitions and time constants for the simulation state: tiles, buildings, citizens, units, realm, heroes and events.",
+   "tags": [
+    "type-definition",
+    "data-model",
+    "constants"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/worker.ts",
+   "summary": "Web Worker host that owns the Sim, runs the fixed-step tick loop, handles incoming messages and posts snapshots.",
+   "tags": [
+    "web-worker",
+    "entry-point",
+    "game-loop"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:flush",
+   "summary": "Posts dirty snapshot data.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:frame",
+   "summary": "Posts per-frame agent and unit buffers.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:loop",
+   "summary": "Fixed-step simulation loop.",
+   "tags": [
+    "function",
+    "logic",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/ui/App.tsx",
+   "summary": "Root React component that switches between menus, setup, HUD and side panels based on store state.",
+   "tags": [
+    "component",
+    "react",
+    "entry-point"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/App.tsx:Panels",
+   "summary": "Renders the active side panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/App.tsx:App",
+   "summary": "Root component routing to screens.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+   "summary": "In-game HUD React components: resource top bar, build toolbar and panel, inspector, notifications, event cards, reports and toasts.",
+   "tags": [
+    "component",
+    "react",
+    "ui",
+    "hud"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:TopBar",
+   "summary": "Top resource and date bar.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Toolbar",
+   "summary": "Build tool toolbar.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:BuildPanel",
+   "summary": "Building selection panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Inspector",
+   "summary": "Inspection panel for selections.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:EventCard",
+   "summary": "Pending event choice card.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Report",
+   "summary": "Seasonal report panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Cursor",
+   "summary": "Cursor tooltip.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Toast",
+   "summary": "Toast notification.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:HUD",
+   "summary": "Composes all HUD components.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "summary": "React menu screens: boot, main menu, save list, new-game setup, loading, in-game menu and end screen.",
+   "tags": [
+    "component",
+    "react",
+    "ui",
+    "menus"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:dateText",
+   "summary": "Formats game date text.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Boot",
+   "summary": "Boot screen.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:MainMenu",
+   "summary": "Main menu screen.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:SaveList",
+   "summary": "Save slot list.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Setup",
+   "summary": "New game setup screen.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Loading",
+   "summary": "Loading screen.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:GameMenu",
+   "summary": "In-game pause menu.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:EndScreen",
+   "summary": "Game over screen.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "summary": "Side panel React components for realm, heroes, magic, council, economy, chronicle and help.",
+   "tags": [
+    "component",
+    "react",
+    "ui",
+    "panels"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:RivalCard",
+   "summary": "Rival town card.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:SiteCard",
+   "summary": "Realm site card.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:RealmPanel",
+   "summary": "Realm panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:HeroesPanel",
+   "summary": "Heroes panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:MagicPanel",
+   "summary": "Magic panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:CouncilPanel",
+   "summary": "Council panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:Spark",
+   "summary": "Sparkline chart.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:EconomyPanel",
+   "summary": "Economy panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:ChroniclePanel",
+   "summary": "Chronicle panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:HelpPanel",
+   "summary": "Help panel.",
+   "tags": [
+    "function",
+    "component",
+    "implementation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/tests/determinism.test.ts",
+   "summary": "Vitest suite verifying RNG and that seeded simulations produce identical state hashes, including across save/load.",
+   "tags": [
+    "test",
+    "determinism",
+    "simulation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/tools/headless.ts",
+   "summary": "Node CLI that runs a seeded simulation headlessly with autoplay and prints chronicle and balance statistics.",
+   "tags": [
+    "tool",
+    "cli",
+    "simulation",
+    "benchmark"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/client.ts",
+   "target": "class:awesome-fantasy-town-simulator/src/game/client.ts:GameClient",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/game.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/game/game.ts:randomSeed",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/saves.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/game/saves.ts:saveGame",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/saves.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/game/saves.ts:loadGame",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/saves.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/game/saves.ts:listSaves",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/saves.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/game/saves.ts:deleteSave",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/saves.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/game/saves.ts:exportSave",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/saves.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/game/saves.ts:importSave",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/store.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/autoplay.ts:autoPlay",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:citizensTick",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:leaveTown",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:citizensDaily",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:assignJobs",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:ticksToday",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:spawnUnit",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:startRaid",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:dragonAttack",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:combatTick",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:damageBuilding",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:destroyBuilding",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/commands.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:productionMultiplier",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyTick",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyDaily",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:houseNeeds",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:nextLevelMissing",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:randomEdge",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/events.ts:storytellerDaily",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/events.ts:resolveEvent",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:heroesDaily",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyArrives",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:assignQuest",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:canResearch",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:magicDaily",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:magicTick",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:castSpell",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/pathfind.ts",
+   "target": "class:awesome-fantasy-town-simulator/src/sim/pathfind.ts:Pathfinder",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:councilSupport",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:politicsDaily",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:changeLaw",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:hexDist",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalSite",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:playerStrength",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:realmDaily",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:declareWar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:makePeace",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:marchOn",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "target": "class:awesome-fantasy-town-simulator/src/sim/sim.ts:Sim",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:agentBuffer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:unitBuffer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:buildingViews",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:uiState",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/App.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/App.tsx:App",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Cursor",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Toast",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:HUD",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:dateText",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Boot",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:MainMenu",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:SaveList",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Setup",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Loading",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:GameMenu",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:EndScreen",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:RealmPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:HeroesPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:MagicPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:CouncilPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:EconomyPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:ChroniclePanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:HelpPanel",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:citizensTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:move",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:citizensTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:decide",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:move",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:arrive",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:arrive",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:arrive",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:wander",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTile",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:leaveTown",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTile",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:decide",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:leaveTown",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:decide",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:wander",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:decide",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:citizensDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:socialize",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:citizensDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:markNotables",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:startRaid",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:randomEdge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:startRaid",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:spawnUnit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:dragonAttack",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:spawnUnit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:combatTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:mobilize",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:combatTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:demobilize",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:combatTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:pickTarget",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:combatTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:damageBuilding",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:combatTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:onDeath",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:combatTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:burn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:mobilize",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:musterMilitia",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:mobilize",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:spawnUnit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:musterMilitia",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:spawnUnit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:damageBuilding",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:destroyBuilding",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:burn",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:destroyBuilding",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:canResearch",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:changeLaw",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:assignQuest",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyArrives",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:declareWar",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:makePeace",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/commands.ts:handleCommand",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:marchOn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:completeConstruction",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:resourceFactor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:productionMultiplier",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:fellTree",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyTick",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:feed",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:housing",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:happiness",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:money",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:immigration",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:forestry",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:economyDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:assignJobs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:nextLevelMissing",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:houseNeeds",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:housing",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:houseNeeds",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:happiness",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:houseNeeds",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:immigration",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:randomEdge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:immigration",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/events.ts:storytellerDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/events.ts:resolveEvent",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:heroesDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyArrives",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:heroesDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:refreshQuests",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:heroesDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:resolveQuest",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:heroesDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyLeaves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyArrives",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:randomEdge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyArrives",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:refreshQuests",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:hexDist",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:resolveQuest",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyPower",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:resolveQuest",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:levelUp",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:resolveQuest",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:ruinReward",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:resolveQuest",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:randomEdge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:resolveQuest",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:castSpell",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:spawnUnit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:castSpell",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:castSpell",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:damageBuilding",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:changeLaw",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:councilSupport",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:realmDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalAI",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:realmDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:hexDist",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:realmDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalSite",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:realmDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:lairs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:realmDaily",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:trade",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalAI",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:playerStrength",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalAI",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:hexDist",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalAI",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalSite",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalAI",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalAI",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:startRaid",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalAI",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:declareWar",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:declareWar",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:makePeace",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:marchOn",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:declareWar",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:marchOn",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:lairs",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:hexDist",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:lairs",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:dragonAttack",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:lairs",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/combat.ts:startRaid",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:trade",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:uiState",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:councilSupport",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:uiState",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:inspectView",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:inspectView",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:productionMultiplier",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:inspectView",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:nextLevelMissing",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:flush",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:buildingViews",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:flush",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:uiState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:frame",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:agentBuffer",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:frame",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:unitBuffer",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:loop",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:flush",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:loop",
+   "target": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:frame",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/App.tsx:Panels",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/App.tsx:App",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:TopBar",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:dateText",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Toolbar",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:BuildPanel",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:EventCard",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:EventCard",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:dateText",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Report",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Cursor",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Toast",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:HUD",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Boot",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:MainMenu",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Setup",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Loading",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:GameMenu",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:EndScreen",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:EndScreen",
+   "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:dateText",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:RealmPanel",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:ChroniclePanel",
+   "target": "function:awesome-fantasy-town-simulator/src/game/store.ts:useStore",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "target": "file:awesome-fantasy-town-simulator/tests/determinism.test.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+   "target": "file:awesome-fantasy-town-simulator/tests/determinism.test.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/game/client.ts",
+   "target": "file:awesome-fantasy-town-simulator/src/sim/worker.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

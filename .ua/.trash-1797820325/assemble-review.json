@@ -1,0 +1,15 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 3,
+  "edgesRestored": 8,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "analysis-failures runId matches analysis-run; 0 failed files, 188 completed.",
+    "Fixed section only contained 3 dropped tested_by edges; no ID/complexity normalization was needed.",
+    "Restored orbit/ring/line: they are real top-level exports in awesome-shooter/src/levels/builder.js (lines 93-99), not inner functions of createBuilder; added 3 function nodes, 3 contains edges, and the 5 dropped calls edges.",
+    "All importMap relationships already present as imports edges (434 recovered by merge script); no cross-batch gaps.",
+    "Final graph: 617 nodes, 1397 edges; 0 dangling edges, all types and complexity values valid."
+  ]
+}

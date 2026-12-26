@@ -1,0 +1,110 @@
+[
+ {
+  "path": "awesome-shooter/src/levels/l4_spindle.js",
+  "language": "javascript",
+  "sizeLines": 180,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/levels/l5_heart.js",
+  "language": "javascript",
+  "sizeLines": 177,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/levels/validate.js",
+  "language": "javascript",
+  "sizeLines": 144,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/main.jsx",
+  "language": "javascript",
+  "sizeLines": 5,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/render/effects.js",
+  "language": "javascript",
+  "sizeLines": 249,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/render/enemyModels.js",
+  "language": "javascript",
+  "sizeLines": 219,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/render/hud.js",
+  "language": "javascript",
+  "sizeLines": 316,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/render/levelMesh.js",
+  "language": "javascript",
+  "sizeLines": 125,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/render/post.js",
+  "language": "javascript",
+  "sizeLines": 36,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/render/textures.js",
+  "language": "javascript",
+  "sizeLines": 78,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/render/toon.js",
+  "language": "javascript",
+  "sizeLines": 44,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/render/viewmodel.js",
+  "language": "javascript",
+  "sizeLines": 161,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/ui/App.jsx",
+  "language": "javascript",
+  "sizeLines": 282,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/ui/save.js",
+  "language": "javascript",
+  "sizeLines": 9,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/tests/collision.test.js",
+  "language": "javascript",
+  "sizeLines": 62,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/tests/levels.test.js",
+  "language": "javascript",
+  "sizeLines": 34,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/tests/movement.test.js",
+  "language": "javascript",
+  "sizeLines": 65,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/tests/nav.test.js",
+  "language": "javascript",
+  "sizeLines": 51,
+  "fileCategory": "code"
+ }
+]

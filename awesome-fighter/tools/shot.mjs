@@ -1,0 +1,15 @@
+// Drives the page in installed Chrome with the real GPU. Usage: node tools/shot.mjs <script.mjs> [url]
+import { chromium } from 'playwright-core'
+import fs from 'node:fs'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+const script = await import(pathToFileURL(path.resolve(process.argv[2])).href), url = process.argv[3] ?? 'http://localhost:5220/'
+fs.mkdirSync('.shots', { recursive: true })
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] })
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } }), logs = []
+page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) logs.push(`[${m.type()}] ${m.text()}`.slice(0, 1500)) })
+let fail; const failed = new Promise((_, no) => { fail = no }); failed.catch(() => {})
+page.on('pageerror', (e) => { logs.push(`[pageerror] ${e.name} ${e.message} ${e.stack}`.slice(0, 1500)); fail(new Error('page error')) })
+const shot = (n) => page.screenshot({ path: `.shots/${n}.png` })
+try { await page.goto(url + (script.query ?? '')); await Promise.race([failed, script.default({ page, browser, shot, wait: (ms) => page.waitForTimeout(ms) })]) } catch (e) { console.log('SCRIPT', String(e).slice(0, 1500)) }
+console.log([...new Set(logs)].slice(0, 12).join('\n') || 'no console errors'); await browser.close()

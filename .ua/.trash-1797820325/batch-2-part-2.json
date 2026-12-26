@@ -1,0 +1,1408 @@
+{
+  "nodes": [
+    {
+      "id": "function:awesome-fighter/src/game/sim/input.js:seq",
+      "type": "function",
+      "name": "seq",
+      "filePath": "awesome-fighter/src/game/sim/input.js",
+      "lineRange": [
+        54,
+        66
+      ],
+      "summary": "Matches a directional sequence against the input history within a frame window, backing motion detection.",
+      "tags": [
+        "motion-detection",
+        "input"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/src/game/sim/mechanics.js",
+      "type": "file",
+      "name": "mechanics.js",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "summary": "Per-fighter unique mechanics layer: damage/speed/armor modifiers, rhythm and stance systems, move hooks, and stage objects such as lanterns, crows and the Pinch claw.",
+      "tags": [
+        "game-logic",
+        "mechanics",
+        "simulation",
+        "hooks"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:moveFor",
+      "type": "function",
+      "name": "moveFor",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        16,
+        20
+      ],
+      "summary": "Resolves a move definition for a fighter, accounting for stance variants.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:initMech",
+      "type": "function",
+      "name": "initMech",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        22,
+        30
+      ],
+      "summary": "Initializes fighter-specific mechanic state at round start.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:dmgMul",
+      "type": "function",
+      "name": "dmgMul",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        33,
+        37
+      ],
+      "summary": "Computes the damage multiplier from fighter mechanics.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:speedMul",
+      "type": "function",
+      "name": "speedMul",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        38,
+        41
+      ],
+      "summary": "Computes the movement/animation speed multiplier from fighter mechanics.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:extraArmor",
+      "type": "function",
+      "name": "extraArmor",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        42,
+        44
+      ],
+      "summary": "Returns extra armor granted by mechanic state.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:beatPhase",
+      "type": "function",
+      "name": "beatPhase",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        46,
+        48
+      ],
+      "summary": "Computes rhythm beat phase for drum-based mechanics.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:mechUpdate",
+      "type": "function",
+      "name": "mechUpdate",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        50,
+        78
+      ],
+      "summary": "Per-frame update of fighter-specific mechanic state such as rhythm, stance and meters.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:onHitMech",
+      "type": "function",
+      "name": "onHitMech",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        80,
+        95
+      ],
+      "summary": "Applies mechanic side effects when a fighter lands a hit.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:canUseGroup",
+      "type": "function",
+      "name": "canUseGroup",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        97,
+        101
+      ],
+      "summary": "Checks whether a special move group is usable under current mechanic state.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:objsOf",
+      "type": "function",
+      "name": "objsOf",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        105,
+        107
+      ],
+      "summary": "Lists stage objects owned by a fighter.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:updateObjs",
+      "type": "function",
+      "name": "updateObjs",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        194,
+        209
+      ],
+      "summary": "Per-frame update of stage objects owned by fighters.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:updatePinch",
+      "type": "function",
+      "name": "updatePinch",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        211,
+        235
+      ],
+      "summary": "Updates the remote Pinch claw object movement and attack behavior.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:hitObject",
+      "type": "function",
+      "name": "hitObject",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        238,
+        242
+      ],
+      "summary": "Applies a hit to a stage object, destroying it and emitting an event.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:spawnInitialObjs",
+      "type": "function",
+      "name": "spawnInitialObjs",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        244,
+        248
+      ],
+      "summary": "Spawns any objects a fighter starts the round with.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/mechanics.js:objBox",
+      "type": "function",
+      "name": "objBox",
+      "filePath": "awesome-fighter/src/game/sim/mechanics.js",
+      "lineRange": [
+        250,
+        257
+      ],
+      "summary": "Returns the world-space hitbox for a stage object.",
+      "tags": [
+        "mechanics",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/src/game/sim/sim.js",
+      "type": "file",
+      "name": "sim.js",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "summary": "Deterministic fixed-point fighting game simulation core: match creation, per-frame stepping, fighter state machine, special/super input parsing, attacks, throws, projectiles, hit resolution, pushboxes, KO and round flow, plus state cloning and checksums for rollback.",
+      "tags": [
+        "simulation",
+        "game-logic",
+        "state-machine",
+        "determinism"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Pure functional-style sim over plain objects with integer sub-pixel math so state can be cloned and checksummed for rollback netcode and replays."
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:createMatch",
+      "type": "function",
+      "name": "createMatch",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        18,
+        54
+      ],
+      "summary": "Creates a new match state with two fighters, round, timer and RNG seed.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:makeFighter",
+      "type": "function",
+      "name": "makeFighter",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        56,
+        75
+      ],
+      "summary": "Builds a fighter runtime state from its definition.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:resetRound",
+      "type": "function",
+      "name": "resetRound",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        77,
+        98
+      ],
+      "summary": "Resets fighter positions, health and objects for a new round.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:step",
+      "type": "function",
+      "name": "step",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        101,
+        142
+      ],
+      "summary": "Advances the match by one frame given both players' inputs, updating fighters, projectiles, hits, pushes and round state.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:updateFighter",
+      "type": "function",
+      "name": "updateFighter",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        145,
+        257
+      ],
+      "summary": "Per-frame fighter state machine update covering stun, attacks, grabs, movement and actions.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:physicsOnly",
+      "type": "function",
+      "name": "physicsOnly",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        259,
+        270
+      ],
+      "summary": "Applies physics for non-actionable states.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:endStun",
+      "type": "function",
+      "name": "endStun",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        281,
+        290
+      ],
+      "summary": "Ends hit/blockstun and returns the fighter to neutral.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:airPhysics",
+      "type": "function",
+      "name": "airPhysics",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        300,
+        325
+      ],
+      "summary": "Handles airborne motion, gravity and landing.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:neutral",
+      "type": "function",
+      "name": "neutral",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        328,
+        357
+      ],
+      "summary": "Handles neutral-state walking, jumping, crouching and dashing.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:dashSeq",
+      "type": "function",
+      "name": "dashSeq",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        359,
+        369
+      ],
+      "summary": "Detects double-tap dash input sequences.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:tryActions",
+      "type": "function",
+      "name": "tryActions",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        382,
+        478
+      ],
+      "summary": "Attempts to start attacks, specials, supers, throws and volt actions from buffered input.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:superInput",
+      "type": "function",
+      "name": "superInput",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        480,
+        495
+      ],
+      "summary": "Detects super-move motion inputs.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:specialInput",
+      "type": "function",
+      "name": "specialInput",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        497,
+        542
+      ],
+      "summary": "Detects special-move motion inputs and picks button strength variants.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:checkVoltInputs",
+      "type": "function",
+      "name": "checkVoltInputs",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        544,
+        604
+      ],
+      "summary": "Handles volt-meter actions such as Volt Cancel and Shatter.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:startMove",
+      "type": "function",
+      "name": "startMove",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        607,
+        621
+      ],
+      "summary": "Starts a move, setting attack state and frame counters.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:updateAttack",
+      "type": "function",
+      "name": "updateAttack",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        623,
+        687
+      ],
+      "summary": "Advances an active attack through startup, active and recovery frames, applying velocity and hooks.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:updateGrab",
+      "type": "function",
+      "name": "updateGrab",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        694,
+        727
+      ],
+      "summary": "Advances a grab/throw sequence.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:techThrow",
+      "type": "function",
+      "name": "techThrow",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        729,
+        740
+      ],
+      "summary": "Resolves a throw tech.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:tryGrab",
+      "type": "function",
+      "name": "tryGrab",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        742,
+        776
+      ],
+      "summary": "Attempts a throw against the opponent.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:updateCine",
+      "type": "function",
+      "name": "updateCine",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        779,
+        802
+      ],
+      "summary": "Advances cinematic super/finale sequences.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:updateProjectiles",
+      "type": "function",
+      "name": "updateProjectiles",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        805,
+        832
+      ],
+      "summary": "Moves projectiles and resolves projectile collisions.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:resolveHits",
+      "type": "function",
+      "name": "resolveHits",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        835,
+        872
+      ],
+      "summary": "Detects hitbox-hurtbox overlaps for both fighters and applies hits.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:applyHit",
+      "type": "function",
+      "name": "applyHit",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        894,
+        1055
+      ],
+      "summary": "Applies a hit or block including damage scaling, stun, counter/punish, knockback, juggles and events.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:applyDamage",
+      "type": "function",
+      "name": "applyDamage",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        1076,
+        1086
+      ],
+      "summary": "Subtracts health with scaling and redline rules.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:resolvePush",
+      "type": "function",
+      "name": "resolvePush",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        1097,
+        1141
+      ],
+      "summary": "Separates overlapping fighters using pushboxes and stage bounds.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:updateFacing",
+      "type": "function",
+      "name": "updateFacing",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        1143,
+        1152
+      ],
+      "summary": "Updates fighters' facing direction.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:checkKO",
+      "type": "function",
+      "name": "checkKO",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        1154,
+        1177
+      ],
+      "summary": "Detects KOs and starts KO sequences.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:endRound",
+      "type": "function",
+      "name": "endRound",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        1189,
+        1209
+      ],
+      "summary": "Ends a round and updates win counts and match state.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:cloneState",
+      "type": "function",
+      "name": "cloneState",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        1212,
+        1214
+      ],
+      "summary": "Deep-clones the match state for snapshots and rollback.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:checksum",
+      "type": "function",
+      "name": "checksum",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        1217,
+        1233
+      ],
+      "summary": "Computes a deterministic checksum of match state for desync detection.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:frameKind",
+      "type": "function",
+      "name": "frameKind",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        1235,
+        1255
+      ],
+      "summary": "Classifies a fighter's current frame (startup/active/recovery/stun) for frame meters.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/sim.js:isActionable",
+      "type": "function",
+      "name": "isActionable",
+      "filePath": "awesome-fighter/src/game/sim/sim.js",
+      "lineRange": [
+        1257,
+        1257
+      ],
+      "summary": "Checks whether a fighter can act.",
+      "tags": [
+        "simulation",
+        "game-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/src/game/sim/world.js",
+      "type": "file",
+      "name": "world.js",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "summary": "Sim world helpers: event emission, hitbox/hurtbox/pushbox geometry, overlap tests, projectile spawning and deterministic RNG.",
+      "tags": [
+        "utility",
+        "geometry",
+        "simulation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:def",
+      "type": "function",
+      "name": "def",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        5,
+        5
+      ],
+      "summary": "Returns a fighter's definition.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:emit",
+      "type": "function",
+      "name": "emit",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        7,
+        9
+      ],
+      "summary": "Appends an event to the match event list.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:isAir",
+      "type": "function",
+      "name": "isAir",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        11,
+        11
+      ],
+      "summary": "Checks if a fighter is airborne.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:sign",
+      "type": "function",
+      "name": "sign",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        12,
+        12
+      ],
+      "summary": "Returns the facing sign.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:boxToWorld",
+      "type": "function",
+      "name": "boxToWorld",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        15,
+        28
+      ],
+      "summary": "Transforms a local box into world coordinates given facing.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:overlap",
+      "type": "function",
+      "name": "overlap",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        30,
+        30
+      ],
+      "summary": "Tests two boxes for overlap.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:hurtboxes",
+      "type": "function",
+      "name": "hurtboxes",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        33,
+        55
+      ],
+      "summary": "Computes a fighter's hurtboxes for its current state.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:pushbox",
+      "type": "function",
+      "name": "pushbox",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        57,
+        61
+      ],
+      "summary": "Computes a fighter's pushbox.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:spawnProj",
+      "type": "function",
+      "name": "spawnProj",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        63,
+        95
+      ],
+      "summary": "Spawns a projectile from a move definition.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:awesome-fighter/src/game/sim/mechanics.js",
+      "target": "function:awesome-fighter/src/game/sim/mechanics.js:updatePinch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/mechanics.js",
+      "target": "function:awesome-fighter/src/game/sim/mechanics.js:hitObject",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/mechanics.js",
+      "target": "function:awesome-fighter/src/game/sim/mechanics.js:spawnInitialObjs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/mechanics.js",
+      "target": "function:awesome-fighter/src/game/sim/mechanics.js:objBox",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:createMatch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:makeFighter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:resetRound",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:step",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:updateFighter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:physicsOnly",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:endStun",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:airPhysics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:neutral",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:dashSeq",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:tryActions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:superInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:specialInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:checkVoltInputs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:startMove",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:updateAttack",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:updateGrab",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:techThrow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:tryGrab",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:updateCine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:updateProjectiles",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:resolveHits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:applyHit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:applyDamage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:resolvePush",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:updateFacing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:checkKO",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:endRound",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:cloneState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:checksum",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:frameKind",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/sim.js",
+      "target": "function:awesome-fighter/src/game/sim/sim.js:isActionable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:def",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:emit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:isAir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:sign",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:boxToWorld",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:overlap",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:hurtboxes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:pushbox",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:spawnProj",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:projBox",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/sim/world.js",
+      "target": "function:awesome-fighter/src/game/sim/world.js:rand",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/FightRenderer.js",
+      "target": "class:awesome-fighter/src/render/FightRenderer.js:FightRenderer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/FightRenderer.js",
+      "target": "function:awesome-fighter/src/render/FightRenderer.js:hitboxesForOverlay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/Hud.js",
+      "target": "class:awesome-fighter/src/render/Hud.js:Hud",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/models.js",
+      "target": "function:awesome-fighter/src/render/models.js:buildFighter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/models.js",
+      "target": "function:awesome-fighter/src/render/models.js:addProps",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/models.js",
+      "target": "function:awesome-fighter/src/render/models.js:applyPose",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/models.js",
+      "target": "function:awesome-fighter/src/render/models.js:poseFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/models.js",
+      "target": "function:awesome-fighter/src/render/models.js:buildProjectile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/models.js",
+      "target": "function:awesome-fighter/src/render/models.js:buildObject",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/toon.js",
+      "target": "function:awesome-fighter/src/render/toon.js:gradientMap",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/toon.js",
+      "target": "function:awesome-fighter/src/render/toon.js:toon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/toon.js",
+      "target": "function:awesome-fighter/src/render/toon.js:withOutline",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/toon.js",
+      "target": "function:awesome-fighter/src/render/toon.js:mesh",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/toon.js",
+      "target": "function:awesome-fighter/src/render/toon.js:glow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/toon.js",
+      "target": "function:awesome-fighter/src/render/toon.js:additive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/MoveLab.jsx",
+      "target": "function:awesome-fighter/src/ui/MoveLab.jsx:MoveLab",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/tests/determinism.test.js",
+      "target": "function:awesome-fighter/tests/determinism.test.js:inputs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

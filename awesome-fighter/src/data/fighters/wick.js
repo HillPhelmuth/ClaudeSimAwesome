@@ -1,0 +1,61 @@
+import { Q } from '../common.js'
+// Zoner. A lamplighter who walks the marsh road. The longest reach in the game, and nothing at all up close.
+const st = { h: [0, 0.94], l: 2, c: 6, hd: -4, n: [0.46, -0.22], f: [0.16, -0.5], a: [-0.3, 0, -4], b: [0.28, 0, 0], tw: 0.7, w: 66, hs: 'fo' }
+const S = {
+  jabW: { n: [0.1, -0.1], w: 12, l: -2 }, jab: { h: [0.06, 0.92], l: 10, n: [0.6, -0.02], w: 2, tw: -0.4, e: 'grit' },
+  thrustW: { h: [-0.1, 0.86], l: -6, n: [-0.3, 0], f: [0.3, 0.05], w: 2, tw: 1 }, thrust: { h: [0.2, 0.8], l: 22, c: 6, n: [0.9, 0.02], f: [0.2, -0.05], w: 0, tw: -1, a: [-0.55, 0, -30], b: [0.52, 0, 0], e: 'grit' },
+  reapW: { h: [-0.12, 0.86], l: -10, c: -8, n: [-0.5, 0.35], f: [0.1, 0.3], w: 150, tw: 1 }, reap: { h: [0.2, 0.78], l: 24, c: 10, n: [0.95, 0.06], f: [0.45, -0.1], w: -6, tw: -1, a: [-0.55, 0, -34], b: [0.5, 0, 0], e: 'shout' }, reapF: { h: [0.2, 0.78], l: 28, c: 10, n: [0.6, -0.5], f: [0.3, -0.4], w: -44, tw: -1, a: [-0.55, 0, -34], b: [0.5, 0, 0] },
+  lowW: { n: [-0.2, -0.3], w: -10, tw: 1 }, low: { h: [0.06, 0.44], l: 30, n: [0.85, -0.42], f: [0.3, -0.3], w: -8, tw: -0.6, e: 'grit' },
+  raiseW: { h: [0, 0.6], l: 24, n: [0.4, -0.5], f: [0.1, -0.4], w: -20 }, raise: { h: [0.05, 1], l: -8, c: -6, hd: 16, n: [0.35, 0.72], f: [0.15, 0.3], w: 74, a: [-0.26, 0, -36], b: [0.24, 0, 0], tw: -0.6, e: 'shout' },
+  postW: { h: [0, 1], l: -12, c: -8, n: [-0.05, 0.85], f: [-0.1, 0.55], w: 130 }, post: { h: [0.22, 0.68], l: 38, c: 10, hd: -16, n: [0.85, -0.42], f: [0.5, -0.35], w: -26, tw: -0.8, a: [-0.55, 0, -34], b: [0.5, 0, 0], e: 'shout' },
+  castW: { h: [-0.08, 0.86], l: -8, n: [0, 0.1], f: [0.5, 0.2], w: 100, tw: 1, hs: 'fo' }, cast: { h: [0.14, 0.86], l: 14, n: [0.78, 0.04], f: [-0.3, -0.1], w: 18, tw: -0.8, a: [-0.45, 0, -26], b: [0.42, 0, 0], hs: 'fo', e: 'shout' }, castUp: { h: [0.06, 0.92], l: -6, n: [0.65, 0.42], f: [-0.3, -0.1], w: 58, tw: -0.8, a: [-0.42, 0, -20], b: [0.36, 0, 0], e: 'shout' },
+  freeW: { h: [0, 0.9], n: [0.4, -0.2], f: [0.05, 0.1], w: 84, tw: 0.2, hs: 'fc' }, free: { h: [0.04, 0.92], l: 4, n: [0.35, -0.25], f: [0.85, 0.35], w: 96, tw: 1, hs: 'fo', e: 'smirk' },
+}
+const ember = { fx: 'fire', push: 8, stop: 9 }
+export default {
+  id: 'wick', name: 'Wick', full: 'Ambrose Wick', type: 'Zoner', tag: 'Mind the edges of the light.', home: 'Lantern Marsh', ease: 2, theme: 'wick',
+  blurb: 'Owns the whole screen. Lay fire and moths in their path, poke with a very long lantern staff, and never let them near.',
+  stats: { hp: 900, dmg: 92, walkF: 3, walkB: 2.6, dash: [19, 6.8], bdash: [22, 7.4], jump: [13.4, 4, 0.63], push: [26, 214], weight: 94 },
+  body: { leg: 122, torso: 64, neck: 13, head: 17, arm: 96, sh: 15, hw: 8, foot: 23, ankle: 11, thick: 15, weapon: 146, gripAt: 0.36 },
+  stance: st, fx: 'blunt', auto: ['5L', '5M', '5H', '5S'], portrait: { r: 50, x: 4, y: 214 },
+  shots: {
+    ember: { w: 44, h: 40, sink: [10, 3.8], vx: 5.6, life: 150, hit: { ...ember, d: 53, stun: 23, bstun: 17 } }, emberx: { w: 54, h: 48, sink: [8, 4.6], vx: 8.4, life: 120, hits: 2, hp: 2, gap: 6, hit: { ...ember, d: 48, stun: 25, bstun: 18 } },
+    flare: { w: 40, h: 40, vx: 5.4, vy: 7.6, ay: -0.3, life: 150, boom: 'patch', hit: { ...ember, d: 44, stun: 24, bstun: 18, up: [2, 8], j: 3 } }, patch: { w: 92, h: 46, life: 54, hits: 1, solid: 0, hit: { ...ember, d: 28, stun: 24, bstun: 16, up: [1.5, 8], g: 'mid', push: 3, j: 4 } },
+    moth: { w: 40, h: 40, vx: 2.6, home: 0.055, life: 250, solid: 0, sway: 0.8, hit: { d: 26, push: 4, stop: 6, fx: 'moth', stun: 26, bstun: 19 } }, drop: { w: 42, h: 42, vx: 4.6, vy: -5.6, life: 90, hit: { ...ember, d: 58, stun: 23, bstun: 17 } },
+    parade: { w: 48, h: 46, vx: 9, life: 100, kind: 'su', hits: 1, hp: 3, hit: { ...ember, d: 62, stun: 30, bstun: 20, push: 5, stop: 7 } }, last: { w: 76, h: 80, vx: 9, life: 100, kind: 'su', hits: 1, hp: 6, hit: { ...ember, d: 110, up: [8, 9], kd: 'hard', stop: 16, bstun: 22 } },
+    beam: { w: 760, h: 92, life: 46, kind: 'su', hits: 8, hp: 99, gap: 5, hit: { ...ember, d: 72, stun: 40, bstun: 26, push: 3, stop: 4 } }, beamend: { w: 760, h: 120, life: 9, kind: 'su', hits: 1, hp: 99, hit: { ...ember, d: 140, up: [9, 11], kd: 'hard', wb: true, stop: 24 } },
+  },
+  moves: {
+    '5L': { label: 'Tap', kind: 'L', s: 6, a: 3, r: 11, part: 'wpt', hit: { d: 27, hit: 3, blk: -1 }, pose: [S.jabW, S.jab] },
+    '5M': { label: 'Crook', kind: 'M', s: 11, a: 3, r: 20, part: 'wpt', hit: { d: 52, hit: 2, blk: -5, reel: 'body' }, pose: [S.thrustW, S.thrust] },
+    '5H': { label: 'Long Night', kind: 'H', s: 15, a: 4, r: 25, part: 'wpt', hit: { d: 78, hit: 1, blk: -8, push: 11, rad: 20, fx: 'fire' }, pose: [S.reapW, S.reap, S.reapF], note: 'The longest normal in the game.' },
+    '6H': { label: 'Gatepost', kind: 'cmd', s: 25, a: 3, r: 19, part: 'wpt', hit: { d: 78, hit: 4, blk: -3, g: 'high', reel: 'low', rad: 20 }, keys: [[14, S.postW], [22, { ...S.postW, w: 140 }, 'l'], [25, S.post, 's'], [34, S.post, 'l']], can: ['su'], note: 'Overhead from far away. Must be blocked standing.' },
+    '2L': { label: 'Toe tap', kind: 'L', s: 5, a: 3, r: 11, part: 'ff', hit: { d: 26, hit: 3, blk: -1, g: 'low' }, pose: [{ b: [0.2, 0.1, 0] }, { ...Q.lowkick, n: [0.3, 0], w: 80 }] },
+    '2M': { label: 'Reed cutter', kind: 'M', s: 10, a: 3, r: 19, part: 'wpt', hit: { d: 52, hit: 2, blk: -5, g: 'low', reel: 'low' }, pose: [S.lowW, S.low] },
+    '2H': { label: 'Raise the Light', kind: 'H', s: 10, vel: [[4, 9], [10, 2], [13, 0]], a: 5, r: 25, part: 'wp', jc: true, hit: { d: 78, blk: -12, up: [1.6, 12], fx: 'fire', rad: 22 }, pose: [S.raiseW, S.raise], note: 'Reaches high above and launches.' },
+    jL: { label: 'Air tap', kind: 'L', air: true, s: 6, a: 7, r: 1, part: 'wpt', hit: { d: 26 }, pose: [{ n: [0.1, 0.1], w: 30 }, { n: [0.6, -0.2], w: -14, l: 14 }] },
+    jM: { label: 'Air crook', kind: 'M', air: true, s: 8, a: 6, r: 1, part: 'wpt', hit: { d: 54, stun: 20 }, pose: [{ n: [-0.2, 0.2], w: 20 }, { n: [0.8, -0.3], w: -20, l: 20, tw: -1 }] },
+    jH: { label: 'Weathervane', kind: 'H', air: true, s: 12, a: 5, r: 1, part: 'wpt', hit: { d: 80, stun: 22, bstun: 14, rad: 20 }, pose: [{ n: [-0.2, 0.8], w: 120, l: -10 }, { n: [0.75, -0.5], w: -48, l: 30, tw: -1, e: 'shout' }] },
+    '5S': { label: 'Ember', s: 16, a: 1, r: 32, shotCap: 1, shot: { kind: 'ember', x: 138, y: 122 }, fx: 'fire', pose: [S.castW, S.cast], note: 'A steady fireball. One on screen at a time.', ex: { s: 11, r: 26, shotCap: 2, shot: { kind: 'emberx', x: 138, y: 122 } } },
+    '6S': { label: 'High Wick', s: 17, a: 1, r: 25, shotCap: 1, shot: { kind: 'flare', x: 96, y: 196 }, fx: 'fire', pose: [S.castW, S.castUp], note: 'Lobbed fire that lands and keeps burning. Guards the space a jump would use.', ex: { s: 13, r: 23, shotCap: 3, shot: [{ kind: 'flare', x: 96, y: 196, vx: 4.2 }, { kind: 'flare', x: 96, y: 196, vx: 7.6, vy: 7.2 }] } },
+    '4S': { label: 'Ink Moth', s: 20, a: 1, r: 23, shotCap: 2, shot: { kind: 'moth', x: 84, y: 158 }, pose: [S.freeW, S.free], note: 'Drifts after them on its own. Any attack can swat it.', ex: { s: 12, r: 18, shotCap: 4, shot: [{ kind: 'moth', x: 84, y: 178, vy: 1.4 }, { kind: 'moth', x: 84, y: 96, vy: -0.6 }] } },
+    '2S': { label: 'Candlestick', s: 7, a: 9, r: 29, inv: [1, 6], fx: 'fire', hit: { d: 90, blk: -24, up: [2, 11], kd: 'soft', box: [6, 10, 104, 268] }, keys: [[4, { h: [0, 0.76], n: [0.5, 0.2], w: 80, l: 6 }], [7, { h: [0, 0.8], l: 4, n: [0.55, -0.3], f: [0.3, 0.7], w: 88, hs: 'fo', e: 'shout' }, 's'], [20, { h: [0, 0.8], l: 4, n: [0.55, -0.3], f: [0.3, 0.72], w: 88, hs: 'fo', e: 'shout' }, 'l']], note: 'A pillar of flame. Stops anyone jumping in.', ex: { inv: [1, 13], hits: [{ d: 45, at: 7, to: 8, up: [0.6, 9], blk: -26, box: [6, 10, 112, 280], j: 1 }, { d: 45, at: 11, to: 12, up: [0.6, 9], blk: -26, box: [6, 10, 112, 280], j: 1 }, { d: 60, at: 15, to: 16, up: [5, 11], kd: 'soft', blk: -22, box: [6, 10, 112, 280], j: 2 }] } },
+    jS: { label: 'Falling Ember', air: true, s: 12, a: 1, r: 1, total: 34, land: 6, vel: [[1, 0.5, 1.5], [12, -2.6, 5]], shotCap: 1, shot: { kind: 'drop', x: 76, y: 92 }, fx: 'fire', pose: [{ n: [-0.1, 0.6], w: 110, l: -6 }, { n: [0.7, -0.3], w: -36, l: 18, tw: -1, e: 'shout' }], note: 'Fire thrown down from the air. The kick of it floats you backwards.', ex: { s: 9, shotCap: 3, shot: [{ kind: 'drop', x: 76, y: 92, vx: 6.6, vy: -4.4 }, { kind: 'drop', x: 70, y: 86, vx: 3.2, vy: -6.6 }] } },
+    su1: { label: 'Lantern Procession', kind: 'su', cost: 100, freeze: 26, s: 7, a: 28, r: 24, inv: [1, 7], fx: 'fire', shot: [{ kind: 'parade', at: 7, x: 130, y: 120 }, { kind: 'parade', at: 13, x: 130, y: 84 }, { kind: 'parade', at: 19, x: 130, y: 146 }, { kind: 'parade', at: 25, x: 130, y: 100 }, { kind: 'last', at: 33, x: 130, y: 118 }], keys: [[4, S.castW], [7, S.cast, 's'], [11, { ...S.cast, w: 40 }], [13, S.cast, 's'], [17, { ...S.cast, w: 40 }], [19, S.cast, 's'], [23, { ...S.cast, w: 40 }], [25, S.cast, 's'], [30, S.castW], [33, { ...S.cast, n: [0.9, 0.05] }, 's'], [46, { ...S.cast, n: [0.9, 0.05] }, 'l']] },
+    su3: { label: 'Lights Out', kind: 'su', cost: 300, freeze: 42, s: 10, a: 52, r: 26, inv: [1, 18], fx: 'fire', shot: [{ kind: 'beam', at: 10, x: 500, y: 116 }, { kind: 'beamend', at: 60, x: 500, y: 116 }], keys: [[6, { ...S.castW, h: [-0.12, 0.8] }], [10, { ...S.cast, n: [0.72, 0], w: 0, f: [0.35, 0], hs: 'fc' }, 's'], [58, { ...S.cast, h: [0.1, 0.84], n: [0.7, 0], w: 0, f: [0.35, 0], hs: 'fc' }, 'l'], [60, { ...S.cast, h: [0.02, 0.8], n: [0.82, 0], w: 0, f: [0.35, 0], hs: 'fc' }, 's'], [74, { ...S.cast, n: [0.8, 0], w: 0, f: [0.35, 0], hs: 'fc' }, 'l']] },
+    thF: { label: 'Lights in the Fog', kind: 'th', fx: 'fire', keys: [[2, { ...Q.clinch, w: 80 }], [12, { ...S.castW, w: 60 }], [18, { ...S.thrust, n: [0.5, 0], w: 6 }, 's'], [30, { ...S.thrust, n: [0.6, 0], w: 6 }, 'l']], script: { dur: 44, tech: 9, vic: [[1, 62, 0, 0, 'reelB'], [12, 70, 4, 0, 'reelB'], [18, 118, 6, 0, 'reelB']], hits: [[18, 100, 12, 'fire']], rel: 18, out: [9, 5] } },
+  },
+  anims: {
+    idle: [[0, {}], [46, { h: [0.01, 0.92], n: [0.46, -0.26], f: [0.16, -0.52], w: 68 }], [92, {}]],
+    walkF: [[0, { a: [-0.32, 0, -26], b: [0.34, 0.02, 14] }, 'l'], [11, { h: [0, 0.96], a: [0, 0.09, -10], b: [0.1, 0, 0] }, 'l'], [22, { a: [0.34, 0.02, 14], b: [-0.28, 0, -26] }, 'l'], [33, { h: [0, 0.96], a: [0.08, 0, 0], b: [0, 0.09, -10] }, 'l'], [44, { a: [-0.32, 0, -26], b: [0.34, 0.02, 14] }, 'l']],
+    crouch: { h: [-0.06, 0.46], l: 18, c: 8, hd: -14, n: [0.4, -0.1], f: [0.3, -0.3], w: 60, a: [-0.32, 0, -24], b: [0.3, 0, 0] },
+    guard: { h: [-0.06, 0.88], l: -6, c: 6, n: [0.55, 0.1], f: [0.5, 0.3], w: 86, tw: 0.2, e: 'grit' }, guardc: { h: [-0.1, 0.44], l: 6, c: 8, n: [0.55, 0.2], f: [0.5, 0.35], w: 84, tw: 0.2, a: [-0.32, 0, -24], b: [0.3, 0, 0], e: 'grit' },
+    jug: { h: [0, 0.6], l: -30, c: -12, hd: -26, n: [-0.4, 0.3], f: [0.3, 0.5], a: [0.4, 0.75, 30], b: [0.62, 0.5, 40], r: -40, hs: 'fo', e: 'hurt', w: 30 }, down: { h: [0, 0.09], l: -86, c: 2, hd: -6, n: [-0.5, 0.1], f: [0.5, -0.08], a: [0.96, 0, 70], b: [0.84, 0.03, 60], hs: 'fo', tw: 0.3, e: 'out', w: 178 },
+    win: [[0, { h: [0, 0.96], l: 0, n: [0.4, 0], f: [-0.1, -0.4], w: 88 }], [30, { h: [0, 0.97], l: 4, hd: -16, n: [0.42, 0.3], f: [0.55, 0.62], w: 90, hs: 'fc', e: 'calm' }], [90, { h: [0, 0.96], l: 6, hd: -20, n: [0.42, 0.28], f: [0.55, 0.6], w: 90, hs: 'fc', e: 'smirk' }]],
+    intro: [[0, { h: [0, 0.96], l: 0, hd: -24, n: [0.3, -0.1], f: [-0.1, -0.5], w: 90, e: 'calm' }], [50, { h: [0, 0.96], l: 0, hd: -20, n: [0.3, -0.1], f: [-0.1, -0.5], w: 90, e: 'calm' }, 'l'], [64, { h: [0, 0.95], n: [0.4, 0.5], f: [0.1, -0.3], w: 80, e: 'smirk' }, 'o'], [82, {}, 'o']],
+  },
+  ai: {
+    near: 74, mid: 215, N: { throw: 14, '2L>2M>4S': 20, bdash: 10, '4S': 4, combo: 16, guard: 14, jumpB: 10, '2S': 4 }, M: { '5H': 14, '5M>5S': 18, '2M>4S': 14, walkB: 14, '4S': 10, '6S': 10, bdash: 9, guard: 6 }, F: { '5S': 28, '4S': 20, '6S': 18, walkB: 8, wait: 16, '5H': 4 },
+    combos: [['5L', '5M', '5H', '5S'], ['2L', '2M', '5S'], ['5M', '2H', 'jump', 'jM', 'jH']], punish: ['5M', '5H', '5S'], anti: ['2S', '2H'], reversal: '2S', ender: '5S', safe: '4S', extend: ['5M', '5H', '5S'], oki: '4S', jump: ['jM', 'jH'], landing: ['2M', '5H', '5S'],
+  },
+}

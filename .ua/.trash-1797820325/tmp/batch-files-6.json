@@ -1,0 +1,80 @@
+[
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/camera.ts",
+  "language": "typescript",
+  "sizeLines": 150,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/engine.ts",
+  "language": "typescript",
+  "sizeLines": 254,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/env.ts",
+  "language": "typescript",
+  "sizeLines": 18,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/fx.ts",
+  "language": "typescript",
+  "sizeLines": 435,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/geo.ts",
+  "language": "typescript",
+  "sizeLines": 110,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/instances.ts",
+  "language": "typescript",
+  "sizeLines": 83,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/materials.ts",
+  "language": "typescript",
+  "sizeLines": 99,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/models.ts",
+  "language": "typescript",
+  "sizeLines": 589,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/palette.ts",
+  "language": "typescript",
+  "sizeLines": 49,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+  "language": "typescript",
+  "sizeLines": 388,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/sky.ts",
+  "language": "typescript",
+  "sizeLines": 174,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/terrain.ts",
+  "language": "typescript",
+  "sizeLines": 367,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+  "language": "typescript",
+  "sizeLines": 553,
+  "fileCategory": "code"
+ }
+]

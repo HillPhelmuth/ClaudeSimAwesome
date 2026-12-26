@@ -1,0 +1,44 @@
+[
+ {
+  "path": "awesome-fighter/docs/01-vision-and-pillars.md",
+  "language": "markdown",
+  "sizeLines": 46,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-fighter/docs/02-core-combat.md",
+  "language": "markdown",
+  "sizeLines": 113,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-fighter/docs/03-roster.md",
+  "language": "markdown",
+  "sizeLines": 136,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-fighter/docs/04-tech-and-netcode.md",
+  "language": "markdown",
+  "sizeLines": 89,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-fighter/docs/05-training-and-learning.md",
+  "language": "markdown",
+  "sizeLines": 69,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-fighter/docs/06-presentation-and-modes.md",
+  "language": "markdown",
+  "sizeLines": 86,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-fighter/docs/07-roadmap.md",
+  "language": "markdown",
+  "sizeLines": 96,
+  "fileCategory": "docs"
+ }
+]

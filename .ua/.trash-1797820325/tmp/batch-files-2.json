@@ -1,0 +1,200 @@
+[
+ {
+  "path": "awesome-fighter/scripts/combo-fuzz.js",
+  "language": "javascript",
+  "sizeLines": 135,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/scripts/sync-test.js",
+  "language": "javascript",
+  "sizeLines": 55,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/FightController.js",
+  "language": "javascript",
+  "sizeLines": 342,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/ai/cpu.js",
+  "language": "javascript",
+  "sizeLines": 293,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/fighters/brannoch.js",
+  "language": "javascript",
+  "sizeLines": 40,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/fighters/curator.js",
+  "language": "javascript",
+  "sizeLines": 34,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/fighters/grimsby.js",
+  "language": "javascript",
+  "sizeLines": 39,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/fighters/hollis.js",
+  "language": "javascript",
+  "sizeLines": 36,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/fighters/juno.js",
+  "language": "javascript",
+  "sizeLines": 42,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/fighters/kit.js",
+  "language": "javascript",
+  "sizeLines": 42,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/fighters/ozza.js",
+  "language": "javascript",
+  "sizeLines": 42,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/fighters/tali.js",
+  "language": "javascript",
+  "sizeLines": 53,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/fighters/vesper.js",
+  "language": "javascript",
+  "sizeLines": 40,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/lessons.js",
+  "language": "javascript",
+  "sizeLines": 75,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/moves.js",
+  "language": "javascript",
+  "sizeLines": 104,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/roster.js",
+  "language": "javascript",
+  "sizeLines": 30,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/trials.js",
+  "language": "javascript",
+  "sizeLines": 54,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/net/rollback.js",
+  "language": "javascript",
+  "sizeLines": 214,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/replay.js",
+  "language": "javascript",
+  "sizeLines": 102,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/sim/constants.js",
+  "language": "javascript",
+  "sizeLines": 63,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/sim/input.js",
+  "language": "javascript",
+  "sizeLines": 90,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/sim/mechanics.js",
+  "language": "javascript",
+  "sizeLines": 259,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/sim/sim.js",
+  "language": "javascript",
+  "sizeLines": 1258,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/sim/world.js",
+  "language": "javascript",
+  "sizeLines": 107,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/render/FightRenderer.js",
+  "language": "javascript",
+  "sizeLines": 413,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/render/Hud.js",
+  "language": "javascript",
+  "sizeLines": 473,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/render/models.js",
+  "language": "javascript",
+  "sizeLines": 599,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/render/toon.js",
+  "language": "javascript",
+  "sizeLines": 51,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/MoveLab.jsx",
+  "language": "javascript",
+  "sizeLines": 123,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/tests/content.test.js",
+  "language": "javascript",
+  "sizeLines": 53,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/tests/determinism.test.js",
+  "language": "javascript",
+  "sizeLines": 63,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/tests/replay.test.js",
+  "language": "javascript",
+  "sizeLines": 32,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/tests/rollback.test.js",
+  "language": "javascript",
+  "sizeLines": 14,
+  "fileCategory": "code"
+ }
+]

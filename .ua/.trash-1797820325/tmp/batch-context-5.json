@@ -1,0 +1,371 @@
+{
+ "batchImportData": {
+  "awesome-fighter/src/App.jsx": [
+   "awesome-fighter/src/ui/App.jsx"
+  ],
+  "awesome-fighter/src/audio/audio.js": [],
+  "awesome-fighter/src/game/content/story.js": [],
+  "awesome-fighter/src/game/input/devices.js": [
+   "awesome-fighter/src/game/sim/constants.js"
+  ],
+  "awesome-fighter/src/game/net/transport.js": [],
+  "awesome-fighter/src/main.jsx": [
+   "awesome-fighter/src/index.css",
+   "awesome-fighter/src/ui/App.jsx"
+  ],
+  "awesome-fighter/src/render/stages.js": [
+   "awesome-fighter/src/render/toon.js"
+  ],
+  "awesome-fighter/src/ui/App.jsx": [
+   "awesome-fighter/src/audio/audio.js",
+   "awesome-fighter/src/game/content/lessons.js",
+   "awesome-fighter/src/game/content/roster.js",
+   "awesome-fighter/src/game/content/story.js",
+   "awesome-fighter/src/game/input/devices.js",
+   "awesome-fighter/src/game/replay.js",
+   "awesome-fighter/src/game/sim/sim.js",
+   "awesome-fighter/src/ui/Arcade.jsx",
+   "awesome-fighter/src/ui/CharSelect.jsx",
+   "awesome-fighter/src/ui/Couch.jsx",
+   "awesome-fighter/src/ui/FightScreen.jsx",
+   "awesome-fighter/src/ui/FighterPreview.jsx",
+   "awesome-fighter/src/ui/MoveLab.jsx",
+   "awesome-fighter/src/ui/Online.jsx",
+   "awesome-fighter/src/ui/Options.jsx",
+   "awesome-fighter/src/ui/profile.js"
+  ],
+  "awesome-fighter/src/ui/Arcade.jsx": [
+   "awesome-fighter/src/audio/audio.js",
+   "awesome-fighter/src/game/content/roster.js",
+   "awesome-fighter/src/game/content/story.js",
+   "awesome-fighter/src/render/stages.js",
+   "awesome-fighter/src/ui/CharSelect.jsx",
+   "awesome-fighter/src/ui/FightScreen.jsx",
+   "awesome-fighter/src/ui/FighterPreview.jsx",
+   "awesome-fighter/src/ui/profile.js"
+  ],
+  "awesome-fighter/src/ui/CharSelect.jsx": [
+   "awesome-fighter/src/audio/audio.js",
+   "awesome-fighter/src/game/content/roster.js",
+   "awesome-fighter/src/render/stages.js",
+   "awesome-fighter/src/ui/FighterPreview.jsx",
+   "awesome-fighter/src/ui/profile.js"
+  ],
+  "awesome-fighter/src/ui/Couch.jsx": [
+   "awesome-fighter/src/audio/audio.js",
+   "awesome-fighter/src/game/content/roster.js",
+   "awesome-fighter/src/render/stages.js",
+   "awesome-fighter/src/ui/Arcade.jsx",
+   "awesome-fighter/src/ui/CharSelect.jsx",
+   "awesome-fighter/src/ui/FightScreen.jsx",
+   "awesome-fighter/src/ui/profile.js"
+  ],
+  "awesome-fighter/src/ui/FightScreen.jsx": [
+   "awesome-fighter/src/audio/audio.js",
+   "awesome-fighter/src/game/FightController.js",
+   "awesome-fighter/src/game/content/moves.js",
+   "awesome-fighter/src/game/content/roster.js",
+   "awesome-fighter/src/game/content/trials.js",
+   "awesome-fighter/src/game/input/devices.js",
+   "awesome-fighter/src/ui/profile.js"
+  ],
+  "awesome-fighter/src/ui/FighterPreview.jsx": [
+   "awesome-fighter/src/game/content/roster.js",
+   "awesome-fighter/src/render/models.js"
+  ],
+  "awesome-fighter/src/ui/Online.jsx": [
+   "awesome-fighter/src/audio/audio.js",
+   "awesome-fighter/src/game/content/roster.js",
+   "awesome-fighter/src/game/net/transport.js",
+   "awesome-fighter/src/render/stages.js",
+   "awesome-fighter/src/ui/FightScreen.jsx",
+   "awesome-fighter/src/ui/FighterPreview.jsx",
+   "awesome-fighter/src/ui/profile.js"
+  ],
+  "awesome-fighter/src/ui/Options.jsx": [
+   "awesome-fighter/src/audio/audio.js",
+   "awesome-fighter/src/game/input/devices.js",
+   "awesome-fighter/src/ui/profile.js"
+  ],
+  "awesome-fighter/src/ui/profile.js": [
+   "awesome-fighter/src/audio/audio.js"
+  ]
+ },
+ "neighborMap": {
+  "awesome-fighter/src/audio/audio.js": [
+   {
+    "path": "awesome-fighter/src/game/FightController.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FightController"
+    ]
+   }
+  ],
+  "awesome-fighter/src/game/content/story.js": [
+   {
+    "path": "awesome-fighter/tests/content.test.js",
+    "batchIndex": 2,
+    "symbols": []
+   }
+  ],
+  "awesome-fighter/src/game/input/devices.js": [
+   {
+    "path": "awesome-fighter/src/game/sim/constants.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FPS",
+     "SUB",
+     "px",
+     "STAGE_HALF",
+     "MAX_SEPARATION",
+     "GRAVITY",
+     "ROUND_FRAMES",
+     "INTRO_FRAMES",
+     "KO_FRAMES",
+     "DEFAULT_HEALTH",
+     "VOLT_BAR",
+     "VOLT_MAX",
+     "B",
+     "ATTACK_BTNS",
+     "ALL_BTNS",
+     "HITSTOP",
+     "COUNTER_HITSTOP_BONUS",
+     "PUNISH_HITSTOP_BONUS",
+     "SNAP",
+     "VOLT_CANCEL_COST",
+     "VOLT_CANCEL_SLOW",
+     "SHATTER_COST",
+     "EX_COST",
+     "REDLINE_PCT",
+     "SIMPLE_DAMAGE_PCT",
+     "THROW_TECH_WINDOW",
+     "SUPER_FREEZE",
+     "FINALE_CINE"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/game/FightController.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FightController"
+    ]
+   }
+  ],
+  "awesome-fighter/src/main.jsx": [
+   {
+    "path": "awesome-fighter/src/index.css",
+    "batchIndex": 14,
+    "symbols": []
+   }
+  ],
+  "awesome-fighter/src/render/stages.js": [
+   {
+    "path": "awesome-fighter/src/render/toon.js",
+    "batchIndex": 2,
+    "symbols": [
+     "gradientMap",
+     "toon",
+     "OUTLINE",
+     "withOutline",
+     "mesh",
+     "glow",
+     "additive"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/game/FightController.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FightController"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/render/FightRenderer.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FightRenderer",
+     "hitboxesForOverlay",
+     "glow"
+    ]
+   }
+  ],
+  "awesome-fighter/src/ui/App.jsx": [
+   {
+    "path": "awesome-fighter/src/game/content/lessons.js",
+    "batchIndex": 2,
+    "symbols": [
+     "LESSONS"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/game/content/roster.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FIGHTERS",
+     "PLAYABLE",
+     "MOVES",
+     "getFighter",
+     "getMove",
+     "SYSTEM"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/game/replay.js",
+    "batchIndex": 2,
+    "symbols": [
+     "Recorder",
+     "rle",
+     "unrle",
+     "loadReplays",
+     "saveReplay",
+     "deleteReplay",
+     "ReplayPlayer"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/game/sim/sim.js",
+    "batchIndex": 2,
+    "symbols": [
+     "SIM_VERSION",
+     "createMatch",
+     "step",
+     "cloneState",
+     "checksum",
+     "frameKind",
+     "isActionable",
+     "moveFor",
+     "SUB"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/ui/MoveLab.jsx",
+    "batchIndex": 2,
+    "symbols": [
+     "MoveLab"
+    ]
+   }
+  ],
+  "awesome-fighter/src/ui/Arcade.jsx": [
+   {
+    "path": "awesome-fighter/src/game/content/roster.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FIGHTERS",
+     "PLAYABLE",
+     "MOVES",
+     "getFighter",
+     "getMove",
+     "SYSTEM"
+    ]
+   }
+  ],
+  "awesome-fighter/src/ui/CharSelect.jsx": [
+   {
+    "path": "awesome-fighter/src/game/content/roster.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FIGHTERS",
+     "PLAYABLE",
+     "MOVES",
+     "getFighter",
+     "getMove",
+     "SYSTEM"
+    ]
+   }
+  ],
+  "awesome-fighter/src/ui/Couch.jsx": [
+   {
+    "path": "awesome-fighter/src/game/content/roster.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FIGHTERS",
+     "PLAYABLE",
+     "MOVES",
+     "getFighter",
+     "getMove",
+     "SYSTEM"
+    ]
+   }
+  ],
+  "awesome-fighter/src/ui/FightScreen.jsx": [
+   {
+    "path": "awesome-fighter/src/game/FightController.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FightController"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/game/content/moves.js",
+    "batchIndex": 2,
+    "symbols": [
+     "move",
+     "universalNormals",
+     "superMoves",
+     "frameData"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/game/content/roster.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FIGHTERS",
+     "PLAYABLE",
+     "MOVES",
+     "getFighter",
+     "getMove",
+     "SYSTEM"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/game/content/trials.js",
+    "batchIndex": 2,
+    "symbols": [
+     "trialsFor",
+     "TrialTracker"
+    ]
+   }
+  ],
+  "awesome-fighter/src/ui/FighterPreview.jsx": [
+   {
+    "path": "awesome-fighter/src/game/content/roster.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FIGHTERS",
+     "PLAYABLE",
+     "MOVES",
+     "getFighter",
+     "getMove",
+     "SYSTEM"
+    ]
+   },
+   {
+    "path": "awesome-fighter/src/render/models.js",
+    "batchIndex": 2,
+    "symbols": [
+     "buildFighter",
+     "POSES",
+     "applyPose",
+     "poseFor",
+     "buildProjectile",
+     "buildObject"
+    ]
+   }
+  ],
+  "awesome-fighter/src/ui/Online.jsx": [
+   {
+    "path": "awesome-fighter/src/game/content/roster.js",
+    "batchIndex": 2,
+    "symbols": [
+     "FIGHTERS",
+     "PLAYABLE",
+     "MOVES",
+     "getFighter",
+     "getMove",
+     "SYSTEM"
+    ]
+   }
+  ]
+ },
+ "semanticContext": null
+}

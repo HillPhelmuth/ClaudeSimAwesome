@@ -1,0 +1,1161 @@
+{
+  "nodes": [
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:frame",
+      "type": "function",
+      "name": "frame",
+      "filePath": "awesome-fantasy-town-simulator/src/sim/worker.ts",
+      "lineRange": [
+        67,
+        76
+      ],
+      "summary": "Posts per-frame agent and unit buffers.",
+      "tags": [
+        "function",
+        "logic",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:loop",
+      "type": "function",
+      "name": "loop",
+      "filePath": "awesome-fantasy-town-simulator/src/sim/worker.ts",
+      "lineRange": [
+        78,
+        95
+      ],
+      "summary": "Fixed-step simulation loop.",
+      "tags": [
+        "function",
+        "logic",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/src/ui/App.tsx",
+      "type": "file",
+      "name": "App.tsx",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/App.tsx",
+      "summary": "Root React component that switches between menus, setup, HUD and side panels based on store state.",
+      "tags": [
+        "component",
+        "react",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/App.tsx:Panels",
+      "type": "function",
+      "name": "Panels",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/App.tsx",
+      "lineRange": [
+        8,
+        23
+      ],
+      "summary": "Renders the active side panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/App.tsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/App.tsx",
+      "lineRange": [
+        25,
+        41
+      ],
+      "summary": "Root component routing to screens.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "type": "file",
+      "name": "hud.tsx",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "summary": "In-game HUD React components: resource top bar, build toolbar and panel, inspector, notifications, event cards, reports and toasts.",
+      "tags": [
+        "component",
+        "react",
+        "ui",
+        "hud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:TopBar",
+      "type": "function",
+      "name": "TopBar",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "lineRange": [
+        26,
+        71
+      ],
+      "summary": "Top resource and date bar.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Toolbar",
+      "type": "function",
+      "name": "Toolbar",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "lineRange": [
+        73,
+        101
+      ],
+      "summary": "Build tool toolbar.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:BuildPanel",
+      "type": "function",
+      "name": "BuildPanel",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "lineRange": [
+        116,
+        146
+      ],
+      "summary": "Building selection panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Inspector",
+      "type": "function",
+      "name": "Inspector",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "lineRange": [
+        148,
+        175
+      ],
+      "summary": "Inspection panel for selections.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:EventCard",
+      "type": "function",
+      "name": "EventCard",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "lineRange": [
+        188,
+        209
+      ],
+      "summary": "Pending event choice card.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Report",
+      "type": "function",
+      "name": "Report",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "lineRange": [
+        211,
+        225
+      ],
+      "summary": "Seasonal report panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Cursor",
+      "type": "function",
+      "name": "Cursor",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "lineRange": [
+        227,
+        231
+      ],
+      "summary": "Cursor tooltip.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Toast",
+      "type": "function",
+      "name": "Toast",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "lineRange": [
+        233,
+        238
+      ],
+      "summary": "Toast notification.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:HUD",
+      "type": "function",
+      "name": "HUD",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "lineRange": [
+        250,
+        271
+      ],
+      "summary": "Composes all HUD components.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "type": "file",
+      "name": "menus.tsx",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "summary": "React menu screens: boot, main menu, save list, new-game setup, loading, in-game menu and end screen.",
+      "tags": [
+        "component",
+        "react",
+        "ui",
+        "menus"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:dateText",
+      "type": "function",
+      "name": "dateText",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "lineRange": [
+        12,
+        16
+      ],
+      "summary": "Formats game date text.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Boot",
+      "type": "function",
+      "name": "Boot",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "lineRange": [
+        18,
+        25
+      ],
+      "summary": "Boot screen.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:MainMenu",
+      "type": "function",
+      "name": "MainMenu",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "lineRange": [
+        27,
+        52
+      ],
+      "summary": "Main menu screen.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:SaveList",
+      "type": "function",
+      "name": "SaveList",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "lineRange": [
+        54,
+        86
+      ],
+      "summary": "Save slot list.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Setup",
+      "type": "function",
+      "name": "Setup",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "lineRange": [
+        88,
+        153
+      ],
+      "summary": "New game setup screen.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Loading",
+      "type": "function",
+      "name": "Loading",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "lineRange": [
+        155,
+        158
+      ],
+      "summary": "Loading screen.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:GameMenu",
+      "type": "function",
+      "name": "GameMenu",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "lineRange": [
+        160,
+        184
+      ],
+      "summary": "In-game pause menu.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:EndScreen",
+      "type": "function",
+      "name": "EndScreen",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "lineRange": [
+        186,
+        203
+      ],
+      "summary": "Game over screen.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "type": "file",
+      "name": "panels.tsx",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "summary": "Side panel React components for realm, heroes, magic, council, economy, chronicle and help.",
+      "tags": [
+        "component",
+        "react",
+        "ui",
+        "panels"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:RivalCard",
+      "type": "function",
+      "name": "RivalCard",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        27,
+        52
+      ],
+      "summary": "Rival town card.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:SiteCard",
+      "type": "function",
+      "name": "SiteCard",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        54,
+        68
+      ],
+      "summary": "Realm site card.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:RealmPanel",
+      "type": "function",
+      "name": "RealmPanel",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        70,
+        80
+      ],
+      "summary": "Realm panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:HeroesPanel",
+      "type": "function",
+      "name": "HeroesPanel",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        83,
+        130
+      ],
+      "summary": "Heroes panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:MagicPanel",
+      "type": "function",
+      "name": "MagicPanel",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        133,
+        194
+      ],
+      "summary": "Magic panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:CouncilPanel",
+      "type": "function",
+      "name": "CouncilPanel",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        197,
+        225
+      ],
+      "summary": "Council panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:Spark",
+      "type": "function",
+      "name": "Spark",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        228,
+        238
+      ],
+      "summary": "Sparkline chart.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:EconomyPanel",
+      "type": "function",
+      "name": "EconomyPanel",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        240,
+        265
+      ],
+      "summary": "Economy panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:ChroniclePanel",
+      "type": "function",
+      "name": "ChroniclePanel",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        269,
+        278
+      ],
+      "summary": "Chronicle panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:HelpPanel",
+      "type": "function",
+      "name": "HelpPanel",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "lineRange": [
+        281,
+        297
+      ],
+      "summary": "Help panel.",
+      "tags": [
+        "function",
+        "component",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/tests/determinism.test.ts",
+      "type": "file",
+      "name": "determinism.test.ts",
+      "filePath": "awesome-fantasy-town-simulator/tests/determinism.test.ts",
+      "summary": "Vitest suite verifying RNG and that seeded simulations produce identical state hashes, including across save/load.",
+      "tags": [
+        "test",
+        "determinism",
+        "simulation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/tools/headless.ts",
+      "type": "file",
+      "name": "headless.ts",
+      "filePath": "awesome-fantasy-town-simulator/tools/headless.ts",
+      "summary": "Node CLI that runs a seeded simulation headlessly with autoplay and prints chronicle and balance statistics.",
+      "tags": [
+        "tool",
+        "cli",
+        "simulation",
+        "benchmark"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:feed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:houseNeeds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:nextLevelMissing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:housing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:happiness",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:money",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:immigration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:randomEdge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/economy.ts:forestry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/events.ts:findFeud",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/events.ts:storytellerDaily",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/events.ts:resolveEvent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:heroesDaily",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyArrives",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyLeaves",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:refreshQuests",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:assignQuest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:partyPower",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:resolveQuest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:ruinReward",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/heroes.ts:levelUp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:canResearch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:magicDaily",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:magicTick",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/magic.ts:castSpell",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/pathfind.ts",
+      "target": "class:awesome-fantasy-town-simulator/src/sim/pathfind.ts:Pathfinder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:councilSupport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:politicsDaily",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/politics.ts:changeLaw",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:hexDist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalSite",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:playerStrength",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:addOpinion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:realmDaily",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:rivalAI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:declareWar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:makePeace",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:marchOn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:lairs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/realmsim.ts:trade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+      "target": "class:awesome-fantasy-town-simulator/src/sim/sim.ts:Sim",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:agentBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:unitBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:buildingViews",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:uiState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/snapshot.ts:inspectView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/worker.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:flush",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/worker.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:frame",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/sim/worker.ts",
+      "target": "function:awesome-fantasy-town-simulator/src/sim/worker.ts:loop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/App.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/App.tsx:Panels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/App.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/App.tsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:TopBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Toolbar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:BuildPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Inspector",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:EventCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Report",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Cursor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:Toast",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/hud.tsx:HUD",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:dateText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Boot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:MainMenu",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:SaveList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:Loading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:GameMenu",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/menus.tsx:EndScreen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:RivalCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:SiteCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:RealmPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:HeroesPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:MagicPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:CouncilPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:Spark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:EconomyPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:ChroniclePanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "target": "function:awesome-fantasy-town-simulator/src/ui/panels.tsx:HelpPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

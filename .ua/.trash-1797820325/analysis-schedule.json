@@ -1,0 +1,105 @@
+{
+  "runId": "70a29a55-b13a-4619-a241-1766ecc970f1",
+  "manifestDigest": "91b2b436c0a97d7767f71dbdeef6cf3f1b6b4c8ff192db70b9974d77a61d252a",
+  "completedBatches": [],
+  "batches": [
+    {
+      "batchIndex": 1,
+      "structurePath": "structure-1.json",
+      "inputBytes": 211961,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 33
+    },
+    {
+      "batchIndex": 3,
+      "structurePath": "structure-3.json",
+      "inputBytes": 188639,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 19
+    },
+    {
+      "batchIndex": 2,
+      "structurePath": "structure-2.json",
+      "inputBytes": 177189,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 33
+    },
+    {
+      "batchIndex": 6,
+      "structurePath": "structure-6.json",
+      "inputBytes": 170490,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 13
+    },
+    {
+      "batchIndex": 4,
+      "structurePath": "structure-4.json",
+      "inputBytes": 112645,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 18
+    },
+    {
+      "batchIndex": 5,
+      "structurePath": "structure-5.json",
+      "inputBytes": 92221,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 16
+    },
+    {
+      "batchIndex": 7,
+      "structurePath": "structure-7.json",
+      "inputBytes": 32318,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 7
+    },
+    {
+      "batchIndex": 14,
+      "structurePath": "structure-14.json",
+      "inputBytes": 23657,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 13
+    },
+    {
+      "batchIndex": 13,
+      "structurePath": "structure-13.json",
+      "inputBytes": 7148,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 9
+    },
+    {
+      "batchIndex": 10,
+      "structurePath": "structure-10.json",
+      "inputBytes": 6853,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 7
+    },
+    {
+      "batchIndex": 8,
+      "structurePath": "structure-8.json",
+      "inputBytes": 2431,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 3
+    },
+    {
+      "batchIndex": 9,
+      "structurePath": "structure-9.json",
+      "inputBytes": 1849,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 2
+    },
+    {
+      "batchIndex": 12,
+      "structurePath": "structure-12.json",
+      "inputBytes": 1815,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 2
+    },
+    {
+      "batchIndex": 11,
+      "structurePath": "structure-11.json",
+      "inputBytes": 1613,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 2
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T02:30:00Z",
+  "files": {
+    "awesome-shooter/src/render/levelMesh.js": {
+      "overview": "Turns the axis-aligned box and ramp brushes produced by the level builder into three.js geometry. Static brushes are merged into one mesh per material, and glow strips are merged per colour, which keeps draw calls low. Moving brushes get their own mesh instead. This is the visual half of Step 13: collision.js reads the same brushes for physics, so one level definition drives both gameplay and rendering.",
+      "sections": [
+        {
+          "title": "Imports and material table",
+          "lineRange": [1, 20],
+          "explanation": "The file imports the shared `toon` and `glow` material factories and the procedural `texture` lookup. `TILE = 2` sets the world-space UV scale, so one texture repeat covers 2 metres. `MATS` maps each brush material name to a texture and to a palette colour key. Several entries share a key: `cracked` uses the wall colour with a cracked texture, and `trim`, `dark` and `accent` all use the plain texture. A level's palette can therefore restyle every material without changing this table.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Resolving a material",
+          "lineRange": [22, 27],
+          "explanation": "`materialFor` returns `null` for `glow`, because glow brushes are handled separately by colour. Any other material falls back to `MATS.wall` if the name is unknown and to `palette.wall` if the palette has no matching key. Both fallbacks use `??`, so a typo in a level renders as a wall instead of throwing.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Box faces and world-space UVs",
+          "lineRange": [29, 56],
+          "explanation": "`brushGeometry` appends raw vertex data to shared `pos`, `nor` and `uv` arrays instead of building separate objects, which makes merging cheap. The `quad` helper writes two triangles with a flat normal and projects UVs from the dominant normal axis: XZ for floors and ceilings, ZY for X-facing walls, XY for the rest. Because UVs come from world coordinates, textures line up across neighbouring brushes. A non-ramp brush emits its six box faces and returns early.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Ramp geometry",
+          "lineRange": [57, 86],
+          "explanation": "A ramp rises along `br.axis` (0 for X, otherwise Z) toward `br.dir`. The slope `k = H / L` gives the normal of the sloped top surface, normalised with `Math.hypot(k, 1)`. Each branch emits the sloped top, the bottom, the tall back face at the high end, and two triangular side faces from the `tri` helper. Vertex order changes with `dir` so the faces keep a consistent winding and face outward.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Building a BufferGeometry",
+          "lineRange": [88, 97],
+          "explanation": "`buildGeometry` feeds every brush into the same arrays, then wraps them as `Float32BufferAttribute`s for position (3 components), normal (3) and uv (2). The geometry is non-indexed, which keeps flat-shaded faces simple because no vertices are shared. `computeBoundingSphere` is called so frustum culling works on the merged mesh.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Merging static level meshes",
+          "lineRange": [99, 117],
+          "explanation": "`buildLevelMeshes` groups brushes by material, skipping `dynamicOwned` brushes that belong to movers. Glow brushes use a composite key like `glow:<color>`, so each glow colour gets its own merged mesh, and the colour is read back with `Number(key.slice(5))`. Every group becomes a single `THREE.Mesh`, so a whole level costs about one draw call per material. `matrixAutoUpdate = false` tells three.js not to recompute the matrices of these meshes every frame, because they never move.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Meshes for moving brushes",
+          "lineRange": [119, 125],
+          "explanation": "`brushMesh` builds a standalone mesh for one brush, such as a door or a moving platform. It rebuilds the geometry at the local origin (min at 0,0,0) and places the mesh at `br.min`, so the game can animate it by changing `position`. A comment notes that UVs no longer line up with the world for these brushes, which is an accepted trade-off. The material comes from `matOverride`, then `materialFor`, then a glow material as the final fallback.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "awesome-rts/src/main.jsx": {
+      "overview": "Entry point of the RTS project and still the unchanged Vite + React template. It imports global CSS and mounts `App` into the `#root` element inside React `StrictMode`. Compared with the other games' main.jsx files in Step 14, nothing game-specific has been added yet.",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [1, 4],
+          "explanation": "The file imports `StrictMode` and `createRoot` from React 18+ (`react-dom/client`), the global stylesheet `index.css`, and the root `App` component. Importing CSS directly from JavaScript works because Vite handles the CSS import and injects the styles.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Mounting the root",
+          "lineRange": [6, 10],
+          "explanation": "`createRoot` attaches React to the `#root` div from index.html and renders `App`. In development, `StrictMode` deliberately runs some lifecycles twice to expose side-effect bugs. That is worth remembering if this scaffold later gets a game loop or a WebGL context that should only be created once.",
+          "tourOrder": 14
+        }
+      ]
+    },
+    "awesome-rts/src/App.jsx": {
+      "overview": "The default Vite + React starter component: a hero image, a counter button and links to Vite and React resources. It contains no RTS logic yet, which is the point of Step 14. This scaffold shows the shared starting point that the town sim, the fighter and the shooter each grew from.",
+      "sections": [
+        {
+          "title": "Imports and assets",
+          "lineRange": [1, 5],
+          "explanation": "The component imports `useState` plus three static assets and its stylesheet. Vite turns the image imports into hashed URLs at build time, so the component never hard-codes asset paths.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Counter state and hero",
+          "lineRange": [7, 31],
+          "explanation": "`useState(0)` holds a click counter. The button uses the functional updater `setCount((count) => count + 1)`, which is the safe pattern when the new state depends on the old state. The hero section and the 'Edit src/App.jsx' prompt exist to demonstrate hot module replacement (HMR).",
+          "tourOrder": 14
+        },
+        {
+          "title": "Docs and social links",
+          "lineRange": [33, 122],
+          "explanation": "The rest of the file is static template markup: documentation and community links that use SVG sprites from `/icons.svg` through `<use href>`. None of this matters for a game. It would be replaced once the RTS gets real screens, as the other projects did with their own `ui/App.jsx` routers.",
+          "tourOrder": 14
+        }
+      ]
+    },
+    "awesome-rts/README.md": {
+      "overview": "The stock README from the Vite React template. It describes the React plugin options, the React Compiler and ESLint setup, and does not yet describe the RTS game. In Step 14 it marks awesome-rts as an untouched scaffold, unlike the detailed READMEs of the other three games.",
+      "sections": [
+        {
+          "title": "Template description",
+          "lineRange": [1, 8],
+          "explanation": "This part introduces the minimal React + Vite setup with HMR and ESLint. It names the two official React plugins: `@vitejs/plugin-react` (which this text says uses Oxc) and `@vitejs/plugin-react-swc` (SWC). package.json shows that this project uses the first one.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Compiler and lint notes",
+          "lineRange": [10, 16],
+          "explanation": "The README explains that the React Compiler is off by default for build-performance reasons, and it recommends TypeScript with type-aware lint rules for production apps. The other three games each replaced this README with their own game documentation.",
+          "tourOrder": 14
+        }
+      ]
+    },
+    "awesome-rts/package.json": {
+      "overview": "The npm manifest for the RTS scaffold. It contains only React, React DOM, Vite and ESLint tooling. Step 14 uses it as a baseline: the other games' manifests add dependencies such as three.js and test or validate scripts on top of this same base.",
+      "sections": [
+        {
+          "title": "Package metadata and scripts",
+          "lineRange": [1, 11],
+          "explanation": "`\"type\": \"module\"` makes the `.js` files in this package ES modules. The scripts are the Vite defaults: `dev`, `build`, `preview`, plus `lint`. There is no `test` script yet, unlike the fighter and shooter, which run determinism, rollback and level-validation tests.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Dependencies",
+          "lineRange": [12, 26],
+          "explanation": "The only runtime dependencies are `react` and `react-dom` 19. The dev dependencies are Vite 8, the React plugin and the ESLint flat-config stack, including the react-hooks and react-refresh plugins. There is no rendering library such as three.js yet, so whichever rendering approach the RTS chooses will show up here first.",
+          "tourOrder": 14
+        }
+      ]
+    }
+  }
+}

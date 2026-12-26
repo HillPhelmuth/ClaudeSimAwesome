@@ -1,0 +1,48 @@
+{
+ "batchImportData": {
+  "awesome-fantasy-town-simulator/src/ui/styles.css": [],
+  "awesome-fantasy-town-simulator/tools/gputest.mjs": [],
+  "awesome-fantasy-town-simulator/tools/scene.mjs": [],
+  "awesome-fantasy-town-simulator/tools/shot.mjs": [],
+  "awesome-fantasy-town-simulator/vite.config.ts": [],
+  "awesome-fighter/eslint.config.js": [],
+  "awesome-fighter/src/App.css": [],
+  "awesome-fighter/src/index.css": [],
+  "awesome-fighter/vite.config.js": [],
+  "awesome-rts/eslint.config.js": [],
+  "awesome-rts/src/App.css": [],
+  "awesome-rts/src/App.jsx": [
+   "awesome-rts/src/App.css"
+  ],
+  "awesome-rts/src/index.css": [],
+  "awesome-rts/src/main.jsx": [
+   "awesome-rts/src/App.jsx",
+   "awesome-rts/src/index.css"
+  ],
+  "awesome-rts/vite.config.js": [],
+  "awesome-shooter/eslint.config.js": [],
+  "awesome-shooter/src/App.css": [],
+  "awesome-shooter/src/App.jsx": [
+   "awesome-shooter/src/App.css"
+  ],
+  "awesome-shooter/src/index.css": [],
+  "awesome-shooter/vite.config.js": []
+ },
+ "neighborMap": {
+  "awesome-fighter/src/index.css": [
+   {
+    "path": "awesome-fighter/src/main.jsx",
+    "batchIndex": 5,
+    "symbols": []
+   }
+  ],
+  "awesome-shooter/src/index.css": [
+   {
+    "path": "awesome-shooter/src/main.jsx",
+    "batchIndex": 4,
+    "symbols": []
+   }
+  ]
+ },
+ "semanticContext": null
+}

@@ -1,0 +1,31 @@
+import { Chain, LEG, along, ear, face, hand, limb, mid, trunk, turn } from '../body.js'
+import { MAT, curve, shade } from '../ink.js'
+
+const BODY = [[0, 12, 12], [0.25, 11, 12], [0.5, 12, 12], [0.8, 16, 15], [0.95, 14, 12], [1, 9, 7]], SLV = [[0, 1.35, 1.45], [0.4, 1.4, 1.5], [0.8, 1.5, 1.6], [2, 1, 1]]
+export default {
+  palettes: [
+    { skin: '#f0bd94', hair: '#ff5fa8', hair2: '#ffd23a', top: '#1fc6c9', top2: '#fff4e0', short: '#2a2350', tight: '#4a3f86', boot: '#fff4e0', boot2: '#ff5fa8', wheel: '#ffd23a', glove: '#2a2350', gog: '#ffd23a', aura: '#ff6ec0' },
+    { skin: '#8a5a3e', hair: '#2f2a55', hair2: '#5affd0', top: '#ff7a2f', top2: '#fff0d8', short: '#1f3a3a', tight: '#2f6a62', boot: '#22333a', boot2: '#ff7a2f', wheel: '#5affd0', glove: '#1f3a3a', gog: '#5affd0', aura: '#5affd0' },
+    { skin: '#e0a57c', hair: '#4fb3ff', hair2: '#ffffff', top: '#e23a4a', top2: '#ffffff', short: '#1d2a52', tight: '#33478a', boot: '#e23a4a', boot2: '#ffffff', wheel: '#4fb3ff', glove: '#1d2a52', gog: '#ffffff', aura: '#6cc4ff' },
+    { skin: '#5e3c2b', hair: '#c8ff3a', hair2: '#ff4fd8', top: '#5a2ab0', top2: '#c8ff3a', short: '#1c1530', tight: '#3a2a66', boot: '#1c1530', boot2: '#c8ff3a', wheel: '#ff4fd8', glove: '#c8ff3a', gog: '#ff4fd8', aura: '#c8ff3a' },
+  ],
+  chains: () => ({ a: new Chain(9, 10, { grav: 0.42, drag: 0.9, stiff: 0.7, wind: 0.12 }), b: new Chain(9, 10, { grav: 0.42, drag: 0.9, stiff: 0.45, wind: 0.12 }) }),
+  step(J, W, ch, t, f, floor) { const c = Math.cos(J.headA), s = Math.sin(J.headA), at = (x, y) => W(J.head[0] + x * c - y * s, J.head[1] + x * s + y * c), a = at(-20, 20), b = at(4, 26); ch.a.step(a[0], a[1], -f, 0.5, t, floor); ch.b.step(b[0], b[1], -f, 0.8, t + 14, floor) },
+  draw(k, J, c) {
+    const p = c.p, sk = { mat: MAT.skin }, [hN, hF] = c.hs, r = c.r
+    const tail = (ch, w) => { const P = curve(ch.local(k), false, 3), W = (t) => w * (0.45 + 1.15 * Math.sin(Math.min(1, t * 1.12) * 2.75)) * (t > 0.9 ? 0.6 : 1); k.group(() => { k.tube(P, W, p.hair); const i = Math.floor(P.length * 0.7); k.tube(P.slice(i), (t) => W(0.7 + t * 0.3) * 1.02, p.hair2, { cap: 2 }) }); k.line(P.slice(4, -5), 1.4, shade(p.hair, -0.35)); k.line(P.slice(3, -8).map(([x, y]) => [x + 3, y + 3]), 1.2, shade(p.hair, 0.5)) }
+    tail(c.ch.b, 9)
+    const arm = (s, el, ha, h) => { k.group(() => { limb(k, s, el, ha, 7.2, p.skin, sk); hand(k, ha, el, h, 8.8, p.glove, shade(p.glove, 0.4)); limb(k, s, el, ha, 7.2, p.top, { prof: SLV, t1: 0.72, cap: 1 }) }); const d = along(s, el); k.line([d(18, 10), d(17.5, 0), d(18, -11)], 2, p.top2); k.group(() => { const e = along(el, ha); k.tube([e(16, 0), e(22, 0)], () => 5.6, p.hair2, { cap: 0 }) }, 1.4) }
+    // boots the size of toolboxes
+    const boot = (an, to) => { const L = 40, d = turn(an, Math.atan2(to[1] - an[1], to[0] - an[0]) + 0.36, 1), P = (l) => l.map(([x, y]) => d(x * L, y * L)), wl = (x) => { const q = d(x * L, -0.44 * L); k.ell(q[0], q[1], L * 0.17, L * 0.17, 0, p.wheel, { seg: 12 }) }; k.group(() => { wl(-0.12); wl(0.86) }, 2.2); k.group(() => { k.blob(P([[-0.46, 0.96], [0.3, 0.9], [0.46, 0.42], [0.86, 0.36], [1.16, 0.12], [1.2, -0.2], [0.5, -0.28], [-0.44, -0.27], [-0.52, 0.2]]), p.boot, { n: 4, mid: d(L * 0.3, 0) }); k.tube(P([[-0.5, -0.29], [0.3, -0.31], [1.2, -0.27]]), () => L * 0.1, p.boot2) }, 2.6); k.patch(P([[0.72, 0.3], [1.12, 0.12], [1.16, -0.16], [0.8, -0.18]]), p.boot2, { n: 3 }); k.line(P([[-0.46, 0.72], [0.32, 0.66]]), 3.2, p.boot2); if (k.mode) { for (const y of [0.46, 0.26, 0.08]) k.line(P([[0.12, y + 0.05], [0.5, y - 0.06]]), 1.5, shade(p.boot, p.boot === '#fff4e0' ? -0.5 : 0.5)); for (const x of [-0.12, 0.86]) k.dot(...d(x * L, -0.44 * L), L * 0.06, L * 0.07, 0, shade(p.wheel, -0.6)) } }
+    const leg = (h, kn, an, to) => { k.group(() => { limb(k, h, kn, an, 10, p.tight, { prof: LEG }); limb(k, h, kn, an, 11, p.short, { prof: [[0, 1.4, 1.5], [0.6, 1.35, 1.35], [2, 1.1, 1.1]], t1: 0.62, cap: 1 }) }); k.group(() => { const u = along(h, kn), L = Math.hypot(kn[0] - h[0], kn[1] - h[1]); k.ell(...u(L, 2.5), 8.6, 7.4, 0, p.boot2) }, 1.8); boot(an, to) }
+    arm(J.shF, J.elF, J.haF, hF); leg(J.hiF, J.knF, J.anF, J.toF)
+    let m; k.group(() => { k.tube([J.chest, J.neck, mid(J.neck, J.head, 0.3)], () => 5.6, p.skin, sk); m = trunk(k, J, BODY, p.top) }); k.line(curve([m(0.52, 1), m(0.48, 0), m(0.52, -1)], false, 4), 4.6, p.top2); k.line(curve([m(0.96, 0.72), m(0.86, 0.35), m(0.98, -0.1)], false, 3), 2.4, p.top2); if (k.mode) { const s = m(0.72, 0.1); k.star(s[0], s[1], 2.4, 5.6, 5, 0.3, p.hair2, 1, MAT.flat) }
+    leg(J.hiN, J.knN, J.anN, J.toN); k.group(() => k.tube(curve([m(0.08, -1), m(0.04, 0), m(0.08, 1)], false, 4), () => 3, p.hair2, { cap: 0 }), 1.5)
+    const f = turn(J.head, J.headA, r), H = (l) => l.map(([x, y]) => f(x, y)); k.group(() => { k.blob(H([[-0.86, 0.1], [-0.7, 0.74], [-0.05, 1], [0.62, 0.84], [0.88, 0.36], [0.88, -0.1], [0.78, -0.52], [0.4, -0.88], [0.02, -0.82], [-0.54, -0.4]]), p.skin, sk) }); ear(k, f, r, p.skin); face(k, f, c.e, { skin: p.skin, brow: shade(p.hair, -0.45), blink: c.blink, r: r * 0.92, wide: 1.16, eye: '#2a5a8a' }); k.line(H([[0.62, -0.1], [0.94, -0.16]]), 3.4, p.top2)
+    // fringe, goggles pushed up, tails tied high
+    k.group(() => { k.blob(H([[-0.7, -0.3], [-0.98, 0.16], [-0.98, 0.7], [-0.6, 1.14], [0.08, 1.24], [0.72, 1.02], [1.02, 0.5], [0.86, 0.3], [0.66, 0.6], [0.46, 0.32], [0.26, 0.62], [0.02, 0.34], [-0.2, 0.62], [-0.42, 0.2], [-0.5, -0.1]]), p.hair, { sharp: true, mid: f(-0.1, 0.84) }) }); k.line(H([[-0.5, 0.5], [-0.3, 0.9], [0, 1.08]]), 1.3, shade(p.hair, 0.5)); k.group(() => { k.tube(curve(H([[-0.92, 0.66], [-0.3, 0.98], [0.44, 0.96], [0.9, 0.64]]), false, 3), () => 3, shade(p.short, 0.12)); k.ell(...f(0.22, 0.98), r * 0.26, r * 0.22, J.headA, p.gog, { mat: MAT.metal }); k.ell(...f(0.7, 0.8), r * 0.18, r * 0.2, J.headA - 0.4, p.gog, { mat: MAT.metal }) }, 1.7); k.dot(...f(0.22, 0.98), r * 0.17, r * 0.14, J.headA, '#2b2440'); k.dot(...f(0.7, 0.8), r * 0.11, r * 0.13, J.headA - 0.4, '#2b2440'); k.line(H([[0.14, 0.94], [0.26, 1.06]]), 1.6, '#ffffff')
+    for (const [x, y] of [[0.16, 1.14], [-0.84, 0.84]]) k.group(() => k.ell(...f(x, y), r * 0.22, r * 0.22, 0, p.hair2), 1.8)
+    tail(c.ch.a, 10.5); arm(J.shN, J.elN, J.haN, hN)
+  },
+}

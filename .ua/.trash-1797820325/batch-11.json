@@ -1,0 +1,69 @@
+{
+  "nodes": [
+    {
+      "id": "document:awesome-rts/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "awesome-rts/README.md",
+      "summary": "Unmodified Vite React template README describing the React plugins, React Compiler opt-in and how to expand the ESLint configuration; it does not yet describe the RTS game itself.",
+      "tags": [
+        "documentation",
+        "boilerplate",
+        "vite",
+        "overview"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-rts/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "awesome-rts/index.html",
+      "summary": "Vite HTML shell for the RTS project that provides the #root mount point and loads src/main.jsx as an ES module.",
+      "tags": [
+        "entry-point",
+        "html-shell",
+        "vite",
+        "markup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:awesome-rts/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "awesome-rts/package.json",
+      "summary": "npm manifest for awesome-rts declaring React 19 with Vite dev/build/preview and ESLint scripts; no test runner or three.js dependency.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "dependencies",
+        "npm"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:awesome-rts/index.html",
+      "target": "file:awesome-rts/src/main.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:awesome-rts/README.md",
+      "target": "file:awesome-rts/eslint.config.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:awesome-rts/package.json",
+      "target": "file:awesome-rts/eslint.config.js",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

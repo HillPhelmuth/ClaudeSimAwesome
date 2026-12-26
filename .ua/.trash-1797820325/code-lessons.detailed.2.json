@@ -1,0 +1,427 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T02:40:00Z",
+  "files": {
+    "awesome-fighter/src/main.jsx": {
+      "overview": "Browser entry point for Thunderhold Throwdown. It imports global CSS and mounts the root `App` component from `ui/App.jsx` into the `#root` element. This is the first file covered in the fighter part of the tour; everything else is reached through the screen router it mounts.",
+      "sections": [
+        {
+          "title": "Mounting the React root",
+          "lineRange": [1, 10],
+          "explanation": "Uses React 18's `createRoot` API to render `<App />` inside `StrictMode`. StrictMode double-invokes some lifecycle work in development, which helps surface side effects; this matters here because the fight screen owns long-lived resources like a WebGL renderer and requestAnimationFrame loops that must clean up correctly. The file has no game logic: all routing and state live in `App`.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "awesome-fighter/src/ui/App.jsx": {
+      "overview": "The root screen router for the fighter. A single `screen` state object (an id plus props) decides which menu or mode is rendered: title, main menu, versus/CPU/training character select, the fight screen, arcade, online, couch party modes, tutorials, replays and the gallery. It also builds the `setup` objects that `FightScreen` (and ultimately `FightController`) consume, and adds gamepad navigation for menus. In the tour it is the entry point that wires menus to every game mode.",
+      "sections": [
+        {
+          "title": "Imports and device constants",
+          "lineRange": [1, 23],
+          "explanation": "Pulls in every screen component plus content tables (`FIGHTERS`, `LESSONS`, `STORY`), replay helpers and `SIM_VERSION`. `DEV` assigns separate keyboard and pad combos to each player for local versus, while `SOLO` merges all devices into one so a lone player can use any input. `seed()` uses `Math.random` only at the UI layer to pick a match seed; the sim itself never touches `Math.random`, which keeps it deterministic.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Screen state and navigation",
+          "lineRange": [25, 37],
+          "explanation": "`screen` is a plain `{ id, ...props }` object and `go()` switches screens while playing a menu sound, so no router library is needed. Effects sync audio settings once and play menu music on menu-like screens. `watchReplay` shows the pattern every mode uses: it builds a `setup` with `mode`, `cfg` and `players` (here both of type `replay`) and routes to the `fight` screen.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Screen switch: menus and modes",
+          "lineRange": [38, 128],
+          "explanation": "A large `switch` renders each screen. The versus/CPU/training case shares one `CharSelect` and converts its result into a fight `setup`, choosing player types (`local`, `cpu`, `dummy`) and devices per mode. The `fight` case wraps `FightScreen` and implements rematch by re-routing with a new seed and a random `key`, which forces React to remount the screen and start a fresh controller. Other cases delegate to self-contained components like `Online`, `Arcade` and the couch modes.",
+          "tourOrder": 7
+        },
+        {
+          "title": "MenuBtn and Tutorials",
+          "lineRange": [130, 173],
+          "explanation": "`MenuBtn` is a small presentational button with a label, subtitle and hover sound. `Tutorials` groups `LESSONS` by level and launches each one as a `tutorial`-mode fight against a dummy with a fixed seed of 1, so lessons are reproducible. `onNextLesson` closes over the lesson index to chain lessons without returning to the menu."
+        },
+        {
+          "title": "Replays browser",
+          "lineRange": [175, 203],
+          "explanation": "Lists saved replays from local storage, showing fighters, date, mode, length and winner. Replays are input logs, so playback is only enabled when the replay's `v` matches the current `SIM_VERSION`; an older sim could produce different results from the same inputs. Export uses a Blob download and import parses a JSON file straight into `onWatch`."
+        },
+        {
+          "title": "Gallery screen",
+          "lineRange": [205, 233],
+          "explanation": "Shows each fighter's 3D preview, bio, mastery level and arcade best score, plus prologue and ending story panels. The boss `curator` is only unlocked once any arcade ending is recorded in the profile. It reuses `MoveList` from `FightScreen.jsx` so move data is presented the same way in both places."
+        },
+        {
+          "title": "Gamepad menu navigation",
+          "lineRange": [235, 255],
+          "explanation": "`useGamepadMenus` runs a requestAnimationFrame loop on every non-fight screen, polls a `MenuNav` helper, and moves DOM focus through enabled buttons, selects and inputs. Using native focus and `.click()` means any menu works with a gamepad without per-screen wiring. The loop is skipped on the fight screen, where `FightController` owns input instead."
+        }
+      ]
+    },
+    "awesome-fighter/src/game/sim/sim.js": {
+      "overview": "The deterministic fixed-point combat core of Thunderhold Throwdown. `step(state, input0, input1)` advances one 60 Hz frame and mutates a plain state object holding integers only, with no `Math.random`, `Date` or render dependencies. It contains match setup, the fighter state machine, motion-input parsing for specials and supers, grabs, projectiles, hit resolution with combo scaling, pushboxes, KO and round flow, plus `cloneState` and `checksum`, which the rollback netcode relies on. This is the central file of tour step 8 and the foundation for step 9.",
+      "sections": [
+        {
+          "title": "Determinism rules and imports",
+          "lineRange": [1, 15],
+          "explanation": "The header comment states the rules that make rollback possible: integers only in state, no randomness or time, no render/audio coupling. Imports come from sibling sim modules (`constants`, `input`, `world`, `mechanics`) and the content roster. `SIM_VERSION` tags states and replays so incompatible replays can be rejected, and `MOTION_ORDER` fixes the priority in which special-move motions are checked.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Match and round setup",
+          "lineRange": [17, 98],
+          "explanation": "`createMatch` normalizes a config (fighters, schemes, stage, mods, seed, handicap) and builds the full state: frame counter, phase, timer, both fighters, projectiles, objects and an event list. `makeFighter` creates a flat object with every per-fighter field the sim needs, including stats and per-character mechanic state via `initMech`. `resetRound` puts fighters at symmetric start positions using `px()` sub-pixel conversion; keeping the state as plain data is what lets `structuredClone` snapshot it cheaply.",
+          "tourOrder": 8
+        },
+        {
+          "title": "The per-frame step",
+          "lineRange": [100, 142],
+          "explanation": "`step` clears events, increments the frame and feeds each player's button bits into their input buffer before anything else. Phases gate the work: the intro counts up, super freeze and cinematics short-circuit the frame, and a KO uses a deterministic slow-motion (skipping odd frames) instead of wall-clock time. During the fight it updates fighters, projectiles and objects, then resolves hits, pushes, facing and KO in a fixed order, which is essential for both machines to agree.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Fighter state machine and physics",
+          "lineRange": [144, 326],
+          "explanation": "`updateFighter` decrements hitstop and timers, runs character mechanics, triggers Redline when health drops under a threshold, and then dispatches on `f.st` (idle, prejump, air, land, dash and so on). Hitstop returns early so the whole fighter freezes on impact. Helpers like `toIdle`, `endStun`, `applyPush` and `airPhysics` handle state exits and integer gravity, with velocities scaled by integer percentages (`speedMul(f) / 100 | 0`) to avoid floats."
+        },
+        {
+          "title": "Neutral, dashes and input parsing",
+          "lineRange": [327, 605],
+          "explanation": "`neutral` handles walking, crouching, jumping and dashes, and `tryActions` picks the next action in priority order: supers, then specials, then normals, respecting chain and cancel rules in its `ctx`. `superInput` and `specialInput` read motion inputs (quarter circles, dragon punch and so on) from the buffered direction history, and handle the Simple control scheme and EX versions that cost Volt meter. `checkVoltInputs` implements system mechanics triggered by Snap plus Throw, such as Shatter (a combo breaker usable in hitstun) and Volt Cancel."
+        },
+        {
+          "title": "Moves, grabs and cinematic finale",
+          "lineRange": [606, 803],
+          "explanation": "`startMove` begins a move and `updateAttack` advances it through startup, active and recovery frames read from the move data in `moves.js`, including movement, projectile spawning and cancels. The grab section resolves throws, throw techs inside a frame window, and command grabs. `updateCine` drives the level-3 Finale cinematic, during which `step` skips normal fighter updates."
+        },
+        {
+          "title": "Projectiles and hit detection",
+          "lineRange": [804, 893],
+          "explanation": "`resolveHits` collects pending hits from active move hitboxes and live projectiles, checking invulnerability, juggle limits and hurtbox overlap, and only applies them after both sides are checked. As the comment on `classify` notes, counter-hit classification is captured before any hit is applied so simultaneous trades are fair regardless of player index. `canBlock` derives high or low guard from holding away from the attacker, with down-back meaning a low block."
+        },
+        {
+          "title": "Applying hits and damage",
+          "lineRange": [894, 1095],
+          "explanation": "`applyHit` handles block versus hit, Snap parries, hitstop, hitstun, knockdowns, launches, chip damage and meter gain, emitting events for the renderer and audio. `applyDamage` uses integer combo scaling (10% less per hit down to a minimum), character and scheme multipliers, and prevents chip damage from killing. `gainVolt` adds Volt meter with a Redline bonus and denies meter to players who stall by backing away too long."
+        },
+        {
+          "title": "Push, facing, KO and rounds",
+          "lineRange": [1096, 1210],
+          "explanation": "`resolvePush` keeps fighters inside the stage and separated by pushboxes, and `updateFacing` turns them toward each other. `checkKO` switches to the `ko` phase (handling double KOs as a draw) and `timeOut` decides by health percentage computed in integers. `endRound` tallies wins, sets the final `result` when someone reaches `toWin`, or starts the next round via `resetRound`."
+        },
+        {
+          "title": "Clone, checksum and frame meter",
+          "lineRange": [1211, 1258],
+          "explanation": "`cloneState` is just `structuredClone`, which works because the state is plain data. `checksum` is an FNV-1a hash over gameplay-relevant fields (positions, health, meter, timers, state names, projectiles) using `Math.imul` for 32-bit integer multiplication; rollback peers exchange these to detect desyncs. `frameKind` classifies each fighter frame (startup, active, recovery, hitstun and so on) for the training-mode frame meter.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "awesome-fighter/src/game/sim/constants.js": {
+      "overview": "Core numeric constants for the deterministic simulation. It defines the frame rate, the sub-pixel unit and its `px()` converter, stage and physics limits, round timing, the input button bit layout, and tuning values for systems like hitstop, Snap parries, Volt meter and supers. Tour step 8 points to this file as the source of fixed-point units that keep the sim free of floating-point drift.",
+      "sections": [
+        {
+          "title": "Frame rate and sub-pixel units",
+          "lineRange": [1, 14],
+          "explanation": "All positions and velocities are integers measured in subpixels, with `SUB = 100` per pixel, and `px(n)` converts design-time pixel values with `Math.round`. Stage size, max separation, gravity (in subpixels per frame squared), round length and health are all expressed this way. Rounding at definition time means later sim math stays integer-only, so two machines compute identical results.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Volt gauge and button bits",
+          "lineRange": [16, 34],
+          "explanation": "The Volt gauge holds 3 bars of 100. Buttons are single bits in a bitmask (`B.UP = 1` through `B.THROW = 512`), so one frame of input fits in two bytes on the wire, as the comment notes. This compact representation is what the rollback session sends and what replays store per frame.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Hitstop and Snap tuning",
+          "lineRange": [36, 53],
+          "explanation": "`HITSTOP` gives freeze frames per attack tier, with extra frames for counter-hits and punishes. The `SNAP` object groups every timing and cost for the universal parry: active window, whiff recovery, cooldown, hitstop for each side, stagger and the hard-snap window and cost. Grouping tuning values like this lets designers balance the system without hunting through sim code."
+        },
+        {
+          "title": "Meter costs and misc tuning",
+          "lineRange": [55, 63],
+          "explanation": "Defines costs for Volt Cancel, Shatter and EX moves, the Redline health threshold, damage reduction for the Simple control scheme, the throw tech window, and super freeze and finale cinematic lengths. All values are integers in frames, percentages or meter units."
+        }
+      ]
+    },
+    "awesome-fighter/src/game/content/moves.js": {
+      "overview": "Move builders that turn compact definitions into the plain move objects the sim reads. `move()` fills defaults for every field, `universalNormals()` generates the shared set of normals with per-archetype tuning, `superMoves()` builds each fighter's three super levels from templates, and `frameData()` derives startup and advantage numbers from the data. It embodies the 'fighters are data' approach described in tour step 8.",
+      "sections": [
+        {
+          "title": "The move() builder",
+          "lineRange": [1, 47],
+          "explanation": "Every move is a plain object with timing (startup, active, recovery), damage, hitstun and blockstun, tier, guard height, hitbox, multi-hit settings, cancel rules, invulnerability windows, armor, velocity, projectile, grab and animation keys. `move()` applies defaults with `??` and `||`, so fighter files only specify what differs. Units are frames and pixels here; the sim converts pixels to subpixels, keeping content files readable.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Universal normals",
+          "lineRange": [49, 68],
+          "explanation": "`universalNormals` builds the standard light, medium and heavy normals for standing, crouching and jumping, plus a throw. Archetype tuning is applied through small helpers: `speed` shifts startup (never below 3), `reach` scales hitbox width, `dmg` scales damage and `height` scales hitbox height. Chain lists encode which normals can combo into each other, and `cancel: 'sp'` marks moves cancellable into specials.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Super move templates",
+          "lineRange": [70, 95],
+          "explanation": "`superMoves` produces three supers per fighter: Spark (level 1, 100 meter), Surge (level 2, 200) and Finale (level 3, 300, with a cinematic). Each fighter supplies only names, poses and overrides; the templates fill in invulnerability frames, hit counts and launches. `FINALE_TUNE` scales all finale damage down globally, with a comment explaining it keeps meter-plus-finale combos under a damage budget checked by a fuzzer."
+        },
+        {
+          "title": "Derived frame data",
+          "lineRange": [97, 104],
+          "explanation": "`frameData` computes total frames and on-block and on-hit advantage from the move definition itself, so displayed frame data is never hand-typed and cannot drift from the real behavior. Advantage is measured from the last active frame, and knockdown or launch moves report `KD` instead of a number."
+        }
+      ]
+    },
+    "awesome-fighter/src/game/content/roster.js": {
+      "overview": "The fighter registry. It imports each fighter's data module, exposes the `FIGHTERS` map and the `PLAYABLE` list, and builds a per-fighter index of every move by id for fast lookup. Many modules depend on it, including the sim, renderer, UI and AI, which is why tour step 8 calls it out.",
+      "sections": [
+        {
+          "title": "Fighter imports and registry",
+          "lineRange": [1, 12],
+          "explanation": "Imports nine fighter definition modules and exports them as `FIGHTERS`. `PLAYABLE` lists the eight selectable fighters; `curator` is the arcade boss and is left out, which is why other screens add it back explicitly when needed.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Move index and lookups",
+          "lineRange": [14, 30],
+          "explanation": "At module load, each fighter's normals, specials (L, M, H, EX and `any` variants) and supers are flattened into an id-keyed map. `getMove(fid, mid)` then resolves a move in constant time, which matters because the sim looks up the current move every frame. Since ES modules evaluate once, the index is built a single time and shared. `SYSTEM` is an empty placeholder for universal system moves.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "awesome-fighter/src/game/net/rollback.js": {
+      "overview": "A GGPO-style rollback netcode session that is transport-agnostic: it is given a `send` function and fed incoming messages. It schedules local inputs with a small delay, predicts missing remote inputs by repeating the last known one, keeps per-frame state snapshots, and rewinds and resimulates when a prediction proves wrong. It also exchanges periodic checksums to detect desyncs, and includes an in-memory lossy transport pair for tests. This is the core of tour step 9.",
+      "sections": [
+        {
+          "title": "Session state",
+          "lineRange": [1, 35],
+          "explanation": "The session owns a sim state created by `createMatch` and stores inputs per player per frame, predicted remote inputs, the confirmed remote frontier (`lastRemote`) and a map of snapshots. `MAX_ROLLBACK = 8` caps how many frames can be resimulated, and `REDUNDANCY = 60` bounds how many past inputs are resent per packet. The match id `mid` (from the seed) filters stray messages from other matches.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Sending local inputs",
+          "lineRange": [37, 53],
+          "explanation": "`addLocalInput` schedules the input `delay` frames ahead, filling earlier gaps with zero at match start, which hides some latency without rollback. `sendInputs` resends every local input the remote has not acknowledged (up to the redundancy window) in one message. Because each packet carries a range of inputs, losing any single packet does no harm, which is why an unreliable WebRTC channel is fine.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Receiving and detecting mispredictions",
+          "lineRange": [55, 82],
+          "explanation": "On an `in` message, `receive` records new remote inputs, updates the remote's frame and acknowledgment, and advances the contiguous confirmed frontier. If a frame had been simulated with a predicted input that differs from the real one, it marks `pendingRollback` at the earliest such frame. `ck` messages carry remote checksums for desync comparison.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Prediction and pacing",
+          "lineRange": [84, 115],
+          "explanation": "`remoteInputFor` returns the confirmed input or predicts by repeating the last known one, which is usually right because players hold buttons across many frames. `canAdvance` refuses to run more than `MAX_ROLLBACK` frames past the confirmed remote input, and `shouldWait` occasionally pauses when this side gets too far ahead, balancing frame advantage. `stepOne` assembles the two inputs in player order and calls the sim's `step`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Rollback and advance",
+          "lineRange": [117, 147],
+          "explanation": "`advance` first handles a pending rollback: restore the snapshot from just before the bad frame, then resimulate every frame up to the current one with corrected inputs, re-snapshotting along the way. It then steps one new frame if allowed, counting stalls otherwise, and prunes old snapshots. Re-simulated events are returned too, so callers (like the renderer) deduplicate by frame and type.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Checksums and desync detection",
+          "lineRange": [149, 173],
+          "explanation": "Every 30 frames, once a frame is fully confirmed with no predictions up to it, `publishChecks` computes the sim `checksum` of that frame's snapshot and sends it. `compareChecks` reports a desync the first time local and remote checksums disagree. Only confirmed frames are checked, since predicted frames may legitimately differ until rollback corrects them.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Stats for the HUD",
+          "lineRange": [175, 186],
+          "explanation": "`stats` exposes frame, delay, frame advantage over the remote, rollback count and last rollback length, stalls and desync status. `FightController` passes this to the HUD for the online network overlay."
+        },
+        {
+          "title": "Lossy in-memory transport",
+          "lineRange": [188, 214],
+          "explanation": "`makeLossyPair` creates two connected endpoints for tests with configurable latency, jitter and loss, driven by a seeded xorshift generator so test runs are reproducible. Messages are deep-copied via JSON to mimic serialization and are delivered when the virtual clock advanced by `tick()` reaches their arrival time.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "awesome-fighter/src/game/net/transport.js": {
+      "overview": "Network transports for online play. `WebRTCTransport` opens an unordered, unreliable DataChannel using copy-paste signalling codes, so no game server is needed. `TabTransport` links two browser tabs on the same machine through a BroadcastChannel for testing. Both share a base class that supports optional simulated latency and packet loss. The rollback session in tour step 9 sends and receives through these.",
+      "sections": [
+        {
+          "title": "STUN servers and code encoding",
+          "lineRange": [1, 13],
+          "explanation": "Public STUN servers help peers discover their public addresses. `encode` and `decode` turn a session description into a base64 string that players can copy and paste; the `encodeURIComponent`/`unescape` dance makes `btoa` safe for non-ASCII text.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Base transport with net simulation",
+          "lineRange": [15, 30],
+          "explanation": "`Base` manages message and status handler sets, each registration returning an unsubscribe function. `deliver` applies simulated loss (random drop) and latency (via `setTimeout`) before dispatching. The UI sets `sim` from the Online screen's latency and loss fields, which lets developers stress-test rollback on a local connection.",
+          "tourOrder": 9
+        },
+        {
+          "title": "WebRTC DataChannel transport",
+          "lineRange": [32, 74],
+          "explanation": "The host calls `createOffer`, which creates a DataChannel with `ordered: false, maxRetransmits: 0`, so lost packets are never retried, the UDP-like behavior rollback wants. The guest calls `acceptOffer` to produce an answer code, and the host finishes with `acceptAnswer`. `waitIce` waits for ICE gathering, with a 2.5-second timeout, so candidates are embedded in the code instead of needing trickle signalling.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Tab-to-tab transport",
+          "lineRange": [76, 98],
+          "explanation": "`TabTransport` uses a BroadcastChannel named per room, tags messages with the sender's role and ignores its own. A `__hello` handshake (answered once, and retried every 500 ms until open) marks the connection open on both sides. This gives a zero-setup way to play both sides in two tabs while still going through the real rollback code."
+        }
+      ]
+    },
+    "awesome-fighter/tests/rollback.test.js": {
+      "overview": "Vitest suite for the rollback netcode. For three fighter pairings it runs a sync test from `scripts/sync-test.js` over a simulated lossy, laggy link and asserts that the two peers never desync. Tour step 9 cites it as proof that prediction and resimulation produce identical states on both sides.",
+      "sections": [
+        {
+          "title": "Sync tests across fighter pairs",
+          "lineRange": [1, 14],
+          "explanation": "Each case runs 1800 frames (30 seconds) with 5 frames of latency, 3 of jitter and 15% packet loss, seeded from the first fighter's name length for reproducibility. It asserts no desyncs, final agreement, more than 20 checksum comparisons, and that at least one rollback actually happened. That last check ensures the test exercises the rollback path instead of passing trivially on a perfect link.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "awesome-fighter/src/ui/Online.jsx": {
+      "overview": "The online play screen. It walks players through choosing a connection (WebRTC with copy-paste codes, or two browser tabs), a lobby where each side picks a fighter and readies up, and a match rendered through `FightScreen` in `online` mode with the transport, local side and input delay. It also handles ping measurement, automatic input delay, rematches and desync notices. Tour step 9 pairs it with the transport and rollback modules it drives.",
+      "sections": [
+        {
+          "title": "Imports and screen state",
+          "lineRange": [1, 28],
+          "explanation": "State tracks the wizard step, role (host or guest), signalling codes, connection status, tab room name, simulated network settings, both players' picks, stage, the active match, rematch flags, ping, delay preference and desync frame. The transport is kept in a ref (`tRef`) rather than state, because it is a long-lived mutable object that should not trigger re-renders.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Binding a transport",
+          "lineRange": [30, 45],
+          "explanation": "`bind` stores the transport and subscribes to status and messages. When the link opens, it moves to the lobby and sends this player's pick. A small lobby protocol rides the same channel as gameplay: `pick`, `ping`/`pong`, `start`, `rematch` and `lobby` messages. The rollback `in` and `ck` messages are consumed separately by `FightController`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Lifecycle effects and auto delay",
+          "lineRange": [47, 56],
+          "explanation": "Effects close the transport on unmount, ping once per second in the lobby, resend picks when they change, and push simulated latency and loss into `transport.sim`. Auto input delay is derived from round-trip ping: roughly half the ping in 16.7 ms frames plus one, clamped to 1 through 4 frames. More delay means fewer rollbacks at the cost of responsiveness.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Starting matches and rematches",
+          "lineRange": [58, 69],
+          "explanation": "Only the host starts a match: it resolves the stage choice, generates a random seed, and sends a `start` message with the config and delay so both peers create identical sims. The rematch effect starts a new match when both flags are set. Having one authority choose seed and config avoids the two sides disagreeing on initial state."
+        },
+        {
+          "title": "Rendering the online match",
+          "lineRange": [71, 89],
+          "explanation": "When a match exists, the host is player 0 and the guest player 1; the remote side gets a `remote` player type. The `online` block passes the transport, local index and delay to `FightScreen`, which builds a `FightController` that creates the `RollbackSession`. A desync callback surfaces a toast asking the player to report the replay.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Connection wizard steps",
+          "lineRange": [91, 155],
+          "explanation": "The `choose` step offers hosting or joining by code, tab-based testing with a room name, simulated latency and loss inputs, and an input delay selector. The `host` step shows the offer code and accepts the answer; `join` accepts the host's code and shows an answer to send back; `wait` covers the tab handshake. Errors from bad codes are caught and shown in the status line."
+        },
+        {
+          "title": "Lobby",
+          "lineRange": [156, 184],
+          "explanation": "Shows both players' fighter previews, fighter and control-scheme selects and ready toggles, plus ping and the chosen delay. Changing fighter resets ready so a player cannot swap after readying. Only the host sees the stage picker and the Start button, enabled once both sides are ready."
+        }
+      ]
+    },
+    "awesome-fighter/src/game/FightController.js": {
+      "overview": "Runs a live fight. It owns the fixed 60 Hz accumulator loop, gathers inputs from local devices, CPU AI, dummies, replays or the rollback session, steps the sim, and feeds events to the renderer, HUD and audio. It also implements training-mode tools (dummy recording and playback, health refill, position reset), replay seeking and takeover, and saves replays when a match ends. Tour step 10 presents it as the piece that ties sim, netcode and presentation together.",
+      "sections": [
+        {
+          "title": "Imports and step length",
+          "lineRange": [1, 16],
+          "explanation": "The header lists supported modes. Imports bring together the sim, CPU AI, input devices, rollback session, replay recorder, renderer, HUD and audio, which makes this the integration point of the fighter. `STEP_MS` is one 60 Hz frame in milliseconds.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Constructor and mode setup",
+          "lineRange": [18, 65],
+          "explanation": "Creates the renderer, HUD and audio, then sets up state by mode: online wraps a `RollbackSession` that sends over the transport and receives only `in` and `ck` messages; replay seeks a `ReplayPlayer` to frame 0; other modes call `createMatch`. A `Recorder` logs inputs for most modes, and CPU or dummy players get a `CPU` with a seed derived from the match seed so AI behavior is reproducible.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Training setup and loop control",
+          "lineRange": [67, 103],
+          "explanation": "`setupTraining` creates training options, skips the intro, sets `toWin` to 99 and snapshots the start state for resets. `start` launches a requestAnimationFrame loop and plays music for the opponent's theme; `stop` cancels it, unsubscribes from the transport and disposes the renderer. `setPaused` resets the timestamp so a pause does not cause a burst of catch-up frames."
+        },
+        {
+          "title": "Fixed-timestep frame loop",
+          "lineRange": [105, 149],
+          "explanation": "`frame` uses an accumulator: real elapsed time (capped at 250 ms, scaled by training speed) is added, and the sim ticks once per 16.7 ms, at most 5 times per animation frame, discarding the backlog beyond that to avoid a spiral of death. Rendering happens once per display frame regardless of how many sim ticks ran, which decouples sim rate from monitor refresh. Events from all ticks go to audio, HUD and an optional callback, then the renderer and HUD draw the latest state.",
+          "tourOrder": 10
+        },
+        {
+          "title": "One simulation tick",
+          "lineRange": [151, 194],
+          "explanation": "In online mode, the tick adds the local input to the session, may wait for frame-advantage balancing, and calls `advance`, which can roll back; the controller then adopts the session's state and records confirmed inputs. Replay mode steps the replay player. Otherwise it collects bits from local devices, CPU or dummy AI, takeover logic, training playback or tutorial scripts, then calls `step` directly. The renderer only ever reads `this.state`, so swapping it after a rollback has no visual side effects.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Match end and replay save",
+          "lineRange": [196, 209],
+          "explanation": "When the sim reports the `over` phase outside training, it waits 200 frames for the win animation, finishes the recording, saves the replay unless disabled, and calls `onEnd` with the result, per-fighter stats and the replay."
+        },
+        {
+          "title": "Training tools",
+          "lineRange": [211, 303],
+          "explanation": "`trainingInputs` implements dummy recording (after a countdown the player's mirrored inputs drive the dummy for up to 600 frames) and playback from five slots, optionally picking a random slot each loop. `trainingPost` keeps the timer full, can grant infinite meter, refills health after a short idle period, and revives fighters instead of ending rounds. Position reset and saved situations work by cloning sim states, the same `cloneState` rollback uses."
+        },
+        {
+          "title": "Replay seek and takeover",
+          "lineRange": [305, 332],
+          "explanation": "`replaySeek` jumps the replay to any frame. `replayTakeover` snapshots the current replay state and gives one side to the local player, while the other side keeps following the replay's inputs or switches to a CPU. It then reuses training mode with the snapshot as the saved position, so a player can drill that exact moment repeatedly."
+        },
+        {
+          "title": "Mirroring recorded inputs",
+          "lineRange": [335, 342],
+          "explanation": "During recording the player controls the dummy, which faces the opposite direction, so `mirrorDummy` swaps the LEFT (4) and RIGHT (8) bits. This uses plain bitwise operations on the same input bitmask defined in `constants.js`."
+        }
+      ]
+    },
+    "awesome-fighter/src/render/FightRenderer.js": {
+      "overview": "The three.js view of a fight. As its first line states, it reads sim state and never writes it: each frame it poses toon-shaded fighter rigs from sim state, syncs projectile and object meshes, spawns short-lived hit effects from sim events, and drives a dynamic orthographic camera with shake, zoom and super cinematics. Because it is a pure consumer of state, rollback can resimulate freely, which is the key point of tour step 10.",
+      "sections": [
+        {
+          "title": "Renderer, scene and camera setup",
+          "lineRange": [1, 39],
+          "explanation": "Creates a WebGL renderer with capped pixel ratio and sRGB output, an orthographic camera suited to a 2D fighter, and a camera state object for position, width, shake and angle. It keeps maps for projectile and object meshes and a `seen` map for event deduplication. A large dark overlay plane is used later to dim the scene during supers. `SUB = 100` mirrors the sim's sub-pixel unit for converting state to world units.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Match setup, resize and projection",
+          "lineRange": [41, 82],
+          "explanation": "`setMatch` builds the stage and both fighter rigs, offsets them slightly in depth, and gives player 2 an alternate palette in a mirror match. `resize` tracks the container size, `dispose` removes listeners and the canvas, and `project` converts sim subpixel coordinates to screen pixels so the 2D HUD can draw over fighters."
+        },
+        {
+          "title": "Event deduplication and effects dispatch",
+          "lineRange": [84, 189],
+          "explanation": "`handleEvents` builds a key from frame, type, player, position and move, and skips events it has already seen. This is needed because after a rollback the session returns resimulated events again, and without deduplication sparks and shakes would play twice. `onEvent` then maps each event type (hit, block, snap, super, KO and so on) to sparks, rings, shards, dust, ghosts, screen shake, flashes and a hype level.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Particle effect helpers",
+          "lineRange": [191, 268],
+          "explanation": "`addFx` registers an object with a lifetime and an update callback that receives normalized remaining life. `spark`, `ring`, `shards`, `dust` and `ghost` build small additive-blended meshes and animate scale, opacity or motion over their life. These effects use `Math.random`, which is safe here because they are purely visual and never feed back into the sim."
+        },
+        {
+          "title": "Posing fighters from state",
+          "lineRange": [270, 305],
+          "explanation": "`render` stores the latest state, processes events, then positions each rig from subpixel coordinates and facing. Poses come from `poseFor` based on fighter state, current move and frame, with overrides for the intro and cinematics. Hitstop adds a small jitter to the defender to sell impacts, and character-specific props such as Ozza's drum react to mechanic state.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Syncing projectiles, objects and effects",
+          "lineRange": [307, 346],
+          "explanation": "Projectile and object meshes are keyed by their sim ids: missing ones are created, live ones are moved, and meshes whose ids are no longer in state are removed. This reconciliation is robust to rollback, since it only compares against current state rather than tracking spawn events. Active effects are then ticked and removed once their life runs out."
+        },
+        {
+          "title": "Dynamic camera and screen filters",
+          "lineRange": [348, 406],
+          "explanation": "The camera centers between fighters and zooms based on their separation, tightens on the user during super freeze, and swings around during finale cinematics, all with exponential smoothing. It is clamped to stage bounds, raised for airborne fighters, and shaken with decaying random offsets. The overlay darkens during supers, the stage receives hype for crowd and lighting, and CSS filters on the canvas provide Snap desaturation and white flashes."
+        },
+        {
+          "title": "Overlay helper exports",
+          "lineRange": [409, 413],
+          "explanation": "`hitboxesForOverlay` is currently a pass-through that returns state, a stub for the hitbox viewer. The file also re-exports `glow` from the toon shading module."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "nodes": [
+    {"id":"document:awesome-fighter/docs/01-vision-and-pillars.md","summary":"Design doc setting the fighting game's vision, target audience, eight design pillars with success criteria, tone/setting, working name, and v1 non-goals.","tags":["documentation","game-design","vision","planning"],"complexity":"simple"},
+    {"id":"document:awesome-fighter/docs/02-core-combat.md","summary":"Core combat design covering the frame model, controls, game-feel recipe, universal neutral toolkit, the Snap signature mechanic, Volt meter, comeback tools, combo system, and balance principles.","tags":["documentation","game-design","combat-system","mechanics"],"complexity":"moderate"},
+    {"id":"document:awesome-fighter/docs/03-roster.md","summary":"Roster design describing eight launch fighters by archetype (all-rounder, grappler, zoner, rushdown, stance, puppet, teleporter, install), the Curator boss, arcade rivals, and post-launch ideas.","tags":["documentation","game-design","characters","roster"],"complexity":"moderate"},
+    {"id":"document:awesome-fighter/docs/04-tech-and-netcode.md","summary":"Technical design choosing a browser stack on Vite + React with a Three.js renderer, laying out the sim/render/net architecture, rollback netcode design and testing, online services, content pipeline, and CI quality gates.","tags":["documentation","architecture","netcode","rollback","technical-design"],"complexity":"moderate"},
+    {"id":"document:awesome-fighter/docs/05-training-and-learning.md","summary":"Design for training mode, replay takeover, strategy-focused tutorials, character guides and combo trials, post-match learning, and accessibility features.","tags":["documentation","game-design","training-mode","tutorials","accessibility"],"complexity":"simple"},
+    {"id":"document:awesome-fighter/docs/06-presentation-and-modes.md","summary":"Presentation and offline-mode design covering toon-shaded art direction, effects and HUD, stages, sound and music, offline modes such as arcade and versus, and unlocks.","tags":["documentation","art-direction","game-modes","audio","presentation"],"complexity":"moderate"},
+    {"id":"document:awesome-fighter/docs/07-roadmap.md","summary":"Roadmap with milestones M0 through M4, an asset and staffing plan, top risks with mitigations, a status note on the first full build, and next steps.","tags":["documentation","roadmap","planning","risk-management"],"complexity":"moderate"}
+  ],
+  "edges": [
+    {"source":"document:awesome-fighter/docs/02-core-combat.md","target":"file:awesome-fighter/src/game/sim/mechanics.js","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/03-roster.md","target":"file:awesome-fighter/src/game/content/roster.js","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/04-tech-and-netcode.md","target":"file:awesome-fighter/src/game/net/rollback.js","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/04-tech-and-netcode.md","target":"file:awesome-fighter/src/game/sim/sim.js","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/04-tech-and-netcode.md","target":"file:awesome-fighter/src/render/FightRenderer.js","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/05-training-and-learning.md","target":"file:awesome-fighter/src/game/content/trials.js","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/05-training-and-learning.md","target":"file:awesome-fighter/src/game/content/lessons.js","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/06-presentation-and-modes.md","target":"file:awesome-fighter/src/ui/Arcade.jsx","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/06-presentation-and-modes.md","target":"file:awesome-fighter/src/render/toon.js","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/07-roadmap.md","target":"document:awesome-fighter/docs/01-vision-and-pillars.md","type":"related","direction":"forward","weight":0.5},
+    {"source":"document:awesome-fighter/docs/02-core-combat.md","target":"document:awesome-fighter/docs/03-roster.md","type":"related","direction":"forward","weight":0.5}
+  ]
+}

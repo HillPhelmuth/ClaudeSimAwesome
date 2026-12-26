@@ -1,0 +1,350 @@
+{
+  "nodes": [
+    {
+      "id": "file:awesome-fantasy-town-simulator/src/ui/styles.css",
+      "type": "file",
+      "name": "styles.css",
+      "filePath": "awesome-fantasy-town-simulator/src/ui/styles.css",
+      "summary": "Global stylesheet for the fantasy town simulator's overlay UI, defining theme variables, the full-screen view/UI layering with pointer passthrough, button variants, form controls, and text utility classes.",
+      "tags": [
+        "stylesheet",
+        "ui-theme",
+        "overlay-hud",
+        "css-variables"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/tools/gputest.mjs",
+      "type": "file",
+      "name": "gputest.mjs",
+      "filePath": "awesome-fantasy-town-simulator/tools/gputest.mjs",
+      "summary": "Diagnostic Playwright script that launches headless Chrome with several WebGPU/Vulkan/SwiftShader flag combinations and reports whether a WebGPU adapter, device, and shader module can be created against the local preview server.",
+      "tags": [
+        "dev-tooling",
+        "webgpu",
+        "headless-browser",
+        "diagnostics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/tools/scene.mjs",
+      "type": "file",
+      "name": "scene.mjs",
+      "filePath": "awesome-fantasy-town-simulator/tools/scene.mjs",
+      "summary": "Playwright scene-staging script that starts a new town, fast-forwards it with debug autoplay, then positions the camera and captures screenshots of day, dusk, night, raid, winter, and realm-map views for visual checks.",
+      "tags": [
+        "dev-tooling",
+        "visual-testing",
+        "screenshot-capture",
+        "playwright"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/tools/shot.mjs",
+      "type": "file",
+      "name": "shot.mjs",
+      "filePath": "awesome-fantasy-town-simulator/tools/shot.mjs",
+      "summary": "Headless smoke-test script that drives the town simulator through menu, setup, gameplay, and realm-map screens in Chrome, capturing screenshots, load timings, and console errors.",
+      "tags": [
+        "smoke-test",
+        "dev-tooling",
+        "screenshot-capture",
+        "playwright"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "awesome-fantasy-town-simulator/vite.config.ts",
+      "summary": "Vite build configuration for the fantasy town simulator: React plugin, dev/preview ports 5173/4173, ES-module workers, ES2022 target, and Vitest node environment for tests/**/*.test.ts.",
+      "tags": [
+        "build-config",
+        "vite",
+        "vitest",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/eslint.config.js",
+      "type": "file",
+      "name": "eslint.config.js",
+      "filePath": "awesome-fighter/eslint.config.js",
+      "summary": "ESLint flat config for the fighting game, applying recommended JS rules plus React Hooks and React Refresh plugins to JS/JSX sources with browser globals.",
+      "tags": [
+        "linting",
+        "configuration",
+        "eslint",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/src/App.css",
+      "type": "file",
+      "name": "App.css",
+      "filePath": "awesome-fighter/src/App.css",
+      "summary": "Leftover Vite React template stylesheet (counter, hero, next-steps, docs sections) carried over from project scaffolding.",
+      "tags": [
+        "stylesheet",
+        "scaffolding",
+        "vite-template"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "awesome-fighter/src/index.css",
+      "summary": "Main stylesheet for the fighting game's menus and screens, defining the color theme, title screen with flickering logo and blinking prompt animations, main menu grid, and menu button styles.",
+      "tags": [
+        "stylesheet",
+        "game-menu",
+        "css-animation",
+        "ui-theme"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "awesome-fighter/vite.config.js",
+      "summary": "Vite configuration for the fighting game with the React plugin, a raised chunk-size warning limit for the three.js bundle, and Vitest test include pattern.",
+      "tags": [
+        "build-config",
+        "vite",
+        "vitest",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-rts/eslint.config.js",
+      "type": "file",
+      "name": "eslint.config.js",
+      "filePath": "awesome-rts/eslint.config.js",
+      "summary": "ESLint flat config for the RTS project, enabling recommended JS, React Hooks, and React Refresh rules for JS/JSX files.",
+      "tags": [
+        "linting",
+        "configuration",
+        "eslint",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-rts/src/App.css",
+      "type": "file",
+      "name": "App.css",
+      "filePath": "awesome-rts/src/App.css",
+      "summary": "Default Vite React template stylesheet styling the starter page's counter button, hero logos, and next-steps/docs sections.",
+      "tags": [
+        "stylesheet",
+        "scaffolding",
+        "vite-template"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-rts/src/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "awesome-rts/src/App.jsx",
+      "summary": "Unmodified Vite + React starter App component with a click counter and links to Vite/React docs; the RTS game itself has not been implemented in this project yet.",
+      "tags": [
+        "react-component",
+        "scaffolding",
+        "vite-template",
+        "placeholder"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-rts/src/App.jsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "awesome-rts/src/App.jsx",
+      "lineRange": [
+        7,
+        120
+      ],
+      "summary": "Starter React component rendering hero logos, a useState-backed counter button, and documentation/social link sections.",
+      "tags": [
+        "react-component",
+        "counter-state",
+        "starter-template"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-rts/src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "awesome-rts/src/index.css",
+      "summary": "Default Vite template global stylesheet defining light/dark color-scheme variables, root layout, typography, and code styling for the RTS starter app.",
+      "tags": [
+        "stylesheet",
+        "scaffolding",
+        "dark-mode",
+        "vite-template"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-rts/src/main.jsx",
+      "type": "file",
+      "name": "main.jsx",
+      "filePath": "awesome-rts/src/main.jsx",
+      "summary": "React entry point for the RTS project that mounts the App component in StrictMode into the #root element and loads global styles.",
+      "tags": [
+        "entry-point",
+        "react-root",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-rts/vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "awesome-rts/vite.config.js",
+      "summary": "Minimal Vite configuration for the RTS project enabling only the React plugin.",
+      "tags": [
+        "build-config",
+        "vite",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/eslint.config.js",
+      "type": "file",
+      "name": "eslint.config.js",
+      "filePath": "awesome-shooter/eslint.config.js",
+      "summary": "ESLint flat config for the first-person shooter, applying recommended JS rules plus React Hooks and React Refresh plugins with browser globals.",
+      "tags": [
+        "linting",
+        "configuration",
+        "eslint",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/src/App.css",
+      "type": "file",
+      "name": "App.css",
+      "filePath": "awesome-shooter/src/App.css",
+      "summary": "Leftover Vite React template stylesheet for the starter counter/hero page, identical to the other projects' scaffolding copies.",
+      "tags": [
+        "stylesheet",
+        "scaffolding",
+        "vite-template"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-shooter/src/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "awesome-shooter/src/App.jsx",
+      "summary": "Leftover Vite + React starter App component (counter and docs links) from project scaffolding, not part of the shooter's actual game UI.",
+      "tags": [
+        "react-component",
+        "scaffolding",
+        "vite-template",
+        "dead-code"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-shooter/src/App.jsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "awesome-shooter/src/App.jsx",
+      "lineRange": [
+        7,
+        120
+      ],
+      "summary": "Starter React component rendering hero logos, a useState-backed counter button, and documentation/social link sections.",
+      "tags": [
+        "react-component",
+        "counter-state",
+        "starter-template"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "awesome-shooter/src/index.css",
+      "summary": "Shooter stylesheet laying out the full-screen 3D view and HUD canvases, overlay menus, logo, buttons, and the level-select cards.",
+      "tags": [
+        "stylesheet",
+        "game-menu",
+        "hud-layout",
+        "level-select"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "awesome-shooter/vite.config.js",
+      "summary": "Vite configuration for the shooter with the React plugin, a 1500 KB chunk-size warning limit, and Vitest in a node environment.",
+      "tags": [
+        "build-config",
+        "vite",
+        "vitest",
+        "configuration"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:awesome-rts/src/App.jsx",
+      "target": "function:awesome-rts/src/App.jsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/App.jsx",
+      "target": "function:awesome-shooter/src/App.jsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/tools/scene.mjs",
+      "target": "file:awesome-fantasy-town-simulator/tools/shot.mjs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-rts/src/App.jsx",
+      "target": "function:awesome-rts/src/App.jsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/App.jsx",
+      "target": "function:awesome-shooter/src/App.jsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

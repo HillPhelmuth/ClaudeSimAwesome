@@ -1,0 +1,20 @@
+[
+ {
+  "path": "awesome-shooter/README.md",
+  "language": "markdown",
+  "sizeLines": 109,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-shooter/index.html",
+  "language": "html",
+  "sizeLines": 13,
+  "fileCategory": "markup"
+ },
+ {
+  "path": "awesome-shooter/package.json",
+  "language": "json",
+  "sizeLines": 29,
+  "fileCategory": "config"
+ }
+]

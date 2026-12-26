@@ -1,0 +1,96 @@
+:root { --ink: #f3ecdf; --dim: #c9c1d6; --panel: rgba(24, 18, 40, .9); --line: #6b5638; --gold: #ffcf5a; --teal: #7fffe6; --bad: #ff6b5e; --cls: #6fd08c; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #120d1c }
+* { box-sizing: border-box; margin: 0 }
+html, body, #root { height: 100%; overflow: hidden }
+h1, h2, h3, h4, .num, .down { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-weight: 700; line-height: 1.15 }
+button, select { font: inherit; color: inherit }
+em { font-style: normal; font-weight: 400; color: var(--dim) }
+kbd { display: inline-block; min-width: 1.5em; padding: 0 .4em; border-radius: 4px; background: #f3ecdf; color: #1b1530; font: 600 .8em/1.55 "Segoe UI", system-ui, sans-serif; text-align: center; box-shadow: 0 2px 0 #9b8d78 }
+.app, .view, .over { position: absolute; inset: 0; width: 100%; height: 100% }
+.view { display: block; outline: 0 }
+.over { pointer-events: none; overflow: hidden }
+.hide { display: none }
+
+.hud { position: absolute; inset: 0; pointer-events: none; padding: 18px; text-shadow: 0 1px 2px #000d, 0 0 6px #0009; transition: opacity .2s }
+.hud.dim > :not(.toasts) { opacity: .25 }
+.hud > div { position: absolute }
+.bar { position: relative; height: 12px; border-radius: 3px; background: #0b0814c9; overflow: hidden; box-shadow: 0 0 0 1px #000a }
+.bar > i { position: absolute; inset: 0; transform-origin: left; background: var(--teal); transition: transform .12s linear }
+.bar small { position: absolute; inset: 0; text-align: center; font-size: 11px; line-height: 12px; font-weight: 600 }
+.tl { top: 18px; left: 18px; width: 290px }
+.core { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-size: 17px }
+.core .bar { height: 16px }
+.core.low b { color: var(--bad) } .core.low .bar > i { background: var(--bad) }
+.core.hit { animation: jolt .25s }
+@keyframes jolt { 30% { transform: translateX(-5px) } 60% { transform: translateX(4px) } }
+.purse { display: flex; gap: 18px; margin-top: 10px; font: 700 24px/1 "Palatino Linotype", Palatino, Georgia, serif; font-variant-numeric: tabular-nums; align-items: baseline }
+.purse em { font: 13px "Segoe UI", system-ui, sans-serif }
+.scrap { color: var(--gold) } .scrap i { display: inline-block; width: 13px; height: 13px; margin-right: 8px; background: var(--gold); transform: rotate(45deg) scale(.85); box-shadow: 0 0 8px #ffcf5a88 }
+.du.full { color: var(--bad) }
+.layout { margin-top: 8px; color: var(--dim); font-size: 14px }
+.tc { top: 16px; left: 50%; width: 380px; margin-left: -190px; text-align: center }
+.tc h2 { font-size: 26px } .tc h2 em { font-size: 17px }
+.tc .left { width: 210px; margin: 6px auto 0 } .tc .left > i { background: #e8835a }
+.ready { margin-top: 4px }
+.boss { margin-top: 12px } .boss h3 { font-size: 20px; color: #ffb3a0 } .bossbar { height: 14px; margin-top: 4px } .bossbar > i { background: #e2432f }
+.pips { display: flex; gap: 6px; justify-content: center; margin-top: 6px } .pips i { width: 12px; height: 12px; transform: rotate(45deg); background: #000a; box-shadow: 0 0 0 1px #ffb454 } .pips i.on { background: #ffb454 }
+.tr { top: 14px; right: 16px; width: 190px }
+.tr canvas { display: block; filter: drop-shadow(0 2px 5px #000b) }
+.next { list-style: none; padding: 0; margin-top: 8px } .next li { display: flex; align-items: center; gap: 7px; height: 32px } .next img { width: 34px; height: 34px } .next b { min-width: 22px; text-align: right; font-variant-numeric: tabular-nums } .next .big { color: #ffb3a0; font-weight: 600 }
+.bl { left: 16px; bottom: 16px; width: 320px }
+.who { display: flex; gap: 8px; align-items: flex-end } .who img { width: 92px; height: 92px; margin: -8px 0 -4px -8px } .who > div { flex: 1 } .who h4 { font-size: 20px } .who h4 em { font: 13px "Segoe UI", sans-serif; margin-left: 8px }
+.hp { height: 17px; margin-top: 4px } .hp > i { background: var(--cls) } .hp small { line-height: 17px; font-size: 12px } .hp.low > i { background: var(--bad) }
+.dash { display: flex; gap: 5px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--dim) } .dash i { width: 42px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, #fff calc(var(--k) * 100%), #0b0814c9 0) }
+.skills { display: flex; gap: 8px; margin-top: 10px }
+.skill { position: relative; flex: 1; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 9px; border-radius: 6px; background: #181228d9; overflow: hidden; font-size: 13px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cls) 65%, transparent) }
+.skill > i { position: absolute; inset: 0; background: #0009; transform-origin: bottom } .skill.wait { box-shadow: inset 0 0 0 1px #5a5168; color: var(--dim) } .skill b { margin-left: auto; position: relative; z-index: 1; color: var(--ink) } .skill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.bc { bottom: 14px; left: 50%; width: 560px; margin-left: -280px; display: flex; flex-direction: column; align-items: center; gap: 10px }
+.build { display: flex; gap: 6px }
+.build button { position: relative; width: 80px; height: 86px; padding: 0; border: 0; border-radius: 8px; background: #181228d9; box-shadow: inset 0 0 0 1px #54486c; transition: transform .1s }
+.build .own { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cls) 70%, transparent) }
+.build img { position: absolute; left: 9px; top: 0; width: 62px; height: 62px } .build kbd { position: absolute; left: 5px; top: 5px } .build b { position: absolute; right: 7px; top: 4px; font-size: 13px; color: var(--gold) } .build span { position: absolute; inset: auto 2px 4px; font-size: 11.5px; line-height: 1.15 }
+.build .on { transform: translateY(-9px); background: #2f2550f2; box-shadow: inset 0 0 0 2px var(--gold) } .build .poor img { filter: grayscale(1) brightness(.6) } .build .poor b { color: var(--bad) }
+.card { max-width: 430px; padding: 10px 16px; border-radius: 8px; background: var(--panel); text-align: center; box-shadow: inset 0 0 0 1px #54486c }
+.card h4 { font-size: 18px } .card h4 em { color: var(--bad); margin-left: 10px; font-size: 15px } .card h4 em.ok { color: var(--teal) } .card p { font-size: 14px; color: var(--dim) } .card small { display: block; margin-top: 4px; font-size: 13px } .card small kbd { margin-left: 6px }
+.card.fuse { box-shadow: inset 0 0 0 2px var(--gold) } .card.fuse h4 { color: var(--gold) } .card.no { box-shadow: inset 0 0 0 1px var(--bad) } .card.slim { padding: 6px 14px; background: #181228b0 } .card.slim h4 { font-size: 15px } .thp { height: 7px; margin: 5px 0 }
+.br { right: 18px; bottom: 16px; text-align: right; font-size: 14px } .br p { margin-top: 6px } .hz em { margin-left: 8px } .hz.ready { color: var(--gold) } .hz.spent, .hz.cooling { color: var(--dim) }
+.repair { left: 50%; top: 58%; width: 250px; height: 16px; margin-left: -125px; border-radius: 4px; background: #0b0814d9; box-shadow: 0 0 0 1px #000 } .repair .zone { position: absolute; left: 68%; width: 26%; inset-block: 0; background: var(--gold) } .repair .mark { position: absolute; top: -5px; bottom: -5px; width: 4px; background: #fff } .repair span { position: absolute; top: 22px; width: 100%; text-align: center; font-size: 13px }
+.down { left: 0; right: 0; top: 42%; text-align: center; font-size: 42px }
+.toasts { left: 0; right: 0; top: 21%; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center }
+.toast { animation: rise .35s cubic-bezier(.2, 1.4, .4, 1) } .toast h1 { font-size: 30px } .toast p { font-size: 16px; max-width: 540px } .toast.big h1 { font-size: 50px } .toast.boss h1 { font-size: 54px; color: #ff8a72 } .toast.fuse h1, .toast.good h1 { color: var(--gold) } .toast.shift h1 { color: var(--teal) } .toast.bad h1 { color: var(--bad) }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.94) } }
+.tip { left: 50%; bottom: 122px; translate: -50% 0; max-width: 520px; padding: 10px 18px; border-radius: 8px; background: #f3ecdff2; color: #1b1530; text-shadow: none; animation: rise .3s } .tip kbd { background: #1b1530; color: #f3ecdf; box-shadow: none }
+.bc:has(.card) ~ .tip { display: none }
+
+.cross { position: absolute; left: 50%; top: 50% } .cross i { position: absolute; transform: translate(-50%, -50%) }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #0009 }
+.ring { width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(var(--gold) calc(var(--c) * 360deg), #ffffff3d 0); mask: radial-gradient(circle, #0000 13px, #000 14px) } .scoped .ring { width: 54px; height: 54px; mask: radial-gradient(circle, #0000 24px, #000 25px) } .building .ring { opacity: .3 }
+.hm { width: 26px; height: 26px; opacity: 0; rotate: 45deg; background: linear-gradient(#fff, #fff) 50% 0/3px 8px, linear-gradient(#fff, #fff) 50% 100%/3px 8px, linear-gradient(#fff, #fff) 0 50%/8px 3px, linear-gradient(#fff, #fff) 100% 50%/8px 3px; background-repeat: no-repeat } .hm.on { opacity: 1 } .hm.weak { filter: sepia(1) saturate(9) hue-rotate(-5deg); scale: 1.25 } .hm.kill { filter: sepia(1) saturate(20) hue-rotate(-50deg); scale: 1.5 } .hm.block { opacity: .35 }
+.gr { width: 50px; height: 50px; border: 2px solid var(--teal); border-radius: 50%; border-color: var(--teal) transparent; opacity: 0; scale: 1.5; transition: .12s } .gr.on { opacity: .9; scale: 1 }
+.hurt { position: absolute; left: 50%; top: 50%; width: 320px; height: 320px; margin: -160px; opacity: 0; background: radial-gradient(ellipse 90px 16px at 50% 14px, #ff3b2f, #0000) }
+.num { position: absolute; left: 0; top: 0; opacity: 0; font-size: 19px; white-space: nowrap; text-shadow: 0 0 3px #000, 0 2px 2px #000c; will-change: transform } .num.weak { color: var(--gold); font-size: 27px } .num.heavy { font-size: 25px } .num.block { color: #b9c4d8; font-size: 15px } .num.react { font-size: 25px; color: #fff } .num.fire { color: #ff9a4a } .num.cold { color: #a6ecff } .num.shock { color: #a9bcff } .num.gold { color: var(--gold); font-size: 23px } .num.bad { color: var(--bad); font-size: 19px }
+.ebar { position: absolute; left: 0; top: 0; opacity: 0; width: 54px; height: 6px; border-radius: 2px; background: #0b0814d9; box-shadow: 0 0 0 1px #000a; overflow: hidden } .ebar i { position: absolute; inset: 0; background: #ff8a5c; transform-origin: left }
+.mk { position: absolute; left: 0; top: 0; opacity: 0; width: 16px; height: 16px; background: var(--bad); clip-path: polygon(50% 100%, 0 0, 100% 0) } .mk.edge { clip-path: circle(50%); width: 20px; height: 20px } .mk.off { background: var(--gold) } .mk.boss { width: 24px; height: 20px } .mk.corehit { background: var(--teal); width: 26px; height: 26px }
+
+.panel { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(700px, 94vw); max-height: 92vh; overflow: auto; padding: 24px 28px; border-radius: 12px; background: #1a1430f5; box-shadow: inset 0 0 0 1px var(--line), 0 24px 70px #000a; scrollbar-color: #6b5638 transparent } .panel.wide { width: min(1140px, 96vw) } .panel.slim { width: min(660px, 94vw) } .panel.loot { width: min(1000px, 96vw); text-align: center } .panel.loot header { justify-content: center }
+.panel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px } .panel h1 { font-size: 32px } .panel h3 { margin: 18px 0 8px; font-size: 20px } .panel h3 em { font: 14px "Segoe UI", sans-serif; margin-left: 8px }
+.muted { color: var(--dim) } .warn { color: var(--gold); margin-bottom: 10px }
+.panel button, .menu button { cursor: pointer; border: 0; border-radius: 8px; padding: 9px 16px; background: #352a55; box-shadow: inset 0 0 0 1px #6a5b8c; text-align: left; transition: background .12s } .panel button:hover:enabled, .menu button:hover:enabled { background: #463872 } button:disabled { opacity: .5; cursor: default !important } button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px }
+.panel .go, .menu .go { background: var(--gold); color: #21163a; font-weight: 700; box-shadow: 0 3px 0 #a87c22 } .panel .go:hover, .menu .go:hover { background: #ffdf8c !important }
+.panel .quiet, .menu .quiet { background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; padding: 6px 8px }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.classes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px } .classes button { display: flex; flex-direction: column; align-items: stretch; padding: 10px 14px 14px; background: linear-gradient(color-mix(in srgb, var(--cls) 32%, #1a1430), #241b3e 46%) !important; box-shadow: inset 0 0 0 1px #54486c } .classes .on { box-shadow: inset 0 0 0 3px var(--cls) } .classes img { width: 128px; height: 128px; align-self: center } .classes h3 { margin: 0 0 4px } .classes p { font-size: 13.5px; color: var(--dim); min-height: 3.9em } .classes dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 13px; margin: 8px 0 } .classes dt { color: var(--cls) } .classes dd { margin: 0 } .own { margin-top: auto; display: flex; flex-direction: column; font-size: 13px } .own span { display: flex; align-items: center; gap: 6px } .own img { width: 32px; height: 32px }
+.gears { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px } .gear { display: flex; gap: 10px; align-items: center } .gear img { width: 60px; height: 60px; flex: none } .gear h4 { font-size: 16px } .gear p { font-size: 13px; color: var(--dim) } .gear small { color: var(--teal) } .gear.hero small { color: var(--gold) } .panel .gear.on, .menu .gear.on { box-shadow: inset 0 0 0 2px var(--gold); background: #46386f }
+.offer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px } .gear.big { flex-direction: column; text-align: center !important; padding: 18px !important } .gear.big img { width: 140px; height: 140px } .gear.big h4 { font-size: 22px } .gear.big p { font-size: 15px; margin: 8px 0; color: var(--ink) }
+.mapp .cols { display: grid; grid-template-columns: 460px 1fr; gap: 28px } .mapp h3:first-child { margin-top: 0 } .plain, .foes { list-style: none; padding: 0; font-size: 14px } .plain li { margin-bottom: 5px } .foes li { display: flex; gap: 8px; align-items: center } .foes img { width: 44px; height: 44px }
+.keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 7px 20px; font-size: 14px } .keys div { display: grid; grid-template-columns: 105px 1fr } .keys dt { display: flex; gap: 4px; align-items: center } .keys dd { margin: 0 } .combos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 20px; font-size: 14px } .combos dt { color: var(--gold) } .combos dd { margin: 0; color: var(--dim) }
+.fusions { display: grid; grid-template-columns: repeat(auto-fill, minmax(470px, 1fr)); gap: 4px 20px; margin-top: 6px } .fusions > div { display: flex; align-items: center; gap: 5px } .fusions img { width: 50px; height: 50px } .fusions .to { width: 74px; height: 74px } .fusions small { color: var(--dim); margin-left: 8px } .fusions p { font-size: 13px; color: var(--dim) }
+.options { display: grid; gap: 10px; max-width: 560px; margin-top: 18px } .options label { display: grid; grid-template-columns: 150px 1fr 56px; gap: 12px; align-items: center } .options .tick { grid-template-columns: 20px 1fr } .options input { accent-color: var(--gold) } .options select { background: #352a55; border: 1px solid #6a5b8c; border-radius: 6px; padding: 5px 8px } .options b { font-variant-numeric: tabular-nums; font-weight: 400 } .options .quiet { justify-self: start }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 36px; margin: 14px 0 20px } .stats div { display: flex; justify-content: space-between } .stats dt { color: var(--dim) } .stats dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums } .end .gears { margin-bottom: 18px }
+
+.menu { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 5vh 5vw 4vh; background: linear-gradient(90deg, #120d1ceb, #120d1c96 48%, #120d1c1a) }
+.title h1 { font-size: clamp(48px, 8vw, 104px); letter-spacing: -.01em; text-shadow: 0 4px 0 #0007 } .title p { font-size: 19px; color: var(--dim) }
+.tabs { display: flex; gap: 6px; margin: 3vh 0 2.4vh } .menu .tabs button { background: none; box-shadow: none; font-size: 18px; border-radius: 0; padding: 6px 14px; border-bottom: 3px solid transparent; color: var(--dim) } .menu .tabs .on { color: var(--ink); border-color: var(--gold) }
+.playtab { max-width: 760px; display: grid; gap: 20px } .maps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px } .menu .maps button { min-height: 172px; display: flex; flex-direction: column; background: linear-gradient(160deg, var(--a), var(--b) 160%); box-shadow: inset 0 -90px 60px -30px #120d1ce0; padding: 14px 16px } .maps h3 { font-size: 22px; text-shadow: 0 2px 4px #000a } .maps p { margin-top: auto; font-size: 14px } .maps small { color: var(--gold) } .menu .maps .on { outline: 3px solid var(--gold) }
+.menu .diff button { min-width: 116px } .diff small { display: block; color: var(--dim); font-size: 12.5px } .menu .diff .on { background: #57468a; box-shadow: inset 0 0 0 2px var(--gold) } .start .go { font-size: 20px; padding: 14px 26px !important } .as { display: flex; align-items: center; gap: 6px } .as img { width: 58px; height: 58px } .scroll { overflow: auto; max-width: 1180px; padding: 2px 10px 20px 2px; scrollbar-color: #6b5638 transparent } .scroll h3 { margin: 20px 0 8px; font-size: 20px } .scroll h3:first-child { margin-top: 0 } .scroll h3 em { font: 14px "Segoe UI", sans-serif; margin-left: 8px }
+@media (max-width: 1150px), (max-height: 720px) { .hud { font-size: 13px } .bl { width: 270px } .who img { width: 66px; height: 66px } .bc { width: 450px; margin-left: -225px } .build button { width: 66px; height: 74px } .build img { width: 52px; height: 52px; left: 7px } .build span { font-size: 10.5px } .tr { width: 140px } .tr canvas { width: 140px; height: 140px } .next li { height: 26px } .tl { width: 230px } .br { display: none } .classes { grid-template-columns: repeat(2, 1fr) } .mapp .cols { grid-template-columns: 1fr } .toast.big h1 { font-size: 38px } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }

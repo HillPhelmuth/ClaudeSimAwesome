@@ -1,0 +1,191 @@
+{
+ "batchImportData": {
+  "awesome-fantasy-town-simulator/src/shared/hex.ts": [],
+  "awesome-fantasy-town-simulator/src/shared/names.ts": [
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/shared/rng.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/shared/noise.ts": [
+   "awesome-fantasy-town-simulator/src/shared/rng.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/shared/rng.ts": [],
+  "awesome-fantasy-town-simulator/src/worldgen/realm.ts": [
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/units.ts",
+   "awesome-fantasy-town-simulator/src/shared/hex.ts",
+   "awesome-fantasy-town-simulator/src/shared/names.ts",
+   "awesome-fantasy-town-simulator/src/shared/noise.ts",
+   "awesome-fantasy-town-simulator/src/shared/rng.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/worldgen/town.ts": [
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/shared/hex.ts",
+   "awesome-fantasy-town-simulator/src/shared/noise.ts",
+   "awesome-fantasy-town-simulator/src/shared/rng.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts",
+   "awesome-fantasy-town-simulator/src/worldgen/realm.ts"
+  ],
+  "awesome-fantasy-town-simulator/tools/biomes.ts": [
+   "awesome-fantasy-town-simulator/src/worldgen/realm.ts"
+  ]
+ },
+ "neighborMap": {
+  "awesome-fantasy-town-simulator/src/shared/hex.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "RealmView"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "hexDist",
+     "rivalSite",
+     "playerStrength",
+     "addOpinion",
+     "realmDaily",
+     "declareWar",
+     "makePeace",
+     "marchOn"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/shared/names.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "PEOPLES",
+     "PEOPLE_IDS"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/game/game.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "randomSeed",
+     "game",
+     "PEOPLES"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "SAVE_VERSION",
+     "TRAITS",
+     "Sim"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/shared/rng.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/game/game.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "randomSeed",
+     "game",
+     "PEOPLES"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "SAVE_VERSION",
+     "TRAITS",
+     "Sim"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/tests/determinism.test.ts",
+    "batchIndex": 1,
+    "symbols": []
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/worldgen/realm.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "PEOPLES",
+     "PEOPLE_IDS"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/content/units.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "UNITS",
+     "HERO_CLASSES",
+     "BASE_HERO_CLASSES",
+     "LAIR_KINDS"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "TICKS_PER_SECOND",
+     "TICKS_PER_DAY",
+     "DAYS_PER_SEASON",
+     "SEASONS",
+     "DAYS_PER_YEAR",
+     "TOWN_SIZE"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "RealmView"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "SAVE_VERSION",
+     "TRAITS",
+     "Sim"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/worldgen/town.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "PEOPLES",
+     "PEOPLE_IDS"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "TICKS_PER_SECOND",
+     "TICKS_PER_DAY",
+     "DAYS_PER_SEASON",
+     "SEASONS",
+     "DAYS_PER_YEAR",
+     "TOWN_SIZE"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "batchIndex": 1,
+    "symbols": [
+     "SAVE_VERSION",
+     "TRAITS",
+     "Sim"
+    ]
+   }
+  ]
+ },
+ "semanticContext": null
+}

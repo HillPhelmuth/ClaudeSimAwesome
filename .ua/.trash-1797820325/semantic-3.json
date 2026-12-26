@@ -1,0 +1,785 @@
+{
+ "nodes": [
+  {
+   "id": "file:awesome-shooter/scripts/validate-levels.js",
+   "summary": "CLI script (npm run validate) that runs static validation over every shooter level and prints brush/entity/enemy/secret stats, warnings and errors, exiting non-zero on failures.",
+   "tags": [
+    "script",
+    "validation",
+    "cli",
+    "level-design"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/audio/audio.js",
+   "summary": "Procedural Web Audio engine for the shooter: synthesizes every weapon, movement, enemy and pickup sound from oscillators and noise, plays enemy attack tells with spatial panning, and runs a seeded generative music sequencer.",
+   "tags": [
+    "audio",
+    "procedural-synthesis",
+    "web-audio",
+    "music",
+    "singleton"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Sound effects are declared as a table of tiny arrow functions keyed by name, composing shared tone/noise/envelope primitives."
+  },
+  {
+   "id": "function:awesome-shooter/src/audio/audio.js:init",
+   "summary": "Lazily creates the AudioContext, master/sfx/music gain buses and a compressor, then applies saved volume settings.",
+   "tags": [
+    "audio",
+    "initialization",
+    "web-audio"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/audio/audio.js:out",
+   "summary": "Creates a per-sound output node, optionally spatialized with a panner relative to the listener, routed into the sfx bus.",
+   "tags": [
+    "audio",
+    "spatial-audio",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/audio/audio.js:noise",
+   "summary": "Plays a filtered white-noise burst with an envelope; the building block for impacts, explosions and hisses.",
+   "tags": [
+    "audio",
+    "synthesis",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/audio/audio.js:audio.play",
+   "summary": "Public entry to trigger a named sound effect with optional world position, throttling repeated triggers.",
+   "tags": [
+    "audio",
+    "api",
+    "sfx"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/audio/audio.js:audio.tell",
+   "summary": "Plays an enemy-type-specific telegraph cue so players can hear incoming attacks.",
+   "tags": [
+    "audio",
+    "enemy-telegraph",
+    "sfx"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/audio/audio.js:music$.play",
+   "summary": "Sequencer step that schedules bass, lead and percussion notes for the current pattern and intensity level.",
+   "tags": [
+    "music",
+    "sequencer",
+    "procedural-generation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-shooter/src/audio/audio.js:music$.start",
+   "summary": "Starts per-level generative music from a root note, scale, BPM and seed, scheduling the tick loop.",
+   "tags": [
+    "music",
+    "sequencer",
+    "lifecycle"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/audio/audio.js:music$.makePatterns",
+   "summary": "Builds seeded pseudo-random melodic and bass patterns from the level scale.",
+   "tags": [
+    "music",
+    "procedural-generation",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/Game.js",
+   "summary": "Central game orchestrator for the shooter: owns the three.js scene, fixed-tick simulation loop, level loading, checkpoints, combat resolution (hitscan, pellets, explosions, melee), enemy spawning, drops, augments and level completion, wiring together physics, AI, weapons, rendering and audio.",
+   "tags": [
+    "entry-point",
+    "game-loop",
+    "orchestrator",
+    "combat",
+    "three-js"
+   ],
+   "complexity": "complex",
+   "languageNotes": "A single large class with a fixed-timestep accumulator (TICK = 1/120) decoupled from render frames."
+  },
+  {
+   "id": "class:awesome-shooter/src/game/Game.js:Game",
+   "summary": "Top-level game session class managing level lifecycle, the fixed-step tick and render, damage pipelines for players/enemies/breakable parts, drops and pickups, and difficulty-scaled encounter flow.",
+   "tags": [
+    "game-loop",
+    "orchestrator",
+    "combat",
+    "state-management"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/augments.js",
+   "summary": "Defines the eight secret-found augment upgrades (extra dash, armor cap, weapon and heat modifiers) as data with apply functions that mutate the player.",
+   "tags": [
+    "data-model",
+    "game-data",
+    "upgrades"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/bosses.js",
+   "summary": "Registers AI brains and animations for the guardian bosses (the Maw, Krell, and the final Heart) into the enemy brain tables, and exports a damage multiplier based on boss state and hit part.",
+   "tags": [
+    "ai",
+    "boss",
+    "enemy-behavior",
+    "combat"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/bosses.js:bossMultiplier",
+   "summary": "Returns the damage multiplier for a hit on a boss given its phase, hidden/invulnerable state and which part (mouth, core, vent, shell) was struck.",
+   "tags": [
+    "combat",
+    "boss",
+    "damage"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/collision.js",
+   "summary": "Custom spatial-hash collision world for convex brushes and ramps: capsule/box movement with sliding, ground probing, ray casting and line-of-sight checks.",
+   "tags": [
+    "physics",
+    "collision",
+    "spatial-hash",
+    "utility"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-shooter/src/game/collision.js:CollisionWorld",
+   "summary": "Spatial-hashed set of solids supporting overlap queries, axis-separated movement with step and slide, ground detection, raycasts and line-clear tests.",
+   "tags": [
+    "physics",
+    "collision",
+    "raycast"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/collision.js:makeSolid",
+   "summary": "Constructs a solid collision object from a brush definition, computing its bounds and ramp data.",
+   "tags": [
+    "physics",
+    "factory",
+    "collision"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/collision.js:surfaceTop",
+   "summary": "Computes the top surface height of a solid at an XZ position, handling sloped ramps.",
+   "tags": [
+    "physics",
+    "collision",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/collision.js:rayConvex",
+   "summary": "Ray versus convex/ramp solid intersection returning hit distance and normal.",
+   "tags": [
+    "physics",
+    "raycast",
+    "math"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/constants.js",
+   "summary": "Shared tuning constants for the shooter: simulation tick rate, player movement parameters, health/armor caps, ammo maximums, key and effect colors.",
+   "tags": [
+    "config",
+    "constants",
+    "tuning"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/enemies.js",
+   "summary": "Enemy definitions and AI: stat table for each enemy type, the Enemy class with physics, token-based attack scheduling and damage handling, and per-type behavior (BRAINS) and procedural animation (ANIMS) functions.",
+   "tags": [
+    "ai",
+    "enemy-behavior",
+    "data-model",
+    "animation"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Behavior is data-driven via lookup tables of functions (BRAINS/ANIMS) keyed by enemy type, which bosses.js extends."
+  },
+  {
+   "id": "class:awesome-shooter/src/game/enemies.js:Enemy",
+   "summary": "Runtime enemy entity: holds stats and model, steers via nav grid, runs its brain, handles physics, attack tokens, staggering, damage reactions and death.",
+   "tags": [
+    "ai",
+    "entity",
+    "physics"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:melee",
+   "summary": "Shared melee attack helper performing windup, reach check and damage to the player.",
+   "tags": [
+    "ai",
+    "combat",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:lead",
+   "summary": "Computes a lead aim point predicting the target position from its velocity and projectile speed.",
+   "tags": [
+    "ai",
+    "math",
+    "aiming"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:BRAINS.husk",
+   "summary": "AI brain: Basic shambling melee enemy behavior.",
+   "tags": [
+    "ai",
+    "enemy-behavior",
+    "husk"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:BRAINS.skitter",
+   "summary": "AI brain: Fast leaping swarm enemy that circles and pounces.",
+   "tags": [
+    "ai",
+    "enemy-behavior",
+    "skitter"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:BRAINS.gunner",
+   "summary": "AI brain: Ranged enemy that strafes, telegraphs and fires shots with lead.",
+   "tags": [
+    "ai",
+    "enemy-behavior",
+    "gunner"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:BRAINS.lobber",
+   "summary": "AI brain: Artillery enemy that lobs arcing explosive projectiles.",
+   "tags": [
+    "ai",
+    "enemy-behavior",
+    "lobber"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:BRAINS.spire",
+   "summary": "AI brain: Tall sniper enemy that charges beams and teleports when line of sight is broken.",
+   "tags": [
+    "ai",
+    "enemy-behavior",
+    "spire"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:BRAINS.hornet",
+   "summary": "AI brain: Flying enemy that hovers and fires projectiles.",
+   "tags": [
+    "ai",
+    "enemy-behavior",
+    "hornet"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:BRAINS.brute",
+   "summary": "AI brain: Heavy melee enemy with roar, swing and ground slam attacks.",
+   "tags": [
+    "ai",
+    "enemy-behavior",
+    "brute"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:BRAINS.warden",
+   "summary": "AI brain: Support enemy that buffs allies and fires guided shots.",
+   "tags": [
+    "ai",
+    "enemy-behavior",
+    "warden"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:spireTeleport",
+   "summary": "Relocates a spire enemy to a new nav node with a teleport effect.",
+   "tags": [
+    "ai",
+    "teleport",
+    "enemy-behavior"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:ANIMS.husk",
+   "summary": "Procedural animation for the husk model (walk cycle and swing).",
+   "tags": [
+    "animation",
+    "enemy"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/enemies.js:ANIMS.brute",
+   "summary": "Procedural animation for the brute model including slam and swing poses.",
+   "tags": [
+    "animation",
+    "enemy"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/input.js",
+   "summary": "Keyboard, mouse and gamepad input layer with rebindable default bindings, pressed/held state, pointer-lock look deltas and wheel accumulation.",
+   "tags": [
+    "input",
+    "event-handler",
+    "gamepad"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-shooter/src/game/input.js:Input",
+   "summary": "Tracks held and newly pressed actions from keyboard/mouse/gamepad, exposing consumable look and wheel deltas.",
+   "tags": [
+    "input",
+    "event-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/levelRuntime.js",
+   "summary": "Runtime for level entities: doors, movers, triggers, keys, pickups, secrets, hazard pools, water/gravity volumes and scripted wave encounters, plus pickup definitions and item mesh creation.",
+   "tags": [
+    "level-logic",
+    "scripting",
+    "entities",
+    "encounters"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-shooter/src/game/levelRuntime.js:LevelRuntime",
+   "summary": "Instantiates and updates level entities from a level definition, running trigger actions, door/mover animation and encounter waves.",
+   "tags": [
+    "level-logic",
+    "scripting",
+    "state-management"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/levelRuntime.js:itemMesh",
+   "summary": "Builds the toon-shaded three.js mesh for a pickup item by type.",
+   "tags": [
+    "rendering",
+    "factory",
+    "three-js"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/navgrid.js",
+   "summary": "Navigation grid built from the collision world: samples walkable nodes, links neighbors, and floods distance fields used for enemy pathing.",
+   "tags": [
+    "ai",
+    "pathfinding",
+    "navigation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-shooter/src/game/navgrid.js:NavGrid",
+   "summary": "Walkable-node graph with nearest-node lookup and flood-fill distance maps to step enemies toward a goal.",
+   "tags": [
+    "pathfinding",
+    "graph",
+    "ai"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/player.js",
+   "summary": "First-person player controller with movement-shooter mechanics: acceleration, jumps and double jumps, dashes, slides, slams, wall kicks, mantling, grappling and launch pads.",
+   "tags": [
+    "player",
+    "movement",
+    "physics"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-shooter/src/game/player.js:Player",
+   "summary": "Player state and per-tick movement integration over the collision world, emitting movement events (jump, land, dash, slide, mantle).",
+   "tags": [
+    "player",
+    "movement",
+    "physics"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/projectiles.js",
+   "summary": "Projectile system for rockets, grenades, enemy shots and special rounds: spawning meshes, integration, capsule hit testing against targets, detonation and cleanup.",
+   "tags": [
+    "projectiles",
+    "combat",
+    "physics"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-shooter/src/game/projectiles.js:Projectiles",
+   "summary": "Pool of live projectiles that updates motion, tests collisions against world and actors, and detonates explosions.",
+   "tags": [
+    "projectiles",
+    "combat"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/projectiles.js:segCapsule",
+   "summary": "Segment-versus-capsule intersection test used for projectile hit detection.",
+   "tags": [
+    "math",
+    "collision",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/weapons.js",
+   "summary": "Weapon definitions and the Arsenal: stats and order for every gun, and logic for selecting, firing, alt-fire, ricochet bank shots, punching and shredding.",
+   "tags": [
+    "weapons",
+    "combat",
+    "data-model"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-shooter/src/game/weapons.js:Arsenal",
+   "summary": "Player weapon inventory managing selection, ammo, cooldowns, primary/alt fire behaviors, melee punch and shred.",
+   "tags": [
+    "weapons",
+    "combat",
+    "state-management"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-shooter/src/game/weapons.js:spread",
+   "summary": "Generates a randomized spread direction cone around an aim vector for shotgun-style weapons.",
+   "tags": [
+    "math",
+    "weapons",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/levels/builder.js",
+   "summary": "Level construction DSL: createBuilder exposes helpers to add brushes, rooms, ramps, doors, enemies, pickups and triggers into a level definition, plus ring/orbit/line placement helpers.",
+   "tags": [
+    "level-design",
+    "dsl",
+    "factory",
+    "builder"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-shooter/src/levels/builder.js:createBuilder",
+   "summary": "Creates a level builder object accumulating brushes and entities via fluent helper methods for authoring levels.",
+   "tags": [
+    "builder",
+    "factory",
+    "level-design"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-shooter/src/levels/index.js",
+   "summary": "Level registry listing the five campaign levels in order and computing each level's starting weapon/ammo loadout from earlier levels and saved progress.",
+   "tags": [
+    "barrel",
+    "registry",
+    "level-design"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-shooter/src/levels/index.js:startLoadout",
+   "summary": "Computes the starting weapons, ammo, augments, health and armor for a level index, merging saved progress.",
+   "tags": [
+    "progression",
+    "loadout",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-shooter/src/levels/l1_intake.js",
+   "summary": "Level 1 \"Intake\" definition: docking and cargo-processing tutorial level teaching core movement and combat verbs, with palette, music settings and builder-authored geometry, keys and encounters.",
+   "tags": [
+    "level-data",
+    "level-design",
+    "content"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-shooter/src/levels/l2_smelt.js",
+   "summary": "Level 2 \"The Smelt\" definition: furnace level around a giant crucible introducing grapple anchors, steam vents and the Tether.",
+   "tags": [
+    "level-data",
+    "level-design",
+    "content"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-shooter/src/levels/l3_coolant.js",
+   "summary": "Level 3 \"Coolant Labyrinth\" definition: flooded cooling plant where each key changes water level, featuring the Maw boss fight.",
+   "tags": [
+    "level-data",
+    "level-design",
+    "content"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/game/collision.js:CollisionWorld",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/game/navgrid.js:NavGrid",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/game/player.js:Player",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/game/input.js:Input",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/game/enemies.js:Enemy",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/game/projectiles.js:Projectiles",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/game/weapons.js:Arsenal",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/game/levelRuntime.js:LevelRuntime",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "function:awesome-shooter/src/game/bosses.js:bossMultiplier",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "function:awesome-shooter/src/levels/builder.js:createBuilder",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "function:awesome-shooter/src/audio/audio.js:audio.play",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/render/hud.js:Hud",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/render/effects.js:Effects",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/render/viewmodel.js:ViewModel",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "class:awesome-shooter/src/render/post.js:RetroPass",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/Game.js:Game",
+   "target": "function:awesome-shooter/src/render/levelMesh.js:buildLevelMeshes",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-shooter/scripts/validate-levels.js",
+   "target": "function:awesome-shooter/src/levels/validate.js:validateLevel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-shooter/src/game/bosses.js",
+   "target": "file:awesome-shooter/src/game/enemies.js",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/navgrid.js:NavGrid",
+   "target": "class:awesome-shooter/src/game/collision.js:CollisionWorld",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-shooter/src/game/levelRuntime.js:LevelRuntime",
+   "target": "function:awesome-shooter/src/game/collision.js:makeSolid",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-shooter/src/game/enemies.js",
+   "target": "function:awesome-shooter/src/render/enemyModels.js:buildModel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-shooter/src/levels/l1_intake.js",
+   "target": "file:awesome-shooter/src/levels/builder.js",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:awesome-shooter/src/levels/l2_smelt.js",
+   "target": "file:awesome-shooter/src/levels/builder.js",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:awesome-shooter/src/levels/l3_coolant.js",
+   "target": "file:awesome-shooter/src/levels/builder.js",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:awesome-shooter/src/game/collision.js",
+   "target": "file:awesome-shooter/tests/collision.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-shooter/src/game/navgrid.js",
+   "target": "file:awesome-shooter/tests/nav.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-shooter/src/game/player.js",
+   "target": "file:awesome-shooter/tests/movement.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+[
+ {
+  "path": "awesome-shooter/scripts/validate-levels.js",
+  "language": "javascript",
+  "sizeLines": 13,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/audio/audio.js",
+  "language": "javascript",
+  "sizeLines": 326,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/Game.js",
+  "language": "javascript",
+  "sizeLines": 1265,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/augments.js",
+  "language": "javascript",
+  "sizeLines": 11,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/bosses.js",
+  "language": "javascript",
+  "sizeLines": 261,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/collision.js",
+  "language": "javascript",
+  "sizeLines": 276,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/constants.js",
+  "language": "javascript",
+  "sizeLines": 21,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/enemies.js",
+  "language": "javascript",
+  "sizeLines": 665,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/input.js",
+  "language": "javascript",
+  "sizeLines": 87,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/levelRuntime.js",
+  "language": "javascript",
+  "sizeLines": 615,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/navgrid.js",
+  "language": "javascript",
+  "sizeLines": 155,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/player.js",
+  "language": "javascript",
+  "sizeLines": 381,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/projectiles.js",
+  "language": "javascript",
+  "sizeLines": 217,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/game/weapons.js",
+  "language": "javascript",
+  "sizeLines": 365,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/levels/builder.js",
+  "language": "javascript",
+  "sizeLines": 99,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/levels/index.js",
+  "language": "javascript",
+  "sizeLines": 21,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/levels/l1_intake.js",
+  "language": "javascript",
+  "sizeLines": 146,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/levels/l2_smelt.js",
+  "language": "javascript",
+  "sizeLines": 120,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-shooter/src/levels/l3_coolant.js",
+  "language": "javascript",
+  "sizeLines": 118,
+  "fileCategory": "code"
+ }
+]

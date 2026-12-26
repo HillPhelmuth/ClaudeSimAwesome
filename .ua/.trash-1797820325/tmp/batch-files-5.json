@@ -1,0 +1,98 @@
+[
+ {
+  "path": "awesome-fighter/src/App.jsx",
+  "language": "javascript",
+  "sizeLines": 2,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/audio/audio.js",
+  "language": "javascript",
+  "sizeLines": 382,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/content/story.js",
+  "language": "javascript",
+  "sizeLines": 58,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/input/devices.js",
+  "language": "javascript",
+  "sizeLines": 115,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/game/net/transport.js",
+  "language": "javascript",
+  "sizeLines": 98,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/main.jsx",
+  "language": "javascript",
+  "sizeLines": 10,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/render/stages.js",
+  "language": "javascript",
+  "sizeLines": 360,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/App.jsx",
+  "language": "javascript",
+  "sizeLines": 255,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/Arcade.jsx",
+  "language": "javascript",
+  "sizeLines": 162,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/CharSelect.jsx",
+  "language": "javascript",
+  "sizeLines": 108,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/Couch.jsx",
+  "language": "javascript",
+  "sizeLines": 225,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/FightScreen.jsx",
+  "language": "javascript",
+  "sizeLines": 350,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/FighterPreview.jsx",
+  "language": "javascript",
+  "sizeLines": 54,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/Online.jsx",
+  "language": "javascript",
+  "sizeLines": 184,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/Options.jsx",
+  "language": "javascript",
+  "sizeLines": 99,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fighter/src/ui/profile.js",
+  "language": "javascript",
+  "sizeLines": 64,
+  "fileCategory": "code"
+ }
+]

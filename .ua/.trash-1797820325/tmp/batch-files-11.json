@@ -1,0 +1,20 @@
+[
+ {
+  "path": "awesome-rts/README.md",
+  "language": "markdown",
+  "sizeLines": 16,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-rts/index.html",
+  "language": "html",
+  "sizeLines": 13,
+  "fileCategory": "markup"
+ },
+ {
+  "path": "awesome-rts/package.json",
+  "language": "json",
+  "sizeLines": 27,
+  "fileCategory": "config"
+ }
+]

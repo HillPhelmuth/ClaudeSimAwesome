@@ -1,0 +1,63 @@
+{
+ "nodes": [
+  {
+   "id": "document:awesome-shooter/README.md",
+   "summary": "Guide to Kilnbreaker, a fast first-person shooter, covering run/test/validate scripts, controls, movement and push-forward economy, arsenal, enemies, build approach, plan documents and known gaps.",
+   "tags": [
+    "documentation",
+    "entry-point",
+    "overview",
+    "game-design"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-shooter/index.html",
+   "type": "file",
+   "name": "index.html",
+   "filePath": "awesome-shooter/index.html",
+   "summary": "Vite HTML shell for Kilnbreaker that provides the #root mount point and loads src/main.jsx as an ES module.",
+   "tags": [
+    "entry-point",
+    "html-shell",
+    "vite",
+    "markup"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:awesome-shooter/package.json",
+   "summary": "npm manifest for the shooter declaring React 19 and three.js plus scripts for Vite dev/build, ESLint, Vitest and a static level validator.",
+   "tags": [
+    "configuration",
+    "build-system",
+    "dependencies",
+    "npm"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "document:awesome-shooter/README.md",
+   "target": "file:awesome-shooter/scripts/validate-levels.js",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-shooter/index.html",
+   "target": "file:awesome-shooter/src/main.jsx",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:awesome-shooter/package.json",
+   "target": "file:awesome-shooter/scripts/validate-levels.js",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

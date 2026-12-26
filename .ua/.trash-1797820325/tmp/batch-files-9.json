@@ -1,0 +1,20 @@
+[
+ {
+  "path": "awesome-fighter/README.md",
+  "language": "markdown",
+  "sizeLines": 85,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-fighter/index.html",
+  "language": "html",
+  "sizeLines": 13,
+  "fileCategory": "markup"
+ },
+ {
+  "path": "awesome-fighter/package.json",
+  "language": "json",
+  "sizeLines": 32,
+  "fileCategory": "config"
+ }
+]

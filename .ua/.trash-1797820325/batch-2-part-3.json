@@ -1,0 +1,434 @@
+{
+  "nodes": [
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:projBox",
+      "type": "function",
+      "name": "projBox",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        97,
+        99
+      ],
+      "summary": "Returns a projectile's hitbox.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/sim/world.js:rand",
+      "type": "function",
+      "name": "rand",
+      "filePath": "awesome-fighter/src/game/sim/world.js",
+      "lineRange": [
+        102,
+        107
+      ],
+      "summary": "Deterministic seeded RNG stored in match state.",
+      "tags": [
+        "utility",
+        "simulation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/src/render/FightRenderer.js",
+      "type": "file",
+      "name": "FightRenderer.js",
+      "filePath": "awesome-fighter/src/render/FightRenderer.js",
+      "summary": "three.js fight renderer that builds fighter and projectile models, poses them from sim state each frame, and manages camera, stage, hit sparks and particle effects.",
+      "tags": [
+        "renderer",
+        "three-js",
+        "visual-effects",
+        "component"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:awesome-fighter/src/render/FightRenderer.js:FightRenderer",
+      "type": "class",
+      "name": "FightRenderer",
+      "filePath": "awesome-fighter/src/render/FightRenderer.js",
+      "lineRange": [
+        11,
+        407
+      ],
+      "summary": "Renders the match scene in three.js, projecting world positions, reacting to sim events with effects, and drawing optional hitbox overlays.",
+      "tags": [
+        "renderer",
+        "three-js"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/FightRenderer.js:hitboxesForOverlay",
+      "type": "function",
+      "name": "hitboxesForOverlay",
+      "filePath": "awesome-fighter/src/render/FightRenderer.js",
+      "lineRange": [
+        409,
+        412
+      ],
+      "summary": "Collects hitbox and hurtbox rectangles for debug overlay drawing.",
+      "tags": [
+        "debug",
+        "renderer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/src/render/Hud.js",
+      "type": "file",
+      "name": "Hud.js",
+      "filePath": "awesome-fighter/src/render/Hud.js",
+      "summary": "Canvas 2D HUD drawing health and volt bars, timer, combo counters, callouts, frame meter, input display, hitbox overlays, netcode stats and captions.",
+      "tags": [
+        "ui",
+        "hud",
+        "canvas",
+        "training-mode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:awesome-fighter/src/render/Hud.js:Hud",
+      "type": "class",
+      "name": "Hud",
+      "filePath": "awesome-fighter/src/render/Hud.js",
+      "lineRange": [
+        15,
+        473
+      ],
+      "summary": "Canvas HUD that tracks sim events and frame data to draw bars, combos, callouts, frame meter, inputs and debug info.",
+      "tags": [
+        "ui",
+        "hud",
+        "canvas"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-fighter/src/render/models.js",
+      "type": "file",
+      "name": "models.js",
+      "filePath": "awesome-fighter/src/render/models.js",
+      "summary": "Procedural low-poly toon character models built from capsules and joints, per-fighter props, a pose library, and projectile/object meshes.",
+      "tags": [
+        "three-js",
+        "procedural-modeling",
+        "animation",
+        "renderer"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/models.js:buildFighter",
+      "type": "function",
+      "name": "buildFighter",
+      "filePath": "awesome-fighter/src/render/models.js",
+      "lineRange": [
+        21,
+        107
+      ],
+      "summary": "Builds a jointed toon-shaded fighter rig with colors and props from a fighter definition.",
+      "tags": [
+        "three-js",
+        "factory",
+        "modeling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/models.js:addProps",
+      "type": "function",
+      "name": "addProps",
+      "filePath": "awesome-fighter/src/render/models.js",
+      "lineRange": [
+        117,
+        364
+      ],
+      "summary": "Adds fighter-specific props (weapons, hats, accessories) to the rig.",
+      "tags": [
+        "three-js",
+        "modeling"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/models.js:applyPose",
+      "type": "function",
+      "name": "applyPose",
+      "filePath": "awesome-fighter/src/render/models.js",
+      "lineRange": [
+        430,
+        447
+      ],
+      "summary": "Applies a named pose's joint rotations to a fighter rig with blending.",
+      "tags": [
+        "animation",
+        "three-js"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/models.js:poseFor",
+      "type": "function",
+      "name": "poseFor",
+      "filePath": "awesome-fighter/src/render/models.js",
+      "lineRange": [
+        450,
+        483
+      ],
+      "summary": "Selects the pose for a fighter's current sim state and move phase.",
+      "tags": [
+        "animation",
+        "state-mapping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/models.js:buildProjectile",
+      "type": "function",
+      "name": "buildProjectile",
+      "filePath": "awesome-fighter/src/render/models.js",
+      "lineRange": [
+        486,
+        555
+      ],
+      "summary": "Builds a mesh for a projectile type.",
+      "tags": [
+        "three-js",
+        "factory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/models.js:buildObject",
+      "type": "function",
+      "name": "buildObject",
+      "filePath": "awesome-fighter/src/render/models.js",
+      "lineRange": [
+        557,
+        599
+      ],
+      "summary": "Builds a mesh for a stage object such as a lantern or crow.",
+      "tags": [
+        "three-js",
+        "factory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/src/render/toon.js",
+      "type": "file",
+      "name": "toon.js",
+      "filePath": "awesome-fighter/src/render/toon.js",
+      "summary": "Toon-shading helpers for three.js: gradient maps, toon materials, outline meshes and additive glow materials.",
+      "tags": [
+        "three-js",
+        "materials",
+        "utility",
+        "shading"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/toon.js:gradientMap",
+      "type": "function",
+      "name": "gradientMap",
+      "filePath": "awesome-fighter/src/render/toon.js",
+      "lineRange": [
+        4,
+        13
+      ],
+      "summary": "Creates a stepped gradient texture for toon shading.",
+      "tags": [
+        "three-js",
+        "texture"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/toon.js:toon",
+      "type": "function",
+      "name": "toon",
+      "filePath": "awesome-fighter/src/render/toon.js",
+      "lineRange": [
+        16,
+        23
+      ],
+      "summary": "Creates a cached toon material for a color.",
+      "tags": [
+        "three-js",
+        "material"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/toon.js:withOutline",
+      "type": "function",
+      "name": "withOutline",
+      "filePath": "awesome-fighter/src/render/toon.js",
+      "lineRange": [
+        28,
+        37
+      ],
+      "summary": "Adds an inverted-hull outline to a mesh.",
+      "tags": [
+        "three-js",
+        "outline"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/toon.js:mesh",
+      "type": "function",
+      "name": "mesh",
+      "filePath": "awesome-fighter/src/render/toon.js",
+      "lineRange": [
+        39,
+        43
+      ],
+      "summary": "Creates an outlined toon mesh from geometry and color.",
+      "tags": [
+        "three-js",
+        "factory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/toon.js:glow",
+      "type": "function",
+      "name": "glow",
+      "filePath": "awesome-fighter/src/render/toon.js",
+      "lineRange": [
+        45,
+        47
+      ],
+      "summary": "Creates a glowing basic material.",
+      "tags": [
+        "three-js",
+        "material"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/toon.js:additive",
+      "type": "function",
+      "name": "additive",
+      "filePath": "awesome-fighter/src/render/toon.js",
+      "lineRange": [
+        49,
+        51
+      ],
+      "summary": "Creates an additive-blended transparent material.",
+      "tags": [
+        "three-js",
+        "material"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/MoveLab.jsx",
+      "type": "file",
+      "name": "MoveLab.jsx",
+      "filePath": "awesome-fighter/src/ui/MoveLab.jsx",
+      "summary": "React dev tool for scrubbing a move frame by frame with a posed 3D model and boxes, editing frame data live and exporting JSON.",
+      "tags": [
+        "component",
+        "dev-tool",
+        "react",
+        "three-js"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/MoveLab.jsx:MoveLab",
+      "type": "function",
+      "name": "MoveLab",
+      "filePath": "awesome-fighter/src/ui/MoveLab.jsx",
+      "lineRange": [
+        9,
+        123
+      ],
+      "summary": "React component rendering a three.js preview and controls to inspect and edit a fighter move's frame data and boxes.",
+      "tags": [
+        "component",
+        "react",
+        "dev-tool"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/tests/content.test.js",
+      "type": "file",
+      "name": "content.test.js",
+      "filePath": "awesome-fighter/tests/content.test.js",
+      "summary": "Vitest suite validating fighter content: roster size, move integrity, story, trials, lessons, and that the combo fuzzer finds no touch-of-death combos.",
+      "tags": [
+        "test",
+        "content-validation",
+        "vitest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/tests/determinism.test.js",
+      "type": "file",
+      "name": "determinism.test.js",
+      "filePath": "awesome-fighter/tests/determinism.test.js",
+      "summary": "Vitest suite verifying the sim is deterministic: identical inputs produce identical checksums and cloned states resume identically.",
+      "tags": [
+        "test",
+        "determinism",
+        "vitest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/tests/determinism.test.js:inputs",
+      "type": "function",
+      "name": "inputs",
+      "filePath": "awesome-fighter/tests/determinism.test.js",
+      "lineRange": [
+        5,
+        14
+      ],
+      "summary": "Generates a deterministic pseudo-random input sequence for determinism tests.",
+      "tags": [
+        "test",
+        "fixture"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/tests/replay.test.js",
+      "type": "file",
+      "name": "replay.test.js",
+      "filePath": "awesome-fighter/tests/replay.test.js",
+      "summary": "Vitest suite checking RLE round-trips and that replay playback reproduces recorded match checksums.",
+      "tags": [
+        "test",
+        "replay",
+        "vitest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/tests/rollback.test.js",
+      "type": "file",
+      "name": "rollback.test.js",
+      "filePath": "awesome-fighter/tests/rollback.test.js",
+      "summary": "Vitest suite running the rollback sync test across fighter pairs over a lossy, laggy link and asserting no desyncs.",
+      "tags": [
+        "test",
+        "netcode",
+        "vitest"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

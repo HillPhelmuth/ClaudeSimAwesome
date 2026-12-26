@@ -1,0 +1,56 @@
+[
+ {
+  "path": "awesome-shooter/docs/00-plan-overview.md",
+  "language": "markdown",
+  "sizeLines": 42,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-shooter/docs/01-vision-and-pillars.md",
+  "language": "markdown",
+  "sizeLines": 40,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-shooter/docs/02-movement.md",
+  "language": "markdown",
+  "sizeLines": 47,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-shooter/docs/03-combat-and-arsenal.md",
+  "language": "markdown",
+  "sizeLines": 81,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-shooter/docs/04-enemies.md",
+  "language": "markdown",
+  "sizeLines": 49,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-shooter/docs/05-levels.md",
+  "language": "markdown",
+  "sizeLines": 84,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-shooter/docs/06-feedback-and-aesthetics.md",
+  "language": "markdown",
+  "sizeLines": 42,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-shooter/docs/07-tech.md",
+  "language": "markdown",
+  "sizeLines": 52,
+  "fileCategory": "docs"
+ },
+ {
+  "path": "awesome-shooter/docs/08-roadmap.md",
+  "language": "markdown",
+  "sizeLines": 45,
+  "fileCategory": "docs"
+ }
+]

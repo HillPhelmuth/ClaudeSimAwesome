@@ -1,0 +1,90 @@
+{
+  "nodes": [
+    {
+      "id": "function:awesome-fighter/src/ui/profile.js:updateProfile",
+      "type": "function",
+      "name": "updateProfile",
+      "filePath": "awesome-fighter/src/ui/profile.js",
+      "lineRange": [
+        32,
+        37
+      ],
+      "summary": "Applies a mutation callback to the profile and saves it.",
+      "tags": [
+        "profile",
+        "persistence",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/profile.js:syncAudio",
+      "type": "function",
+      "name": "syncAudio",
+      "filePath": "awesome-fighter/src/ui/profile.js",
+      "lineRange": [
+        38,
+        45
+      ],
+      "summary": "Copies profile volume settings into the audio module and applies them.",
+      "tags": [
+        "profile",
+        "persistence",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/profile.js:masteryLevel",
+      "type": "function",
+      "name": "masteryLevel",
+      "filePath": "awesome-fighter/src/ui/profile.js",
+      "lineRange": [
+        47,
+        50
+      ],
+      "summary": "Computes a fighter mastery level from accumulated XP.",
+      "tags": [
+        "profile",
+        "persistence",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/profile.js:addMastery",
+      "type": "function",
+      "name": "addMastery",
+      "filePath": "awesome-fighter/src/ui/profile.js",
+      "lineRange": [
+        51,
+        59
+      ],
+      "summary": "Adds mastery XP, wins and games for a fighter and saves.",
+      "tags": [
+        "profile",
+        "persistence",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/profile.js:unlockedPalettes",
+      "type": "function",
+      "name": "unlockedPalettes",
+      "filePath": "awesome-fighter/src/ui/profile.js",
+      "lineRange": [
+        61,
+        64
+      ],
+      "summary": "Returns the palette indices unlocked by a fighter mastery level.",
+      "tags": [
+        "profile",
+        "persistence",
+        "utility"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

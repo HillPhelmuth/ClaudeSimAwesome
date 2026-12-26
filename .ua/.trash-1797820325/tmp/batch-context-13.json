@@ -1,0 +1,15 @@
+{
+ "batchImportData": {
+  "awesome-shooter/docs/00-plan-overview.md": [],
+  "awesome-shooter/docs/01-vision-and-pillars.md": [],
+  "awesome-shooter/docs/02-movement.md": [],
+  "awesome-shooter/docs/03-combat-and-arsenal.md": [],
+  "awesome-shooter/docs/04-enemies.md": [],
+  "awesome-shooter/docs/05-levels.md": [],
+  "awesome-shooter/docs/06-feedback-and-aesthetics.md": [],
+  "awesome-shooter/docs/07-tech.md": [],
+  "awesome-shooter/docs/08-roadmap.md": []
+ },
+ "neighborMap": {},
+ "semanticContext": null
+}

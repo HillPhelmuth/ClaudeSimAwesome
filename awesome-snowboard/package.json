@@ -1,0 +1,44 @@
+{
+  "name": "awesome-snowboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "host": "vite --host",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "start:lan": "node server/index.js --lan",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "validate": "node scripts/validate.js",
+    "bake": "node scripts/bake-world.js",
+    "art": "node scripts/build-art.js",
+    "assets": "node scripts/assets/fetch-polyhaven.js && node scripts/assets/build-rider.js",
+    "playthrough": "node tools/shot.mjs tools/playthrough.mjs",
+    "perf": "node tools/shot.mjs tools/perf.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

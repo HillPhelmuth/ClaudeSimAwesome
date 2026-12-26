@@ -1,0 +1,361 @@
+{
+ "batchImportData": {
+  "awesome-shooter/scripts/validate-levels.js": [
+   "awesome-shooter/src/levels/index.js",
+   "awesome-shooter/src/levels/validate.js"
+  ],
+  "awesome-shooter/src/audio/audio.js": [],
+  "awesome-shooter/src/game/Game.js": [
+   "awesome-shooter/src/audio/audio.js",
+   "awesome-shooter/src/game/augments.js",
+   "awesome-shooter/src/game/bosses.js",
+   "awesome-shooter/src/game/collision.js",
+   "awesome-shooter/src/game/constants.js",
+   "awesome-shooter/src/game/enemies.js",
+   "awesome-shooter/src/game/input.js",
+   "awesome-shooter/src/game/levelRuntime.js",
+   "awesome-shooter/src/game/navgrid.js",
+   "awesome-shooter/src/game/player.js",
+   "awesome-shooter/src/game/projectiles.js",
+   "awesome-shooter/src/game/weapons.js",
+   "awesome-shooter/src/levels/builder.js",
+   "awesome-shooter/src/render/effects.js",
+   "awesome-shooter/src/render/hud.js",
+   "awesome-shooter/src/render/levelMesh.js",
+   "awesome-shooter/src/render/post.js",
+   "awesome-shooter/src/render/toon.js",
+   "awesome-shooter/src/render/viewmodel.js"
+  ],
+  "awesome-shooter/src/game/augments.js": [],
+  "awesome-shooter/src/game/bosses.js": [
+   "awesome-shooter/src/game/enemies.js"
+  ],
+  "awesome-shooter/src/game/collision.js": [],
+  "awesome-shooter/src/game/constants.js": [],
+  "awesome-shooter/src/game/enemies.js": [
+   "awesome-shooter/src/render/enemyModels.js"
+  ],
+  "awesome-shooter/src/game/input.js": [],
+  "awesome-shooter/src/game/levelRuntime.js": [
+   "awesome-shooter/src/game/collision.js",
+   "awesome-shooter/src/game/constants.js",
+   "awesome-shooter/src/game/weapons.js",
+   "awesome-shooter/src/render/levelMesh.js",
+   "awesome-shooter/src/render/toon.js"
+  ],
+  "awesome-shooter/src/game/navgrid.js": [
+   "awesome-shooter/src/game/collision.js"
+  ],
+  "awesome-shooter/src/game/player.js": [
+   "awesome-shooter/src/game/constants.js"
+  ],
+  "awesome-shooter/src/game/projectiles.js": [
+   "awesome-shooter/src/game/constants.js",
+   "awesome-shooter/src/render/toon.js"
+  ],
+  "awesome-shooter/src/game/weapons.js": [],
+  "awesome-shooter/src/levels/builder.js": [],
+  "awesome-shooter/src/levels/index.js": [
+   "awesome-shooter/src/levels/l1_intake.js",
+   "awesome-shooter/src/levels/l2_smelt.js",
+   "awesome-shooter/src/levels/l3_coolant.js",
+   "awesome-shooter/src/levels/l4_spindle.js",
+   "awesome-shooter/src/levels/l5_heart.js"
+  ],
+  "awesome-shooter/src/levels/l1_intake.js": [
+   "awesome-shooter/src/levels/builder.js"
+  ],
+  "awesome-shooter/src/levels/l2_smelt.js": [
+   "awesome-shooter/src/levels/builder.js"
+  ],
+  "awesome-shooter/src/levels/l3_coolant.js": [
+   "awesome-shooter/src/levels/builder.js"
+  ]
+ },
+ "neighborMap": {
+  "awesome-shooter/scripts/validate-levels.js": [
+   {
+    "path": "awesome-shooter/src/levels/validate.js",
+    "batchIndex": 4,
+    "symbols": [
+     "buildWorld",
+     "validateLevel"
+    ]
+   }
+  ],
+  "awesome-shooter/src/audio/audio.js": [
+   {
+    "path": "awesome-shooter/src/ui/App.jsx",
+    "batchIndex": 4,
+    "symbols": [
+     "App"
+    ]
+   }
+  ],
+  "awesome-shooter/src/game/Game.js": [
+   {
+    "path": "awesome-shooter/src/render/effects.js",
+    "batchIndex": 4,
+    "symbols": [
+     "Effects"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/render/hud.js",
+    "batchIndex": 4,
+    "symbols": [
+     "Hud",
+     "fmtTime"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/render/levelMesh.js",
+    "batchIndex": 4,
+    "symbols": [
+     "MATS",
+     "materialFor",
+     "brushGeometry",
+     "buildGeometry",
+     "buildLevelMeshes",
+     "brushMesh"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/render/post.js",
+    "batchIndex": 4,
+    "symbols": [
+     "RetroPass"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/render/toon.js",
+    "batchIndex": 4,
+    "symbols": [
+     "gradientMap",
+     "toon",
+     "OUTLINE",
+     "glow",
+     "additive",
+     "outlined"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/render/viewmodel.js",
+    "batchIndex": 4,
+    "symbols": [
+     "ViewModel"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/ui/App.jsx",
+    "batchIndex": 4,
+    "symbols": [
+     "App"
+    ]
+   }
+  ],
+  "awesome-shooter/src/game/collision.js": [
+   {
+    "path": "awesome-shooter/src/levels/validate.js",
+    "batchIndex": 4,
+    "symbols": [
+     "buildWorld",
+     "validateLevel"
+    ]
+   },
+   {
+    "path": "awesome-shooter/tests/collision.test.js",
+    "batchIndex": 4,
+    "symbols": []
+   },
+   {
+    "path": "awesome-shooter/tests/movement.test.js",
+    "batchIndex": 4,
+    "symbols": []
+   },
+   {
+    "path": "awesome-shooter/tests/nav.test.js",
+    "batchIndex": 4,
+    "symbols": []
+   }
+  ],
+  "awesome-shooter/src/game/constants.js": [
+   {
+    "path": "awesome-shooter/src/render/hud.js",
+    "batchIndex": 4,
+    "symbols": [
+     "Hud",
+     "fmtTime"
+    ]
+   },
+   {
+    "path": "awesome-shooter/tests/movement.test.js",
+    "batchIndex": 4,
+    "symbols": []
+   }
+  ],
+  "awesome-shooter/src/game/enemies.js": [
+   {
+    "path": "awesome-shooter/src/render/enemyModels.js",
+    "batchIndex": 4,
+    "symbols": [
+     "MODELS",
+     "buildModel"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/levels/validate.js",
+    "batchIndex": 4,
+    "symbols": [
+     "buildWorld",
+     "validateLevel"
+    ]
+   }
+  ],
+  "awesome-shooter/src/game/levelRuntime.js": [
+   {
+    "path": "awesome-shooter/src/render/levelMesh.js",
+    "batchIndex": 4,
+    "symbols": [
+     "MATS",
+     "materialFor",
+     "brushGeometry",
+     "buildGeometry",
+     "buildLevelMeshes",
+     "brushMesh"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/render/toon.js",
+    "batchIndex": 4,
+    "symbols": [
+     "gradientMap",
+     "toon",
+     "OUTLINE",
+     "glow",
+     "additive",
+     "outlined"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/levels/validate.js",
+    "batchIndex": 4,
+    "symbols": [
+     "buildWorld",
+     "validateLevel"
+    ]
+   }
+  ],
+  "awesome-shooter/src/game/navgrid.js": [
+   {
+    "path": "awesome-shooter/tests/nav.test.js",
+    "batchIndex": 4,
+    "symbols": []
+   }
+  ],
+  "awesome-shooter/src/game/player.js": [
+   {
+    "path": "awesome-shooter/tests/movement.test.js",
+    "batchIndex": 4,
+    "symbols": []
+   }
+  ],
+  "awesome-shooter/src/game/projectiles.js": [
+   {
+    "path": "awesome-shooter/src/render/toon.js",
+    "batchIndex": 4,
+    "symbols": [
+     "gradientMap",
+     "toon",
+     "OUTLINE",
+     "glow",
+     "additive",
+     "outlined"
+    ]
+   }
+  ],
+  "awesome-shooter/src/game/weapons.js": [
+   {
+    "path": "awesome-shooter/src/levels/validate.js",
+    "batchIndex": 4,
+    "symbols": [
+     "buildWorld",
+     "validateLevel"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/render/hud.js",
+    "batchIndex": 4,
+    "symbols": [
+     "Hud",
+     "fmtTime"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/ui/App.jsx",
+    "batchIndex": 4,
+    "symbols": [
+     "App"
+    ]
+   }
+  ],
+  "awesome-shooter/src/levels/builder.js": [
+   {
+    "path": "awesome-shooter/src/levels/l4_spindle.js",
+    "batchIndex": 4,
+    "symbols": [
+     "default"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/levels/l5_heart.js",
+    "batchIndex": 4,
+    "symbols": [
+     "default"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/levels/validate.js",
+    "batchIndex": 4,
+    "symbols": [
+     "buildWorld",
+     "validateLevel"
+    ]
+   },
+   {
+    "path": "awesome-shooter/tests/nav.test.js",
+    "batchIndex": 4,
+    "symbols": []
+   }
+  ],
+  "awesome-shooter/src/levels/index.js": [
+   {
+    "path": "awesome-shooter/src/levels/l4_spindle.js",
+    "batchIndex": 4,
+    "symbols": [
+     "default"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/levels/l5_heart.js",
+    "batchIndex": 4,
+    "symbols": [
+     "default"
+    ]
+   },
+   {
+    "path": "awesome-shooter/src/ui/App.jsx",
+    "batchIndex": 4,
+    "symbols": [
+     "App"
+    ]
+   },
+   {
+    "path": "awesome-shooter/tests/levels.test.js",
+    "batchIndex": 4,
+    "symbols": []
+   }
+  ]
+ },
+ "semanticContext": null
+}

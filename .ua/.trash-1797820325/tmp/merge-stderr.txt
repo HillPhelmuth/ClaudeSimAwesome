@@ -1,0 +1,45 @@
+Found 20 batch files (14 logical batches, 4 multi-part):
+  batch-1-part-1.json: 60 nodes, 120 edges
+  batch-1-part-2.json: 60 nodes, 120 edges
+  batch-1-part-3.json: 37 nodes, 78 edges
+  batch-2-part-1.json: 60 nodes, 120 edges
+  batch-2-part-2.json: 60 nodes, 64 edges
+  batch-2-part-3.json: 28 nodes, 0 edges
+  batch-3.json: 58 nodes, 66 edges
+  batch-4-part-1.json: 60 nodes, 107 edges
+  batch-4-part-2.json: 3 nodes, 0 edges
+  batch-5-part-1.json: 60 nodes, 108 edges
+  batch-5-part-2.json: 5 nodes, 0 edges
+  batch-6.json: 47 nodes, 76 edges
+  batch-7.json: 25 nodes, 52 edges
+  batch-8.json: 4 nodes, 7 edges
+  batch-9.json: 3 nodes, 5 edges
+  batch-10.json: 7 nodes, 11 edges
+  batch-11.json: 3 nodes, 3 edges
+  batch-12.json: 3 nodes, 3 edges
+  batch-13.json: 9 nodes, 18 edges
+  batch-14.json: 22 nodes, 5 edges
+
+Input: 614 nodes, 963 edges
+
+Fixed (3 corrections):
+     3 × tested_by edges dropped (orphan endpoint or test\u2194test / prod\u2194prod pair)
+
+Tested-by linker:
+     0 × tested_by edges produced (path-convention supplement, production \u2192 test)
+    19 × production nodes tagged "tested"
+
+Could not fix (5 issues — needs agent review):
+  - Edge function:awesome-shooter/src/levels/l4_spindle.js:default.build \u2192 function:awesome-shooter/src/levels/builder.js:orbit (calls): dropped, missing target 'function:awesome-shooter/src/levels/builder.js:orbit'
+  - Edge function:awesome-shooter/src/levels/l4_spindle.js:default.build \u2192 function:awesome-shooter/src/levels/builder.js:ring (calls): dropped, missing target 'function:awesome-shooter/src/levels/builder.js:ring'
+  - Edge function:awesome-shooter/src/levels/l4_spindle.js:default.build \u2192 function:awesome-shooter/src/levels/builder.js:line (calls): dropped, missing target 'function:awesome-shooter/src/levels/builder.js:line'
+  - Edge function:awesome-shooter/src/levels/l5_heart.js:default.build \u2192 function:awesome-shooter/src/levels/builder.js:ring (calls): dropped, missing target 'function:awesome-shooter/src/levels/builder.js:ring'
+  - Edge function:awesome-shooter/src/levels/l5_heart.js:default.build \u2192 function:awesome-shooter/src/levels/builder.js:line (calls): dropped, missing target 'function:awesome-shooter/src/levels/builder.js:line'
+
+Output: 614 nodes, 955 edges
+
+Imports edge recovery:
+  Recovered 434 `imports` edges from importMap (188 entries scanned)
+  Materialized 0 C# project/namespace modules and 0 bounded namespace edges
+
+Written to C:\Users\adamh\source\repos\ClaudeSimAwesome\.ua\intermediate\assembled-graph.json (637 KB)

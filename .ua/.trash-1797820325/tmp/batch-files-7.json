@@ -1,0 +1,44 @@
+[
+ {
+  "path": "awesome-fantasy-town-simulator/src/shared/hex.ts",
+  "language": "typescript",
+  "sizeLines": 34,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/shared/names.ts",
+  "language": "typescript",
+  "sizeLines": 74,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/shared/noise.ts",
+  "language": "typescript",
+  "sizeLines": 97,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/shared/rng.ts",
+  "language": "typescript",
+  "sizeLines": 110,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+  "language": "typescript",
+  "sizeLines": 410,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/src/worldgen/town.ts",
+  "language": "typescript",
+  "sizeLines": 241,
+  "fileCategory": "code"
+ },
+ {
+  "path": "awesome-fantasy-town-simulator/tools/biomes.ts",
+  "language": "typescript",
+  "sizeLines": 8,
+  "fileCategory": "code"
+ }
+]

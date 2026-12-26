@@ -1,0 +1,1610 @@
+{
+ "scriptCompleted": true,
+ "entryPointCandidates": [
+  {
+   "id": "file:awesome-shooter/src/main.jsx",
+   "score": 4,
+   "name": "main.jsx",
+   "summary": "React entry point for the Kilnbreaker shooter: mounts the App component into the DOM and loads global styles."
+  },
+  {
+   "id": "file:awesome-fighter/src/main.jsx",
+   "score": 4,
+   "name": "main.jsx",
+   "summary": "React entry point that mounts the root App component into the DOM and loads global styles for the fighting game."
+  },
+  {
+   "id": "file:awesome-rts/src/main.jsx",
+   "score": 4,
+   "name": "main.jsx",
+   "summary": "React entry point for the RTS project that mounts the App component in StrictMode into the #root element and loads global styles."
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/main.tsx",
+   "score": 3,
+   "name": "main.tsx",
+   "summary": "Browser entry point that mounts the React UI overlay and boots the game on the canvas."
+  },
+  {
+   "id": "file:awesome-shooter/src/levels/index.js",
+   "score": 3,
+   "name": "index.js",
+   "summary": "Level registry listing the five campaign levels in order and computing each level's starting weapon/ammo loadout from earlier levels and saved progress."
+  }
+ ],
+ "fanInRanking": [
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/types.ts",
+   "fanIn": 27,
+   "name": "types.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "fanIn": 22,
+   "name": "peoples.ts"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/roster.js",
+   "fanIn": 21,
+   "name": "roster.js"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "fanIn": 14,
+   "name": "sim.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "fanIn": 13,
+   "name": "buildings.ts"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/moves.js",
+   "fanIn": 13,
+   "name": "moves.js"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/sim/sim.js",
+   "fanIn": 10,
+   "name": "sim.js"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/goods.ts",
+   "fanIn": 9,
+   "name": "goods.ts"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/sim/constants.js",
+   "fanIn": 9,
+   "name": "constants.js"
+  },
+  {
+   "id": "file:awesome-fighter/src/audio/audio.js",
+   "fanIn": 9,
+   "name": "audio.js"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/units.ts",
+   "fanIn": 8,
+   "name": "units.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "fanIn": 8,
+   "name": "messages.ts"
+  },
+  {
+   "id": "file:awesome-shooter/src/levels/builder.js",
+   "fanIn": 8,
+   "name": "builder.js"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/magic.ts",
+   "fanIn": 7,
+   "name": "magic.ts"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/collision.js",
+   "fanIn": 7,
+   "name": "collision.js"
+  },
+  {
+   "id": "file:awesome-shooter/src/render/toon.js",
+   "fanIn": 7,
+   "name": "toon.js"
+  },
+  {
+   "id": "file:awesome-fighter/src/ui/profile.js",
+   "fanIn": 7,
+   "name": "profile.js"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/shared/rng.ts",
+   "fanIn": 7,
+   "name": "rng.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/content/politics.ts",
+   "fanIn": 6,
+   "name": "politics.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "fanIn": 6,
+   "name": "realmsim.ts"
+  }
+ ],
+ "fanOutRanking": [
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "fanOut": 20,
+   "name": "sim.ts"
+  },
+  {
+   "id": "file:awesome-shooter/src/game/Game.js",
+   "fanOut": 19,
+   "name": "Game.js"
+  },
+  {
+   "id": "file:awesome-fighter/src/ui/App.jsx",
+   "fanOut": 16,
+   "name": "App.jsx"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/game/game.ts",
+   "fanOut": 14,
+   "name": "game.ts"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/FightController.js",
+   "fanOut": 11,
+   "name": "FightController.js"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/roster.js",
+   "fanOut": 11,
+   "name": "roster.js"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/town.ts",
+   "fanOut": 11,
+   "name": "town.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+   "fanOut": 10,
+   "name": "snapshot.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "fanOut": 10,
+   "name": "panels.tsx"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+   "fanOut": 9,
+   "name": "events.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/realm.ts",
+   "fanOut": 9,
+   "name": "realm.ts"
+  },
+  {
+   "id": "document:awesome-shooter/docs/00-plan-overview.md",
+   "fanOut": 9,
+   "name": "00-plan-overview.md"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/worker.ts",
+   "fanOut": 8,
+   "name": "worker.ts"
+  },
+  {
+   "id": "file:awesome-fighter/src/ui/Arcade.jsx",
+   "fanOut": 8,
+   "name": "Arcade.jsx"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/commands.ts",
+   "fanOut": 7,
+   "name": "commands.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "fanOut": 7,
+   "name": "heroes.ts"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+   "fanOut": 7,
+   "name": "hud.tsx"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/sim/sim.js",
+   "fanOut": 7,
+   "name": "sim.js"
+  },
+  {
+   "id": "file:awesome-fighter/src/ui/Couch.jsx",
+   "fanOut": 7,
+   "name": "Couch.jsx"
+  },
+  {
+   "id": "file:awesome-fighter/src/ui/FightScreen.jsx",
+   "fanOut": 7,
+   "name": "FightScreen.jsx"
+  }
+ ],
+ "bfsTraversal": {
+  "startNode": "file:awesome-shooter/src/main.jsx",
+  "order": [
+   "file:awesome-shooter/src/main.jsx",
+   "file:awesome-shooter/src/index.css",
+   "file:awesome-shooter/src/ui/App.jsx",
+   "file:awesome-shooter/src/audio/audio.js",
+   "file:awesome-shooter/src/game/Game.js",
+   "file:awesome-shooter/src/game/weapons.js",
+   "file:awesome-shooter/src/levels/index.js",
+   "file:awesome-shooter/src/render/hud.js",
+   "file:awesome-shooter/src/ui/save.js",
+   "file:awesome-shooter/src/game/augments.js",
+   "file:awesome-shooter/src/game/bosses.js",
+   "file:awesome-shooter/src/game/collision.js",
+   "file:awesome-shooter/src/game/constants.js",
+   "file:awesome-shooter/src/game/enemies.js",
+   "file:awesome-shooter/src/game/input.js",
+   "file:awesome-shooter/src/game/levelRuntime.js",
+   "file:awesome-shooter/src/game/navgrid.js",
+   "file:awesome-shooter/src/game/player.js",
+   "file:awesome-shooter/src/game/projectiles.js",
+   "file:awesome-shooter/src/levels/builder.js",
+   "file:awesome-shooter/src/render/effects.js",
+   "file:awesome-shooter/src/render/levelMesh.js",
+   "file:awesome-shooter/src/render/post.js",
+   "file:awesome-shooter/src/render/toon.js",
+   "file:awesome-shooter/src/render/viewmodel.js",
+   "file:awesome-shooter/src/levels/l1_intake.js",
+   "file:awesome-shooter/src/levels/l2_smelt.js",
+   "file:awesome-shooter/src/levels/l3_coolant.js",
+   "file:awesome-shooter/src/levels/l4_spindle.js",
+   "file:awesome-shooter/src/levels/l5_heart.js",
+   "file:awesome-shooter/src/render/enemyModels.js",
+   "file:awesome-shooter/src/render/textures.js"
+  ],
+  "depthMap": {
+   "file:awesome-shooter/src/main.jsx": 0,
+   "file:awesome-shooter/src/index.css": 1,
+   "file:awesome-shooter/src/ui/App.jsx": 1,
+   "file:awesome-shooter/src/audio/audio.js": 2,
+   "file:awesome-shooter/src/game/Game.js": 2,
+   "file:awesome-shooter/src/game/weapons.js": 2,
+   "file:awesome-shooter/src/levels/index.js": 2,
+   "file:awesome-shooter/src/render/hud.js": 2,
+   "file:awesome-shooter/src/ui/save.js": 2,
+   "file:awesome-shooter/src/game/augments.js": 3,
+   "file:awesome-shooter/src/game/bosses.js": 3,
+   "file:awesome-shooter/src/game/collision.js": 3,
+   "file:awesome-shooter/src/game/constants.js": 3,
+   "file:awesome-shooter/src/game/enemies.js": 3,
+   "file:awesome-shooter/src/game/input.js": 3,
+   "file:awesome-shooter/src/game/levelRuntime.js": 3,
+   "file:awesome-shooter/src/game/navgrid.js": 3,
+   "file:awesome-shooter/src/game/player.js": 3,
+   "file:awesome-shooter/src/game/projectiles.js": 3,
+   "file:awesome-shooter/src/levels/builder.js": 3,
+   "file:awesome-shooter/src/render/effects.js": 3,
+   "file:awesome-shooter/src/render/levelMesh.js": 3,
+   "file:awesome-shooter/src/render/post.js": 3,
+   "file:awesome-shooter/src/render/toon.js": 3,
+   "file:awesome-shooter/src/render/viewmodel.js": 3,
+   "file:awesome-shooter/src/levels/l1_intake.js": 3,
+   "file:awesome-shooter/src/levels/l2_smelt.js": 3,
+   "file:awesome-shooter/src/levels/l3_coolant.js": 3,
+   "file:awesome-shooter/src/levels/l4_spindle.js": 3,
+   "file:awesome-shooter/src/levels/l5_heart.js": 3,
+   "file:awesome-shooter/src/render/enemyModels.js": 4,
+   "file:awesome-shooter/src/render/textures.js": 4
+  },
+  "byDepth": {
+   "0": [
+    "file:awesome-shooter/src/main.jsx"
+   ],
+   "1": [
+    "file:awesome-shooter/src/index.css",
+    "file:awesome-shooter/src/ui/App.jsx"
+   ],
+   "2": [
+    "file:awesome-shooter/src/audio/audio.js",
+    "file:awesome-shooter/src/game/Game.js",
+    "file:awesome-shooter/src/game/weapons.js",
+    "file:awesome-shooter/src/levels/index.js",
+    "file:awesome-shooter/src/render/hud.js",
+    "file:awesome-shooter/src/ui/save.js"
+   ],
+   "3": [
+    "file:awesome-shooter/src/game/augments.js",
+    "file:awesome-shooter/src/game/bosses.js",
+    "file:awesome-shooter/src/game/collision.js",
+    "file:awesome-shooter/src/game/constants.js",
+    "file:awesome-shooter/src/game/enemies.js",
+    "file:awesome-shooter/src/game/input.js",
+    "file:awesome-shooter/src/game/levelRuntime.js",
+    "file:awesome-shooter/src/game/navgrid.js",
+    "file:awesome-shooter/src/game/player.js",
+    "file:awesome-shooter/src/game/projectiles.js",
+    "file:awesome-shooter/src/levels/builder.js",
+    "file:awesome-shooter/src/render/effects.js",
+    "file:awesome-shooter/src/render/levelMesh.js",
+    "file:awesome-shooter/src/render/post.js",
+    "file:awesome-shooter/src/render/toon.js",
+    "file:awesome-shooter/src/render/viewmodel.js",
+    "file:awesome-shooter/src/levels/l1_intake.js",
+    "file:awesome-shooter/src/levels/l2_smelt.js",
+    "file:awesome-shooter/src/levels/l3_coolant.js",
+    "file:awesome-shooter/src/levels/l4_spindle.js",
+    "file:awesome-shooter/src/levels/l5_heart.js"
+   ],
+   "4": [
+    "file:awesome-shooter/src/render/enemyModels.js",
+    "file:awesome-shooter/src/render/textures.js"
+   ]
+  }
+ },
+ "nonCodeFiles": {
+  "documentation": [
+   {
+    "id": "document:awesome-fantasy-town-simulator/README.md",
+    "name": "README.md",
+    "type": "document",
+    "summary": "Project guide for Sim Awesome, a procedurally generated fantasy town simulator, covering setup scripts, WebGPU/WebGL2 rendering fallback, gameplay loop (peoples, building, tiers, magic, realm diplomacy), controls, debug helpers, architecture and known gaps."
+   },
+   {
+    "id": "document:awesome-fighter/README.md",
+    "name": "README.md",
+    "type": "document",
+    "summary": "Guide to Thunderhold Throwdown, a 2D fighting game with rollback netcode, covering run/test/fuzz/synctest scripts, rebindable controls, fighters, modes, training and online features, and a source code map."
+   },
+   {
+    "id": "document:awesome-fighter/docs/01-vision-and-pillars.md",
+    "name": "01-vision-and-pillars.md",
+    "type": "document",
+    "summary": "Design doc setting the fighting game's vision, target audience, eight design pillars with success criteria, tone/setting, working name, and v1 non-goals."
+   },
+   {
+    "id": "document:awesome-fighter/docs/02-core-combat.md",
+    "name": "02-core-combat.md",
+    "type": "document",
+    "summary": "Core combat design covering the frame model, controls, game-feel recipe, universal neutral toolkit, the Snap signature mechanic, Volt meter, comeback tools, combo system, and balance principles."
+   },
+   {
+    "id": "document:awesome-fighter/docs/03-roster.md",
+    "name": "03-roster.md",
+    "type": "document",
+    "summary": "Roster design describing eight launch fighters by archetype (all-rounder, grappler, zoner, rushdown, stance, puppet, teleporter, install), the Curator boss, arcade rivals, and post-launch ideas."
+   },
+   {
+    "id": "document:awesome-fighter/docs/04-tech-and-netcode.md",
+    "name": "04-tech-and-netcode.md",
+    "type": "document",
+    "summary": "Technical design choosing a browser stack on Vite + React with a Three.js renderer, laying out the sim/render/net architecture, rollback netcode design and testing, online services, content pipeline, and CI quality gates."
+   },
+   {
+    "id": "document:awesome-fighter/docs/05-training-and-learning.md",
+    "name": "05-training-and-learning.md",
+    "type": "document",
+    "summary": "Design for training mode, replay takeover, strategy-focused tutorials, character guides and combo trials, post-match learning, and accessibility features."
+   },
+   {
+    "id": "document:awesome-fighter/docs/06-presentation-and-modes.md",
+    "name": "06-presentation-and-modes.md",
+    "type": "document",
+    "summary": "Presentation and offline-mode design covering toon-shaded art direction, effects and HUD, stages, sound and music, offline modes such as arcade and versus, and unlocks."
+   },
+   {
+    "id": "document:awesome-fighter/docs/07-roadmap.md",
+    "name": "07-roadmap.md",
+    "type": "document",
+    "summary": "Roadmap with milestones M0 through M4, an asset and staffing plan, top risks with mitigations, a status note on the first full build, and next steps."
+   },
+   {
+    "id": "document:awesome-rts/README.md",
+    "name": "README.md",
+    "type": "document",
+    "summary": "Unmodified Vite React template README describing the React plugins, React Compiler opt-in and how to expand the ESLint configuration; it does not yet describe the RTS game itself."
+   },
+   {
+    "id": "document:awesome-shooter/README.md",
+    "name": "README.md",
+    "type": "document",
+    "summary": "Guide to Kilnbreaker, a fast first-person shooter, covering run/test/validate scripts, controls, movement and push-forward economy, arsenal, enemies, build approach, plan documents and known gaps."
+   },
+   {
+    "id": "document:awesome-shooter/docs/00-plan-overview.md",
+    "name": "00-plan-overview.md",
+    "type": "document",
+    "summary": "Index of the original shooter design plan (written as \"Breakneck\", built as Kilnbreaker), mapping the seven design pillars to their plan documents and recording the proposed stack and settled decisions."
+   },
+   {
+    "id": "document:awesome-shooter/docs/01-vision-and-pillars.md",
+    "name": "01-vision-and-pillars.md",
+    "type": "document",
+    "summary": "Vision document covering the elevator pitch, target audience, the original orbital-foundry setting, pillars restated as design rules, out-of-scope items and difficulty modes."
+   },
+   {
+    "id": "document:awesome-shooter/docs/02-movement.md",
+    "name": "02-movement.md",
+    "type": "document",
+    "summary": "Movement design spec listing base tuning numbers, movement verbs (dash, double jump, wall kicks, slide-hop, grapple), hazards and toys, a feel checklist and implementation notes."
+   },
+   {
+    "id": "document:awesome-shooter/docs/03-combat-and-arsenal.md",
+    "name": "03-combat-and-arsenal.md",
+    "type": "document",
+    "summary": "Combat economy and arsenal design: the push-forward resource economy, the Heat aggression meter, zero-reload weapon rules, the eight-slot arsenal, pickup order with early-weapon secrets, and Augment upgrades."
+   },
+   {
+    "id": "document:awesome-shooter/docs/04-enemies.md",
+    "name": "04-enemies.md",
+    "type": "document",
+    "summary": "Enemy roster design covering readability rules, nine enemy types plus guardians and a boss, spawn budgets, grudge-based monster infighting and the AI architecture."
+   },
+   {
+    "id": "document:awesome-shooter/docs/05-levels.md",
+    "name": "05-levels.md",
+    "type": "document",
+    "summary": "Level design rules and walkthroughs for the five Kiln levels (Intake, The Smelt, Coolant Labyrinth, The Spindle, Heart of the Kiln) plus the level-building process."
+   },
+   {
+    "id": "document:awesome-shooter/docs/06-feedback-and-aesthetics.md",
+    "name": "06-feedback-and-aesthetics.md",
+    "type": "document",
+    "summary": "Feedback, audio and art-direction plan: layered hit feedback, hitstop and screen shake, destructible anatomy and gibs, high-contrast toon-shaded visuals and synthesized audio."
+   },
+   {
+    "id": "document:awesome-shooter/docs/07-tech.md",
+    "name": "07-tech.md",
+    "type": "document",
+    "summary": "Technical plan describing the stack, the proposed source architecture with a fixed 120 Hz deterministic sim tick and pooling, hit detection approach, level-authoring decision and device/performance notes."
+   },
+   {
+    "id": "document:awesome-shooter/docs/08-roadmap.md",
+    "name": "08-roadmap.md",
+    "type": "document",
+    "summary": "Milestone roadmap from M0 movement greybox through combat slice, full arsenal and roster, levels and bosses to polish, with session estimates and a risks list."
+   }
+  ],
+  "infrastructure": [],
+  "data": [],
+  "config": [
+   {
+    "id": "config:awesome-fantasy-town-simulator/package.json",
+    "name": "package.json",
+    "type": "config",
+    "summary": "npm manifest for sim-awesome declaring React 19 and three.js dependencies plus scripts for Vite dev/build, tsc type-checking, Vitest tests and a headless vite-node simulation runner."
+   },
+   {
+    "id": "config:awesome-fantasy-town-simulator/tsconfig.json",
+    "name": "tsconfig.json",
+    "type": "config",
+    "summary": "TypeScript compiler configuration for the town simulator: strict ES2022 target with bundler module resolution, react-jsx, WebWorker libs and noEmit, covering src, tests and tools."
+   },
+   {
+    "id": "config:awesome-fighter/package.json",
+    "name": "package.json",
+    "type": "config",
+    "summary": "npm manifest for the fighting game declaring React 19 and three.js plus scripts for Vite dev/build, ESLint, Vitest, a combo fuzzer and a rollback sync test."
+   },
+   {
+    "id": "config:awesome-rts/package.json",
+    "name": "package.json",
+    "type": "config",
+    "summary": "npm manifest for awesome-rts declaring React 19 with Vite dev/build/preview and ESLint scripts; no test runner or three.js dependency."
+   },
+   {
+    "id": "config:awesome-shooter/package.json",
+    "name": "package.json",
+    "type": "config",
+    "summary": "npm manifest for the shooter declaring React 19 and three.js plus scripts for Vite dev/build, ESLint, Vitest and a static level validator."
+   }
+  ]
+ },
+ "clusters": [
+  {
+   "nodes": [
+    "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "file:awesome-fantasy-town-simulator/src/content/peoples.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/commands.ts"
+   ],
+   "edgeCount": 11
+  },
+  {
+   "nodes": [
+    "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/commands.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/economy.ts"
+   ],
+   "edgeCount": 11
+  },
+  {
+   "nodes": [
+    "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "file:awesome-fantasy-town-simulator/src/content/peoples.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/combat.ts"
+   ],
+   "edgeCount": 10
+  },
+  {
+   "nodes": [
+    "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "file:awesome-fantasy-town-simulator/src/content/buildings.ts",
+    "file:awesome-fantasy-town-simulator/src/content/goods.ts",
+    "file:awesome-fantasy-town-simulator/src/content/peoples.ts"
+   ],
+   "edgeCount": 9
+  },
+  {
+   "nodes": [
+    "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "file:awesome-fantasy-town-simulator/src/content/buildings.ts",
+    "file:awesome-fantasy-town-simulator/src/content/goods.ts",
+    "file:awesome-fantasy-town-simulator/src/content/peoples.ts"
+   ],
+   "edgeCount": 8
+  },
+  {
+   "nodes": [
+    "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "file:awesome-fantasy-town-simulator/src/content/buildings.ts",
+    "file:awesome-fantasy-town-simulator/src/content/goods.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/autoplay.ts"
+   ],
+   "edgeCount": 8
+  },
+  {
+   "nodes": [
+    "file:awesome-fantasy-town-simulator/src/sim/commands.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "file:awesome-fantasy-town-simulator/src/content/buildings.ts",
+    "file:awesome-fantasy-town-simulator/src/content/goods.ts",
+    "file:awesome-fantasy-town-simulator/src/game/game.ts"
+   ],
+   "edgeCount": 8
+  },
+  {
+   "nodes": [
+    "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "file:awesome-fantasy-town-simulator/src/content/peoples.ts",
+    "file:awesome-fantasy-town-simulator/src/content/politics.ts",
+    "file:awesome-fantasy-town-simulator/src/protocol/messages.ts"
+   ],
+   "edgeCount": 8
+  },
+  {
+   "nodes": [
+    "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+    "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+    "file:awesome-fantasy-town-simulator/src/content/buildings.ts",
+    "file:awesome-fantasy-town-simulator/src/content/goods.ts",
+    "file:awesome-fantasy-town-simulator/src/content/politics.ts"
+   ],
+   "edgeCount": 8
+  },
+  {
+   "nodes": [
+    "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:arrive",
+    "function:awesome-fantasy-town-simulator/src/sim/citizens.ts:goTo"
+   ],
+   "edgeCount": 2
+  }
+ ],
+ "layers": {
+  "count": 10,
+  "list": [
+   {
+    "id": "layer:town-sim-core",
+    "name": "Town Simulator: Deterministic Simulation",
+    "description": "Fantasy town simulator deterministic engine that runs in a web worker: tick systems (citizens, economy, combat, magic, politics), world generation, seeded RNG/noise/hex helpers, static content tables, and the worker message protocol."
+   },
+   {
+    "id": "layer:town-client",
+    "name": "Town Simulator: Client, Rendering & UI",
+    "description": "Fantasy town simulator main-thread client: the worker bridge, store and saves, the three.js scene (terrain, town, realm, sky, instancing), and the React HUD, menus and panels."
+   },
+   {
+    "id": "layer:fighter-sim",
+    "name": "Fighter: Combat Simulation & Netcode",
+    "description": "2D fighting game core: frame-deterministic combat sim and mechanics, rollback netcode and transport, input devices, CPU AI, replays, fight controller, and the fighter roster, move data, lessons, trials and story content."
+   },
+   {
+    "id": "layer:fighter-presentation",
+    "name": "Fighter: Rendering, Audio & UI",
+    "description": "2D fighting game presentation: three.js toon-shaded fight renderer, stages, models and HUD, audio, and the React screens for arcade, couch, online play, character select, options and the move lab."
+   },
+   {
+    "id": "layer:shooter-gameplay",
+    "name": "Shooter: Gameplay & Levels",
+    "description": "First-person shooter gameplay: game loop, player movement, weapons, augments, enemies, bosses, projectiles, collision and nav grid, plus level definitions, the level builder and level validation."
+   },
+   {
+    "id": "layer:shooter-presentation",
+    "name": "Shooter: Rendering, Audio & UI",
+    "description": "First-person shooter presentation: three.js level meshes, enemy models, viewmodel, textures, toon and post-processing effects, HUD, audio, and the React app shell with save handling."
+   },
+   {
+    "id": "layer:rts-scaffold",
+    "name": "RTS: Vite Starter Scaffold",
+    "description": "Real-time strategy game entry point, which is still the default Vite + React starter app and styles."
+   },
+   {
+    "id": "layer:test-tooling",
+    "name": "Tests & Dev Tooling",
+    "description": "Vitest suites (determinism, rollback, replay, collision, levels, movement, nav) and dev scripts such as the headless town runner, biome and GPU/scene screenshot tools, combo fuzzer, sync test and level validator."
+   },
+   {
+    "id": "layer:build-config",
+    "name": "Build Configuration",
+    "description": "Per-game package manifests, TypeScript config, Vite configs and ESLint configs that define how each of the four games is built and linted."
+   },
+   {
+    "id": "layer:documentation",
+    "name": "Documentation",
+    "description": "Per-game READMEs and the fighter and shooter design docs covering vision, combat, roster/enemies, levels, tech/netcode and roadmaps."
+   }
+  ]
+ },
+ "nodeSummaryIndex": {
+  "file:awesome-fantasy-town-simulator/src/content/buildings.ts": {
+   "name": "buildings.ts",
+   "type": "file",
+   "summary": "Static building catalogue for the town simulator: costs, production recipes, workers, coverage, town tiers and house upgrade levels."
+  },
+  "file:awesome-fantasy-town-simulator/src/content/goods.ts": {
+   "name": "goods.ts",
+   "type": "file",
+   "summary": "Defines the tradeable goods (food, materials, luxuries) with prices and the list of food good IDs."
+  },
+  "file:awesome-fantasy-town-simulator/src/content/magic.ts": {
+   "name": "magic.ts",
+   "type": "file",
+   "summary": "Content tables for magic schools, castable spells and the research tech tree, including people-specific affinities."
+  },
+  "file:awesome-fantasy-town-simulator/src/content/peoples.ts": {
+   "name": "peoples.ts",
+   "type": "file",
+   "summary": "Defines the playable fantasy peoples with their traits, preferences, modifiers and appearance data."
+  },
+  "file:awesome-fantasy-town-simulator/src/content/politics.ts": {
+   "name": "politics.ts",
+   "type": "file",
+   "summary": "Content definitions for council factions and enactable town laws with their effects."
+  },
+  "file:awesome-fantasy-town-simulator/src/content/units.ts": {
+   "name": "units.ts",
+   "type": "file",
+   "summary": "Defines military unit stats, hero classes and monster lair kinds used by combat and questing."
+  },
+  "file:awesome-fantasy-town-simulator/src/game/client.ts": {
+   "name": "client.ts",
+   "type": "file",
+   "summary": "Main-thread wrapper around the simulation Web Worker that posts commands and dispatches typed worker messages to listeners."
+  },
+  "file:awesome-fantasy-town-simulator/src/game/game.ts": {
+   "name": "game.ts",
+   "type": "file",
+   "summary": "Central main-thread game controller singleton: boots the renderer, owns the worker client, handles menus, saves, input tools, placement and per-frame view updates."
+  },
+  "file:awesome-fantasy-town-simulator/src/game/saves.ts": {
+   "name": "saves.ts",
+   "type": "file",
+   "summary": "IndexedDB-backed save slot persistence with compressed serialization and import/export of save files."
+  },
+  "file:awesome-fantasy-town-simulator/src/game/store.ts": {
+   "name": "store.ts",
+   "type": "file",
+   "summary": "Lightweight observable store holding UI state from worker snapshots, plus a React useStore hook built on useSyncExternalStore."
+  },
+  "file:awesome-fantasy-town-simulator/src/main.tsx": {
+   "name": "main.tsx",
+   "type": "file",
+   "summary": "Browser entry point that mounts the React UI overlay and boots the game on the canvas."
+  },
+  "file:awesome-fantasy-town-simulator/src/protocol/messages.ts": {
+   "name": "messages.ts",
+   "type": "file",
+   "summary": "Type definitions for messages exchanged between the main thread and the simulation worker, plus snapshot buffer stride constants."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/autoplay.ts": {
+   "name": "autoplay.ts",
+   "type": "file",
+   "summary": "Simple AI policy that automatically places buildings and roads, used by headless runs and determinism tests."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/citizens.ts": {
+   "name": "citizens.ts",
+   "type": "file",
+   "summary": "Citizen agent simulation: movement, daily decisions, socializing, marriage, notable marking and job assignment."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/combat.ts": {
+   "name": "combat.ts",
+   "type": "file",
+   "summary": "Combat simulation covering raids, dragon attacks, unit targeting, militia mobilization, deaths and building damage or fire."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/commands.ts": {
+   "name": "commands.ts",
+   "type": "file",
+   "summary": "Dispatches player commands from the UI to the appropriate simulation subsystems (build, research, cast, laws, diplomacy, heroes)."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/economy.ts": {
+   "name": "economy.ts",
+   "type": "file",
+   "summary": "Town economy simulation: production, construction, feeding, housing needs and upgrades, happiness, money and immigration."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/events.ts": {
+   "name": "events.ts",
+   "type": "file",
+   "summary": "Storyteller event system with a table of narrative events, each having weight, setup and resolve logic, plus daily event scheduling."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/heroes.ts": {
+   "name": "heroes.ts",
+   "type": "file",
+   "summary": "Hero party simulation: arrivals, departures, quest generation and assignment, quest resolution, rewards and leveling."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/magic.ts": {
+   "name": "magic.ts",
+   "type": "file",
+   "summary": "Magic and research simulation: research eligibility, daily knowledge accrual and spell casting effects."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/pathfind.ts": {
+   "name": "pathfind.ts",
+   "type": "file",
+   "summary": "A* grid pathfinder over the town tiles with a binary heap, respecting roads and building walkability."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/politics.ts": {
+   "name": "politics.ts",
+   "type": "file",
+   "summary": "Council politics: faction support calculation, daily political drift and law changes."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts": {
+   "name": "realmsim.ts",
+   "type": "file",
+   "summary": "Realm-level simulation of rival towns, diplomacy, wars, marches, monster lairs and trade on the hex map."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/sim.ts": {
+   "name": "sim.ts",
+   "type": "file",
+   "summary": "Core deterministic simulation class owning game state, the fixed tick loop, daily/seasonal cycles, buildings, citizens, stocks and serialization."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts": {
+   "name": "snapshot.ts",
+   "type": "file",
+   "summary": "Builds compact snapshot payloads (typed agent/unit buffers, building views, UI state, inspect views) sent from the worker to the main thread."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/types.ts": {
+   "name": "types.ts",
+   "type": "file",
+   "summary": "Core type definitions and time constants for the simulation state: tiles, buildings, citizens, units, realm, heroes and events."
+  },
+  "file:awesome-fantasy-town-simulator/src/sim/worker.ts": {
+   "name": "worker.ts",
+   "type": "file",
+   "summary": "Web Worker host that owns the Sim, runs the fixed-step tick loop, handles incoming messages and posts snapshots."
+  },
+  "file:awesome-fantasy-town-simulator/src/ui/App.tsx": {
+   "name": "App.tsx",
+   "type": "file",
+   "summary": "Root React component that switches between menus, setup, HUD and side panels based on store state."
+  },
+  "file:awesome-fantasy-town-simulator/src/ui/hud.tsx": {
+   "name": "hud.tsx",
+   "type": "file",
+   "summary": "In-game HUD React components: resource top bar, build toolbar and panel, inspector, notifications, event cards, reports and toasts."
+  },
+  "file:awesome-fantasy-town-simulator/src/ui/menus.tsx": {
+   "name": "menus.tsx",
+   "type": "file",
+   "summary": "React menu screens: boot, main menu, save list, new-game setup, loading, in-game menu and end screen."
+  },
+  "file:awesome-fantasy-town-simulator/src/ui/panels.tsx": {
+   "name": "panels.tsx",
+   "type": "file",
+   "summary": "Side panel React components for realm, heroes, magic, council, economy, chronicle and help."
+  },
+  "file:awesome-fantasy-town-simulator/tests/determinism.test.ts": {
+   "name": "determinism.test.ts",
+   "type": "file",
+   "summary": "Vitest suite verifying RNG and that seeded simulations produce identical state hashes, including across save/load."
+  },
+  "file:awesome-fantasy-town-simulator/tools/headless.ts": {
+   "name": "headless.ts",
+   "type": "file",
+   "summary": "Node CLI that runs a seeded simulation headlessly with autoplay and prints chronicle and balance statistics."
+  },
+  "file:awesome-fighter/scripts/combo-fuzz.js": {
+   "name": "combo-fuzz.js",
+   "type": "file",
+   "summary": "Combo fuzzer script that runs random and hill-climbing searches over short input programs per fighter to detect touch-of-death combos and infinites in the deterministic sim."
+  },
+  "file:awesome-fighter/scripts/sync-test.js": {
+   "name": "sync-test.js",
+   "type": "file",
+   "summary": "Rollback sync test harness that runs two RollbackSession peers over a simulated lossy, laggy link and compares checksums to detect desyncs."
+  },
+  "file:awesome-fighter/src/game/FightController.js": {
+   "name": "FightController.js",
+   "type": "file",
+   "summary": "Orchestrates a live fight: owns the match state, reads local/CPU/online inputs, ticks the sim at a fixed rate, drives renderer, HUD and audio, and implements training mode, recording/playback, and replay takeover."
+  },
+  "file:awesome-fighter/src/game/ai/cpu.js": {
+   "name": "cpu.js",
+   "type": "file",
+   "summary": "CPU opponent AI that perceives the match with reaction delay, picks blocks, specials and movement by difficulty, plus scripted training dummies."
+  },
+  "file:awesome-fighter/src/game/content/fighters/brannoch.js": {
+   "name": "brannoch.js",
+   "type": "file",
+   "summary": "Fighter data definition for Brannoch, a heavy rushdown fighter with Press, Rush and Bellows specials, built from shared normals, move factories and super moves."
+  },
+  "file:awesome-fighter/src/game/content/fighters/curator.js": {
+   "name": "curator.js",
+   "type": "file",
+   "summary": "Fighter data definition for the boss fighter Curator, using an Exhibit special that spawns objects, built from shared normals, move factories and super moves."
+  },
+  "file:awesome-fighter/src/game/content/fighters/grimsby.js": {
+   "name": "grimsby.js",
+   "type": "file",
+   "summary": "Fighter data definition for Grimsby, a scarecrow-themed fighter with Reap, Straw and Roost (crow) specials, built from shared normals, move factories and super moves."
+  },
+  "file:awesome-fighter/src/game/content/fighters/hollis.js": {
+   "name": "hollis.js",
+   "type": "file",
+   "summary": "Fighter data definition for Hollis, a mechanic fighter with Spanner and remote Pinch claw specials, built from shared normals, move factories and super moves."
+  },
+  "file:awesome-fighter/src/game/content/fighters/juno.js": {
+   "name": "juno.js",
+   "type": "file",
+   "summary": "Fighter data definition for Juno, an all-rounder with Arc projectile, Volt and Step specials, built from shared normals, move factories and super moves."
+  },
+  "file:awesome-fighter/src/game/content/fighters/kit.js": {
+   "name": "kit.js",
+   "type": "file",
+   "summary": "Fighter data definition for Kit, a rushdown fighter with Jab, Flip and Rail specials, built from shared normals, move factories and super moves."
+  },
+  "file:awesome-fighter/src/game/content/fighters/ozza.js": {
+   "name": "ozza.js",
+   "type": "file",
+   "summary": "Fighter data definition for Ozza, a drummer-themed fighter with Warbeat, Mallet and Stomp specials tied to rhythm mechanics, built from shared normals, move factories and super moves."
+  },
+  "file:awesome-fighter/src/game/content/fighters/tali.js": {
+   "name": "tali.js",
+   "type": "file",
+   "summary": "Fighter data definition for Tali, a two-stance (Tide/Stone) fighter with Undertow, Riptide, Rockfall, Bedrock and Geyser specials, built from shared normals, move factories and super moves."
+  },
+  "file:awesome-fighter/src/game/content/fighters/vesper.js": {
+   "name": "vesper.js",
+   "type": "file",
+   "summary": "Fighter data definition for Vesper, a lantern-and-moth zoner with Beam, Moth and Snuff specials, built from shared normals, move factories and super moves."
+  },
+  "file:awesome-fighter/src/game/content/lessons.js": {
+   "name": "lessons.js",
+   "type": "file",
+   "summary": "Tutorial lesson catalog with explanations, drills and pass/fail goals evaluated from sim events so lessons stay in sync with real mechanics."
+  },
+  "file:awesome-fighter/src/game/content/moves.js": {
+   "name": "moves.js",
+   "type": "file",
+   "summary": "Move definition factory and shared move data: universal normals, super moves, and frame-data calculation used by every fighter."
+  },
+  "file:awesome-fighter/src/game/content/roster.js": {
+   "name": "roster.js",
+   "type": "file",
+   "summary": "Fighter roster registry that aggregates all fighter definitions, lists playable characters, and indexes every move by fighter and id."
+  },
+  "file:awesome-fighter/src/game/content/trials.js": {
+   "name": "trials.js",
+   "type": "file",
+   "summary": "Generates combo trials from each fighter's move list and tracks trial progress from sim events."
+  },
+  "file:awesome-fighter/src/game/net/rollback.js": {
+   "name": "rollback.js",
+   "type": "file",
+   "summary": "Rollback netcode implementation that predicts remote inputs, rewinds and resimulates on mispredictions, exchanges checksums, plus a lossy simulated transport pair for testing."
+  },
+  "file:awesome-fighter/src/game/replay.js": {
+   "name": "replay.js",
+   "type": "file",
+   "summary": "Replay recording and playback: run-length encodes per-frame inputs, persists replays to localStorage, and provides a seekable player that resimulates the deterministic sim."
+  },
+  "file:awesome-fighter/src/game/sim/constants.js": {
+   "name": "constants.js",
+   "type": "file",
+   "summary": "Shared simulation constants: frame rate, sub-pixel units, stage bounds, physics, round timing, meter costs, hitstop values and button bitmasks."
+  },
+  "file:awesome-fighter/src/game/sim/input.js": {
+   "name": "input.js",
+   "type": "file",
+   "summary": "Input buffer and motion detection for the sim: tracks button/direction history, pressed/held checks, and recognizes motion commands like quarter-circles, dragon punch and spinning piledriver."
+  },
+  "file:awesome-fighter/src/game/sim/mechanics.js": {
+   "name": "mechanics.js",
+   "type": "file",
+   "summary": "Per-fighter unique mechanics layer: damage/speed/armor modifiers, rhythm and stance systems, move hooks, and stage objects such as lanterns, crows and the Pinch claw."
+  },
+  "file:awesome-fighter/src/game/sim/sim.js": {
+   "name": "sim.js",
+   "type": "file",
+   "summary": "Deterministic fixed-point fighting game simulation core: match creation, per-frame stepping, fighter state machine, special/super input parsing, attacks, throws, projectiles, hit resolution, pushboxes, KO and round flow, plus state cloning and checksums for rollback."
+  },
+  "file:awesome-fighter/src/game/sim/world.js": {
+   "name": "world.js",
+   "type": "file",
+   "summary": "Sim world helpers: event emission, hitbox/hurtbox/pushbox geometry, overlap tests, projectile spawning and deterministic RNG."
+  },
+  "file:awesome-fighter/src/render/FightRenderer.js": {
+   "name": "FightRenderer.js",
+   "type": "file",
+   "summary": "three.js fight renderer that builds fighter and projectile models, poses them from sim state each frame, and manages camera, stage, hit sparks and particle effects."
+  },
+  "file:awesome-fighter/src/render/Hud.js": {
+   "name": "Hud.js",
+   "type": "file",
+   "summary": "Canvas 2D HUD drawing health and volt bars, timer, combo counters, callouts, frame meter, input display, hitbox overlays, netcode stats and captions."
+  },
+  "file:awesome-fighter/src/render/models.js": {
+   "name": "models.js",
+   "type": "file",
+   "summary": "Procedural low-poly toon character models built from capsules and joints, per-fighter props, a pose library, and projectile/object meshes."
+  },
+  "file:awesome-fighter/src/render/toon.js": {
+   "name": "toon.js",
+   "type": "file",
+   "summary": "Toon-shading helpers for three.js: gradient maps, toon materials, outline meshes and additive glow materials."
+  },
+  "file:awesome-fighter/src/ui/MoveLab.jsx": {
+   "name": "MoveLab.jsx",
+   "type": "file",
+   "summary": "React dev tool for scrubbing a move frame by frame with a posed 3D model and boxes, editing frame data live and exporting JSON."
+  },
+  "file:awesome-fighter/tests/content.test.js": {
+   "name": "content.test.js",
+   "type": "file",
+   "summary": "Vitest suite validating fighter content: roster size, move integrity, story, trials, lessons, and that the combo fuzzer finds no touch-of-death combos."
+  },
+  "file:awesome-fighter/tests/determinism.test.js": {
+   "name": "determinism.test.js",
+   "type": "file",
+   "summary": "Vitest suite verifying the sim is deterministic: identical inputs produce identical checksums and cloned states resume identically."
+  },
+  "file:awesome-fighter/tests/replay.test.js": {
+   "name": "replay.test.js",
+   "type": "file",
+   "summary": "Vitest suite checking RLE round-trips and that replay playback reproduces recorded match checksums."
+  },
+  "file:awesome-fighter/tests/rollback.test.js": {
+   "name": "rollback.test.js",
+   "type": "file",
+   "summary": "Vitest suite running the rollback sync test across fighter pairs over a lossy, laggy link and asserting no desyncs."
+  },
+  "file:awesome-shooter/scripts/validate-levels.js": {
+   "name": "validate-levels.js",
+   "type": "file",
+   "summary": "CLI script (npm run validate) that runs static validation over every shooter level and prints brush/entity/enemy/secret stats, warnings and errors, exiting non-zero on failures."
+  },
+  "file:awesome-shooter/src/audio/audio.js": {
+   "name": "audio.js",
+   "type": "file",
+   "summary": "Procedural Web Audio engine for the shooter: synthesizes every weapon, movement, enemy and pickup sound from oscillators and noise, plays enemy attack tells with spatial panning, and runs a seeded generative music sequencer."
+  },
+  "file:awesome-shooter/src/game/Game.js": {
+   "name": "Game.js",
+   "type": "file",
+   "summary": "Central game orchestrator for the shooter: owns the three.js scene, fixed-tick simulation loop, level loading, checkpoints, combat resolution (hitscan, pellets, explosions, melee), enemy spawning, drops, augments and level completion, wiring together physics, AI, weapons, rendering and audio."
+  },
+  "file:awesome-shooter/src/game/augments.js": {
+   "name": "augments.js",
+   "type": "file",
+   "summary": "Defines the eight secret-found augment upgrades (extra dash, armor cap, weapon and heat modifiers) as data with apply functions that mutate the player."
+  },
+  "file:awesome-shooter/src/game/bosses.js": {
+   "name": "bosses.js",
+   "type": "file",
+   "summary": "Registers AI brains and animations for the guardian bosses (the Maw, Krell, and the final Heart) into the enemy brain tables, and exports a damage multiplier based on boss state and hit part."
+  },
+  "file:awesome-shooter/src/game/collision.js": {
+   "name": "collision.js",
+   "type": "file",
+   "summary": "Custom spatial-hash collision world for convex brushes and ramps: capsule/box movement with sliding, ground probing, ray casting and line-of-sight checks."
+  },
+  "file:awesome-shooter/src/game/constants.js": {
+   "name": "constants.js",
+   "type": "file",
+   "summary": "Shared tuning constants for the shooter: simulation tick rate, player movement parameters, health/armor caps, ammo maximums, key and effect colors."
+  },
+  "file:awesome-shooter/src/game/enemies.js": {
+   "name": "enemies.js",
+   "type": "file",
+   "summary": "Enemy definitions and AI: stat table for each enemy type, the Enemy class with physics, token-based attack scheduling and damage handling, and per-type behavior (BRAINS) and procedural animation (ANIMS) functions."
+  },
+  "file:awesome-shooter/src/game/input.js": {
+   "name": "input.js",
+   "type": "file",
+   "summary": "Keyboard, mouse and gamepad input layer with rebindable default bindings, pressed/held state, pointer-lock look deltas and wheel accumulation."
+  },
+  "file:awesome-shooter/src/game/levelRuntime.js": {
+   "name": "levelRuntime.js",
+   "type": "file",
+   "summary": "Runtime for level entities: doors, movers, triggers, keys, pickups, secrets, hazard pools, water/gravity volumes and scripted wave encounters, plus pickup definitions and item mesh creation."
+  },
+  "file:awesome-shooter/src/game/navgrid.js": {
+   "name": "navgrid.js",
+   "type": "file",
+   "summary": "Navigation grid built from the collision world: samples walkable nodes, links neighbors, and floods distance fields used for enemy pathing."
+  },
+  "file:awesome-shooter/src/game/player.js": {
+   "name": "player.js",
+   "type": "file",
+   "summary": "First-person player controller with movement-shooter mechanics: acceleration, jumps and double jumps, dashes, slides, slams, wall kicks, mantling, grappling and launch pads."
+  },
+  "file:awesome-shooter/src/game/projectiles.js": {
+   "name": "projectiles.js",
+   "type": "file",
+   "summary": "Projectile system for rockets, grenades, enemy shots and special rounds: spawning meshes, integration, capsule hit testing against targets, detonation and cleanup."
+  },
+  "file:awesome-shooter/src/game/weapons.js": {
+   "name": "weapons.js",
+   "type": "file",
+   "summary": "Weapon definitions and the Arsenal: stats and order for every gun, and logic for selecting, firing, alt-fire, ricochet bank shots, punching and shredding."
+  },
+  "file:awesome-shooter/src/levels/builder.js": {
+   "name": "builder.js",
+   "type": "file",
+   "summary": "Level construction DSL: createBuilder exposes helpers to add brushes, rooms, ramps, doors, enemies, pickups and triggers into a level definition, plus ring/orbit/line placement helpers."
+  },
+  "file:awesome-shooter/src/levels/index.js": {
+   "name": "index.js",
+   "type": "file",
+   "summary": "Level registry listing the five campaign levels in order and computing each level's starting weapon/ammo loadout from earlier levels and saved progress."
+  },
+  "file:awesome-shooter/src/levels/l1_intake.js": {
+   "name": "l1_intake.js",
+   "type": "file",
+   "summary": "Level 1 \"Intake\" definition: docking and cargo-processing tutorial level teaching core movement and combat verbs, with palette, music settings and builder-authored geometry, keys and encounters."
+  },
+  "file:awesome-shooter/src/levels/l2_smelt.js": {
+   "name": "l2_smelt.js",
+   "type": "file",
+   "summary": "Level 2 \"The Smelt\" definition: furnace level around a giant crucible introducing grapple anchors, steam vents and the Tether."
+  },
+  "file:awesome-shooter/src/levels/l3_coolant.js": {
+   "name": "l3_coolant.js",
+   "type": "file",
+   "summary": "Level 3 \"Coolant Labyrinth\" definition: flooded cooling plant where each key changes water level, featuring the Maw boss fight."
+  },
+  "file:awesome-shooter/src/levels/l4_spindle.js": {
+   "name": "l4_spindle.js",
+   "type": "file",
+   "summary": "Level 4 \"The Spindle\" definition: a hollow centrifuge tower climbed floor by floor with low gravity above 40 m, orbiting platforms, keys, and the Foreman Krell boss fight."
+  },
+  "file:awesome-shooter/src/levels/l5_heart.js": {
+   "name": "l5_heart.js",
+   "type": "file",
+   "summary": "Level 5 \"Heart of the Kiln\" definition: a final reactor level with three themed veins remixing earlier levels and a multi-phase Heart boss with collapsing floor and slag flooding."
+  },
+  "file:awesome-shooter/src/levels/validate.js": {
+   "name": "validate.js",
+   "type": "file",
+   "summary": "Static validator for level definitions used by `npm run validate` and the test suite; catches buried entities, missing keys, dangling action ids and unsafe jump pads."
+  },
+  "file:awesome-shooter/src/main.jsx": {
+   "name": "main.jsx",
+   "type": "file",
+   "summary": "React entry point for the Kilnbreaker shooter: mounts the App component into the DOM and loads global styles."
+  },
+  "file:awesome-shooter/src/render/effects.js": {
+   "name": "effects.js",
+   "type": "file",
+   "summary": "Pooled three.js visual-effects system for the shooter: sparks, gibs, decals, explosions, shock rings, flashes, beams and tracers with per-frame lifetime updates."
+  },
+  "file:awesome-shooter/src/render/enemyModels.js": {
+   "name": "enemyModels.js",
+   "type": "file",
+   "summary": "Procedural toon-shaded enemy model builders for every enemy type (husk, skitter, gunner, bosses Krell and Heart, etc.) composed from primitive geometries."
+  },
+  "file:awesome-shooter/src/render/hud.js": {
+   "name": "hud.js",
+   "type": "file",
+   "summary": "Canvas 2D heads-up display for the shooter: crosshair, health/armor/ammo status, timer, messages, damage indicators, terminal text and automap."
+  },
+  "file:awesome-shooter/src/render/levelMesh.js": {
+   "name": "levelMesh.js",
+   "type": "file",
+   "summary": "Converts level builder brushes (boxes and ramps) into merged, textured toon-shaded three.js meshes grouped by material."
+  },
+  "file:awesome-shooter/src/render/post.js": {
+   "name": "post.js",
+   "type": "file",
+   "summary": "Optional retro post-processing pass that renders at low resolution and upscales with nearest filtering, Bayer dithering and a reduced palette."
+  },
+  "file:awesome-shooter/src/render/textures.js": {
+   "name": "textures.js",
+   "type": "file",
+   "summary": "Procedurally generates and caches canvas-based tileable textures (noise, grates, hazard stripes, etc.) for level materials."
+  },
+  "file:awesome-shooter/src/render/toon.js": {
+   "name": "toon.js",
+   "type": "file",
+   "summary": "Shared toon-shading material helpers: stepped gradient map, toon materials, glow/additive materials and inverted-hull outlined meshes."
+  },
+  "file:awesome-shooter/src/render/viewmodel.js": {
+   "name": "viewmodel.js",
+   "type": "file",
+   "summary": "First-person weapon viewmodel: procedurally built toon models for each weapon with bob, sway, recoil and switch animations."
+  },
+  "file:awesome-shooter/src/ui/App.jsx": {
+   "name": "App.jsx",
+   "type": "file",
+   "summary": "Root React component for the shooter: owns the Game instance and canvases, and renders menu screens (title, level select, options, controls, pause, death, results, augments, victory) backed by persistent save data."
+  },
+  "file:awesome-shooter/src/ui/save.js": {
+   "name": "save.js",
+   "type": "file",
+   "summary": "Persists shooter progress and options in localStorage with defaults and safe fallback on parse or storage errors."
+  },
+  "file:awesome-shooter/tests/collision.test.js": {
+   "name": "collision.test.js",
+   "type": "file",
+   "summary": "Vitest suite for the collision world: landing, wall sliding, step-up, ramp surfaces, raycasts/line-of-sight and inactive dynamic solids."
+  },
+  "file:awesome-shooter/tests/levels.test.js": {
+   "name": "levels.test.js",
+   "type": "file",
+   "summary": "Vitest suite verifying the five campaign levels are ordered, pass static validation, include bosses/arenas and secrets, and have consistent start loadouts."
+  },
+  "file:awesome-shooter/tests/movement.test.js": {
+   "name": "movement.test.js",
+   "type": "file",
+   "summary": "Vitest suite for player movement: run speed, jump heights including double jump, dash distance and low-gravity falling."
+  },
+  "file:awesome-shooter/tests/nav.test.js": {
+   "name": "nav.test.js",
+   "type": "file",
+   "summary": "Vitest suite for the enemy navigation grid: routing around walls, ledge jump links and excluding banned lava cells."
+  },
+  "file:awesome-fighter/src/App.jsx": {
+   "name": "App.jsx",
+   "type": "file",
+   "summary": "Thin re-export shim that forwards the default App component from the ui/App.jsx module."
+  },
+  "file:awesome-fighter/src/main.jsx": {
+   "name": "main.jsx",
+   "type": "file",
+   "summary": "React entry point that mounts the root App component into the DOM and loads global styles for the fighting game."
+  },
+  "file:awesome-fighter/src/audio/audio.js": {
+   "name": "audio.js",
+   "type": "file",
+   "summary": "Procedural Web Audio engine providing synthesized sound effects, speech-synthesis announcer lines, a step-sequenced music player, and an event-to-audio bridge for fight events."
+  },
+  "file:awesome-fighter/src/game/content/story.js": {
+   "name": "story.js",
+   "type": "file",
+   "summary": "Static arcade-mode narrative data: per-fighter intro, rival, pre-boss and ending story panels plus pre-match versus lines."
+  },
+  "file:awesome-fighter/src/game/input/devices.js": {
+   "name": "devices.js",
+   "type": "file",
+   "summary": "Keyboard and gamepad input layer that maps remappable bindings to simulation button bits, persists controls to localStorage, and provides gamepad-driven menu navigation."
+  },
+  "file:awesome-fighter/src/game/net/transport.js": {
+   "name": "transport.js",
+   "type": "file",
+   "summary": "Netplay transports: a WebRTC DataChannel transport with copy/paste signalling codes and a BroadcastChannel tab-to-tab transport with simulated latency and packet loss."
+  },
+  "file:awesome-fighter/src/render/stages.js": {
+   "name": "stages.js",
+   "type": "file",
+   "summary": "Defines the stage catalog and builds three.js stage scenes with painted gradient skies, textured floors, parallax midground layers and reactive props."
+  },
+  "file:awesome-fighter/src/ui/App.jsx": {
+   "name": "App.jsx",
+   "type": "file",
+   "summary": "Root React component and screen router for the fighting game, wiring title/main menus to arcade, versus, online, training, tutorials, replays, gallery and options screens."
+  },
+  "file:awesome-fighter/src/ui/Arcade.jsx": {
+   "name": "Arcade.jsx",
+   "type": "file",
+   "summary": "Arcade ladder mode UI that sequences story panels, versus splashes and fights against an eight-opponent ladder ending in the Curator boss."
+  },
+  "file:awesome-fighter/src/ui/CharSelect.jsx": {
+   "name": "CharSelect.jsx",
+   "type": "file",
+   "summary": "Character and stage selection screen supporting one or two players with palette, control scheme and 3D fighter preview."
+  },
+  "file:awesome-fighter/src/ui/Couch.jsx": {
+   "name": "Couch.jsx",
+   "type": "file",
+   "summary": "Party couch game modes: King of the Couch rotation, Volt Party with random modifiers, Team Gauntlet and Survival."
+  },
+  "file:awesome-fighter/src/ui/FightScreen.jsx": {
+   "name": "FightScreen.jsx",
+   "type": "file",
+   "summary": "Fight screen that hosts the FightController canvas and HUD, plus result screens, move list, training-mode panel and replay controls."
+  },
+  "file:awesome-fighter/src/ui/FighterPreview.jsx": {
+   "name": "FighterPreview.jsx",
+   "type": "file",
+   "summary": "React component rendering a rotating three.js preview of a selected fighter model with a chosen palette."
+  },
+  "file:awesome-fighter/src/ui/Online.jsx": {
+   "name": "Online.jsx",
+   "type": "file",
+   "summary": "Online netplay lobby handling host/guest WebRTC or tab-link connection, character exchange, ping and delay setup, rematches and desync reporting."
+  },
+  "file:awesome-fighter/src/ui/Options.jsx": {
+   "name": "Options.jsx",
+   "type": "file",
+   "summary": "Options screen for audio volumes, visual accessibility settings and keyboard/gamepad control remapping."
+  },
+  "file:awesome-fighter/src/ui/profile.js": {
+   "name": "profile.js",
+   "type": "file",
+   "summary": "Local player profile stored in localStorage holding settings, unlocks, mastery XP, endings and high scores, with helpers to update it and sync audio volumes."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/camera.ts": {
+   "name": "camera.ts",
+   "type": "file",
+   "summary": "RTS-style orbit camera controller handling keyboard/mouse panning, rotation, zoom, drag, clamping to map limits, focus transitions and screen shake for the fantasy town simulator."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/engine.ts": {
+   "name": "engine.ts",
+   "type": "file",
+   "summary": "Core render engine that owns the WebGPU renderer (with WebGL2 fallback), scene, RTS camera, sky and TSL post-processing stack, and swaps between town and realm views each frame."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/env.ts": {
+   "name": "env.ts",
+   "type": "file",
+   "summary": "Declares the global shader uniforms (night, snow, autumn, wetness, wind, crop colour, camera basis, precipitation) shared by every TSL material."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/fx.ts": {
+   "name": "fx.ts",
+   "type": "file",
+   "summary": "GPU particle effects system providing pooled billboard particles, weather precipitation, and spell, explosion, fireworks, meteor, fire, chimney smoke and ward effects for the town view."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/geo.ts": {
+   "name": "geo.ts",
+   "type": "file",
+   "summary": "Low-poly geometry builder (GB) that merges vertex-coloured primitives such as boxes, cylinders, cones, gables and pyramids, plus colour shading and hashing helpers."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/instances.ts": {
+   "name": "instances.ts",
+   "type": "file",
+   "summary": "Generic keyed InstancePool that lazily creates and grows InstancedMesh batches per geometry key with optional custom instance attributes."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/materials.ts": {
+   "name": "materials.ts",
+   "type": "file",
+   "summary": "Factory functions for shared, cached TSL node materials (objects, foliage, people, units, glow) that react to season, snow, wind and night uniforms."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/models.ts": {
+   "name": "models.ts",
+   "type": "file",
+   "summary": "Procedural low-poly model library producing geometry for every building type and level, scaffolds, trees, rocks, crystals, people, military units and realm sites, styled per people."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/palette.ts": {
+   "name": "palette.ts",
+   "type": "file",
+   "summary": "Colour palette constants for biomes, terrain types, roads, owner colours and seasonal crop colours."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/realm.ts": {
+   "name": "realm.ts",
+   "type": "file",
+   "summary": "RealmView renders the hex-based world map: hex terrain tiles, decorations, rivers, ley lines, settlement sites, town-site candidates, rival markers, hover/pick and labels."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/sky.ts": {
+   "name": "sky.ts",
+   "type": "file",
+   "summary": "Procedural sky dome and lighting rig driving day/night cycle, seasons and weather, and publishing results to the shared env uniforms."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/terrain.ts": {
+   "name": "terrain.ts",
+   "type": "file",
+   "summary": "Town terrain rendering: a Heightfield with flattened building pads and a TerrainLayer mesh with TSL ground and water materials, tile recolouring, skirt geometry and paint overlays."
+  },
+  "file:awesome-fantasy-town-simulator/src/render/town.ts": {
+   "name": "town.ts",
+   "type": "file",
+   "summary": "TownView renders a settlement: terrain, buildings, props, trees, citizens, units and birds via instance pools, plus selection rings, build ghosts, radius display, effects and picking queries."
+  },
+  "file:awesome-fantasy-town-simulator/src/shared/hex.ts": {
+   "name": "hex.ts",
+   "type": "file",
+   "summary": "Odd-row offset hex grid math for the realm map: hex-to-world projection, bounded neighbour lookup, and cube-coordinate hex distance."
+  },
+  "file:awesome-fantasy-town-simulator/src/shared/names.ts": {
+   "name": "names.ts",
+   "type": "file",
+   "summary": "Deterministic syllable-based name generators for each fantasy people, producing person names, place names and legendary monster names from a seeded RNG."
+  },
+  "file:awesome-fantasy-town-simulator/src/shared/noise.ts": {
+   "name": "noise.ts",
+   "type": "file",
+   "summary": "Seeded 2D simplex noise implementation with fractal (fbm) and ridged variants, plus clamp/lerp/smoothstep math helpers used by terrain generation."
+  },
+  "file:awesome-fantasy-town-simulator/src/shared/rng.ts": {
+   "name": "rng.ts",
+   "type": "file",
+   "summary": "Deterministic, serializable pseudo-random number generator (xoshiro128-style seeded via splitmix32 and string hashing) underpinning all seeded simulation and world generation."
+  },
+  "file:awesome-fantasy-town-simulator/src/worldgen/realm.ts": {
+   "name": "realm.ts",
+   "type": "file",
+   "summary": "Procedural realm generator that builds the hex world map: tectonic elevation, climate, biomes, rivers, ley lines, resources, peoples' homelands, ~400 years of city history, rival factions, lairs and start sites."
+  },
+  "file:awesome-fantasy-town-simulator/src/worldgen/town.ts": {
+   "name": "town.ts",
+   "type": "file",
+   "summary": "Generates the local town-scale tile map from the chosen realm hex and its neighbours, including heights, coastlines, rivers, lakes, ley stripes, terrain types, trees and resource deposits."
+  },
+  "file:awesome-fantasy-town-simulator/tools/biomes.ts": {
+   "name": "biomes.ts",
+   "type": "file",
+   "summary": "Developer script that generates realms for several fixed seeds and prints biome counts and elevation percentiles to tune world generation."
+  },
+  "document:awesome-fantasy-town-simulator/README.md": {
+   "name": "README.md",
+   "type": "document",
+   "summary": "Project guide for Sim Awesome, a procedurally generated fantasy town simulator, covering setup scripts, WebGPU/WebGL2 rendering fallback, gameplay loop (peoples, building, tiers, magic, realm diplomacy), controls, debug helpers, architecture and known gaps."
+  },
+  "file:awesome-fantasy-town-simulator/index.html": {
+   "name": "index.html",
+   "type": "file",
+   "summary": "Vite HTML shell for the town simulator, providing the #app container with a render canvas and UI overlay, loading Google fonts and global styles, and booting src/main.tsx as an ES module."
+  },
+  "config:awesome-fantasy-town-simulator/package.json": {
+   "name": "package.json",
+   "type": "config",
+   "summary": "npm manifest for sim-awesome declaring React 19 and three.js dependencies plus scripts for Vite dev/build, tsc type-checking, Vitest tests and a headless vite-node simulation runner."
+  },
+  "config:awesome-fantasy-town-simulator/tsconfig.json": {
+   "name": "tsconfig.json",
+   "type": "config",
+   "summary": "TypeScript compiler configuration for the town simulator: strict ES2022 target with bundler module resolution, react-jsx, WebWorker libs and noEmit, covering src, tests and tools."
+  },
+  "document:awesome-fighter/README.md": {
+   "name": "README.md",
+   "type": "document",
+   "summary": "Guide to Thunderhold Throwdown, a 2D fighting game with rollback netcode, covering run/test/fuzz/synctest scripts, rebindable controls, fighters, modes, training and online features, and a source code map."
+  },
+  "file:awesome-fighter/index.html": {
+   "name": "index.html",
+   "type": "file",
+   "summary": "Vite HTML shell for Thunderhold Throwdown that provides the #root mount point and loads src/main.jsx as an ES module."
+  },
+  "config:awesome-fighter/package.json": {
+   "name": "package.json",
+   "type": "config",
+   "summary": "npm manifest for the fighting game declaring React 19 and three.js plus scripts for Vite dev/build, ESLint, Vitest, a combo fuzzer and a rollback sync test."
+  },
+  "document:awesome-fighter/docs/01-vision-and-pillars.md": {
+   "name": "01-vision-and-pillars.md",
+   "type": "document",
+   "summary": "Design doc setting the fighting game's vision, target audience, eight design pillars with success criteria, tone/setting, working name, and v1 non-goals."
+  },
+  "document:awesome-fighter/docs/02-core-combat.md": {
+   "name": "02-core-combat.md",
+   "type": "document",
+   "summary": "Core combat design covering the frame model, controls, game-feel recipe, universal neutral toolkit, the Snap signature mechanic, Volt meter, comeback tools, combo system, and balance principles."
+  },
+  "document:awesome-fighter/docs/03-roster.md": {
+   "name": "03-roster.md",
+   "type": "document",
+   "summary": "Roster design describing eight launch fighters by archetype (all-rounder, grappler, zoner, rushdown, stance, puppet, teleporter, install), the Curator boss, arcade rivals, and post-launch ideas."
+  },
+  "document:awesome-fighter/docs/04-tech-and-netcode.md": {
+   "name": "04-tech-and-netcode.md",
+   "type": "document",
+   "summary": "Technical design choosing a browser stack on Vite + React with a Three.js renderer, laying out the sim/render/net architecture, rollback netcode design and testing, online services, content pipeline, and CI quality gates."
+  },
+  "document:awesome-fighter/docs/05-training-and-learning.md": {
+   "name": "05-training-and-learning.md",
+   "type": "document",
+   "summary": "Design for training mode, replay takeover, strategy-focused tutorials, character guides and combo trials, post-match learning, and accessibility features."
+  },
+  "document:awesome-fighter/docs/06-presentation-and-modes.md": {
+   "name": "06-presentation-and-modes.md",
+   "type": "document",
+   "summary": "Presentation and offline-mode design covering toon-shaded art direction, effects and HUD, stages, sound and music, offline modes such as arcade and versus, and unlocks."
+  },
+  "document:awesome-fighter/docs/07-roadmap.md": {
+   "name": "07-roadmap.md",
+   "type": "document",
+   "summary": "Roadmap with milestones M0 through M4, an asset and staffing plan, top risks with mitigations, a status note on the first full build, and next steps."
+  },
+  "document:awesome-rts/README.md": {
+   "name": "README.md",
+   "type": "document",
+   "summary": "Unmodified Vite React template README describing the React plugins, React Compiler opt-in and how to expand the ESLint configuration; it does not yet describe the RTS game itself."
+  },
+  "file:awesome-rts/index.html": {
+   "name": "index.html",
+   "type": "file",
+   "summary": "Vite HTML shell for the RTS project that provides the #root mount point and loads src/main.jsx as an ES module."
+  },
+  "config:awesome-rts/package.json": {
+   "name": "package.json",
+   "type": "config",
+   "summary": "npm manifest for awesome-rts declaring React 19 with Vite dev/build/preview and ESLint scripts; no test runner or three.js dependency."
+  },
+  "document:awesome-shooter/README.md": {
+   "name": "README.md",
+   "type": "document",
+   "summary": "Guide to Kilnbreaker, a fast first-person shooter, covering run/test/validate scripts, controls, movement and push-forward economy, arsenal, enemies, build approach, plan documents and known gaps."
+  },
+  "file:awesome-shooter/index.html": {
+   "name": "index.html",
+   "type": "file",
+   "summary": "Vite HTML shell for Kilnbreaker that provides the #root mount point and loads src/main.jsx as an ES module."
+  },
+  "config:awesome-shooter/package.json": {
+   "name": "package.json",
+   "type": "config",
+   "summary": "npm manifest for the shooter declaring React 19 and three.js plus scripts for Vite dev/build, ESLint, Vitest and a static level validator."
+  },
+  "document:awesome-shooter/docs/00-plan-overview.md": {
+   "name": "00-plan-overview.md",
+   "type": "document",
+   "summary": "Index of the original shooter design plan (written as \"Breakneck\", built as Kilnbreaker), mapping the seven design pillars to their plan documents and recording the proposed stack and settled decisions."
+  },
+  "document:awesome-shooter/docs/01-vision-and-pillars.md": {
+   "name": "01-vision-and-pillars.md",
+   "type": "document",
+   "summary": "Vision document covering the elevator pitch, target audience, the original orbital-foundry setting, pillars restated as design rules, out-of-scope items and difficulty modes."
+  },
+  "document:awesome-shooter/docs/02-movement.md": {
+   "name": "02-movement.md",
+   "type": "document",
+   "summary": "Movement design spec listing base tuning numbers, movement verbs (dash, double jump, wall kicks, slide-hop, grapple), hazards and toys, a feel checklist and implementation notes."
+  },
+  "document:awesome-shooter/docs/03-combat-and-arsenal.md": {
+   "name": "03-combat-and-arsenal.md",
+   "type": "document",
+   "summary": "Combat economy and arsenal design: the push-forward resource economy, the Heat aggression meter, zero-reload weapon rules, the eight-slot arsenal, pickup order with early-weapon secrets, and Augment upgrades."
+  },
+  "document:awesome-shooter/docs/04-enemies.md": {
+   "name": "04-enemies.md",
+   "type": "document",
+   "summary": "Enemy roster design covering readability rules, nine enemy types plus guardians and a boss, spawn budgets, grudge-based monster infighting and the AI architecture."
+  },
+  "document:awesome-shooter/docs/05-levels.md": {
+   "name": "05-levels.md",
+   "type": "document",
+   "summary": "Level design rules and walkthroughs for the five Kiln levels (Intake, The Smelt, Coolant Labyrinth, The Spindle, Heart of the Kiln) plus the level-building process."
+  },
+  "document:awesome-shooter/docs/06-feedback-and-aesthetics.md": {
+   "name": "06-feedback-and-aesthetics.md",
+   "type": "document",
+   "summary": "Feedback, audio and art-direction plan: layered hit feedback, hitstop and screen shake, destructible anatomy and gibs, high-contrast toon-shaded visuals and synthesized audio."
+  },
+  "document:awesome-shooter/docs/07-tech.md": {
+   "name": "07-tech.md",
+   "type": "document",
+   "summary": "Technical plan describing the stack, the proposed source architecture with a fixed 120 Hz deterministic sim tick and pooling, hit detection approach, level-authoring decision and device/performance notes."
+  },
+  "document:awesome-shooter/docs/08-roadmap.md": {
+   "name": "08-roadmap.md",
+   "type": "document",
+   "summary": "Milestone roadmap from M0 movement greybox through combat slice, full arsenal and roster, levels and bosses to polish, with session estimates and a risks list."
+  },
+  "file:awesome-fantasy-town-simulator/src/ui/styles.css": {
+   "name": "styles.css",
+   "type": "file",
+   "summary": "Global stylesheet for the fantasy town simulator's overlay UI, defining theme variables, the full-screen view/UI layering with pointer passthrough, button variants, form controls, and text utility classes."
+  },
+  "file:awesome-fantasy-town-simulator/tools/gputest.mjs": {
+   "name": "gputest.mjs",
+   "type": "file",
+   "summary": "Diagnostic Playwright script that launches headless Chrome with several WebGPU/Vulkan/SwiftShader flag combinations and reports whether a WebGPU adapter, device, and shader module can be created against the local preview server."
+  },
+  "file:awesome-fantasy-town-simulator/tools/scene.mjs": {
+   "name": "scene.mjs",
+   "type": "file",
+   "summary": "Playwright scene-staging script that starts a new town, fast-forwards it with debug autoplay, then positions the camera and captures screenshots of day, dusk, night, raid, winter, and realm-map views for visual checks."
+  },
+  "file:awesome-fantasy-town-simulator/tools/shot.mjs": {
+   "name": "shot.mjs",
+   "type": "file",
+   "summary": "Headless smoke-test script that drives the town simulator through menu, setup, gameplay, and realm-map screens in Chrome, capturing screenshots, load timings, and console errors."
+  },
+  "file:awesome-fantasy-town-simulator/vite.config.ts": {
+   "name": "vite.config.ts",
+   "type": "file",
+   "summary": "Vite build configuration for the fantasy town simulator: React plugin, dev/preview ports 5173/4173, ES-module workers, ES2022 target, and Vitest node environment for tests/**/*.test.ts."
+  },
+  "file:awesome-fighter/eslint.config.js": {
+   "name": "eslint.config.js",
+   "type": "file",
+   "summary": "ESLint flat config for the fighting game, applying recommended JS rules plus React Hooks and React Refresh plugins to JS/JSX sources with browser globals."
+  },
+  "file:awesome-fighter/src/App.css": {
+   "name": "App.css",
+   "type": "file",
+   "summary": "Leftover Vite React template stylesheet (counter, hero, next-steps, docs sections) carried over from project scaffolding."
+  },
+  "file:awesome-fighter/src/index.css": {
+   "name": "index.css",
+   "type": "file",
+   "summary": "Main stylesheet for the fighting game's menus and screens, defining the color theme, title screen with flickering logo and blinking prompt animations, main menu grid, and menu button styles."
+  },
+  "file:awesome-fighter/vite.config.js": {
+   "name": "vite.config.js",
+   "type": "file",
+   "summary": "Vite configuration for the fighting game with the React plugin, a raised chunk-size warning limit for the three.js bundle, and Vitest test include pattern."
+  },
+  "file:awesome-rts/eslint.config.js": {
+   "name": "eslint.config.js",
+   "type": "file",
+   "summary": "ESLint flat config for the RTS project, enabling recommended JS, React Hooks, and React Refresh rules for JS/JSX files."
+  },
+  "file:awesome-rts/src/App.css": {
+   "name": "App.css",
+   "type": "file",
+   "summary": "Default Vite React template stylesheet styling the starter page's counter button, hero logos, and next-steps/docs sections."
+  },
+  "file:awesome-rts/src/App.jsx": {
+   "name": "App.jsx",
+   "type": "file",
+   "summary": "Unmodified Vite + React starter App component with a click counter and links to Vite/React docs; the RTS game itself has not been implemented in this project yet."
+  },
+  "file:awesome-rts/src/index.css": {
+   "name": "index.css",
+   "type": "file",
+   "summary": "Default Vite template global stylesheet defining light/dark color-scheme variables, root layout, typography, and code styling for the RTS starter app."
+  },
+  "file:awesome-rts/src/main.jsx": {
+   "name": "main.jsx",
+   "type": "file",
+   "summary": "React entry point for the RTS project that mounts the App component in StrictMode into the #root element and loads global styles."
+  },
+  "file:awesome-rts/vite.config.js": {
+   "name": "vite.config.js",
+   "type": "file",
+   "summary": "Minimal Vite configuration for the RTS project enabling only the React plugin."
+  },
+  "file:awesome-shooter/eslint.config.js": {
+   "name": "eslint.config.js",
+   "type": "file",
+   "summary": "ESLint flat config for the first-person shooter, applying recommended JS rules plus React Hooks and React Refresh plugins with browser globals."
+  },
+  "file:awesome-shooter/src/App.css": {
+   "name": "App.css",
+   "type": "file",
+   "summary": "Leftover Vite React template stylesheet for the starter counter/hero page, identical to the other projects' scaffolding copies."
+  },
+  "file:awesome-shooter/src/App.jsx": {
+   "name": "App.jsx",
+   "type": "file",
+   "summary": "Leftover Vite + React starter App component (counter and docs links) from project scaffolding, not part of the shooter's actual game UI."
+  },
+  "file:awesome-shooter/src/index.css": {
+   "name": "index.css",
+   "type": "file",
+   "summary": "Shooter stylesheet laying out the full-screen 3D view and HUD canvases, overlay menus, logo, buttons, and the level-select cards."
+  },
+  "file:awesome-shooter/vite.config.js": {
+   "name": "vite.config.js",
+   "type": "file",
+   "summary": "Vite configuration for the shooter with the React plugin, a 1500 KB chunk-size warning limit, and Vitest in a node environment."
+  }
+ },
+ "totalNodes": 188,
+ "totalEdges": 1397
+}

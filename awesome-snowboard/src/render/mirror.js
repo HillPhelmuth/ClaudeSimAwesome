@@ -1,0 +1,10 @@
+// The mountain as seen from the rider's goggles: a small cube map refreshed one side per frame, only when a camera is close enough to notice.
+import * as THREE from 'three'
+export class Mirror {
+  constructor(engine, assets) { this.e = engine; this.t = new THREE.WebGLCubeRenderTarget(192, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); this.c = new THREE.CubeCamera(0.15, 4000, this.t); this.face = 0; this.ok = 0; this.skip = 0; this.every = engine.q.name === 'high' ? 1 : engine.q.name === 'medium' ? 2 : 4; this.live = assets.live.tex; this.blank = new THREE.CubeTexture(Array.from({ length: 6 }, () => { const c = document.createElement('canvas'); c.width = c.height = 1; return c })); this.blank.needsUpdate = true; this.live.value = this.t.texture }
+  update(view, on, wall) {
+    const u = view.uLive; if (!on || view.dist > 7) { this.ok = 0; u.value = 0; return } if (this.ok >= 6 && ++this.skip % this.every) return; const r = this.e.r, scene = this.e.scene, n = this.ok < 6 ? 6 : 1, c = this.c; if (this.sys !== r.coordinateSystem || this.rev !== r.state.buffers.depth.getReversed()) { this.sys = c.coordinateSystem = r.coordinateSystem; c.updateCoordinateSystem(); this.rev = r.state.buffers.depth.getReversed() }
+    c.position.copy(view.headPos); c.updateMatrixWorld(true); const hid = [view.object, ...(wall ?? [])].map((o) => [o, o.visible]); for (const [o] of hid) o.visible = false; this.live.value = this.blank; const old = r.getRenderTarget(), au = r.shadowMap.autoUpdate, sky = this.e.sky.mesh.position.clone(); r.shadowMap.autoUpdate = false; this.e.sky.mesh.position.copy(view.headPos); const cams = c.children
+    for (let i = 0; i < n; i++) { this.t.texture.generateMipmaps = i === n - 1; const cam = cams[this.face]; r.setRenderTarget(this.t, this.face); r.clear(); r.render(scene, cam); this.face = (this.face + 1) % 6; this.ok++ } r.setRenderTarget(old); this.live.value = this.t.texture; r.shadowMap.autoUpdate = au; this.e.sky.mesh.position.copy(sky); for (const [o, v] of hid) o.visible = v; if (this.ok >= 6) u.value = 1
+  }
+}

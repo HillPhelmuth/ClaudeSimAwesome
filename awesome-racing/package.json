@@ -1,0 +1,44 @@
+{
+  "name": "awesome-racing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5211",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "fetch": "node scripts/track/fetch.js",
+    "bake": "node scripts/track/bake.js",
+    "textures": "node scripts/assets/fetch-polyhaven.js",
+    "validate": "node scripts/validate.js",
+    "perf": "node tools/shot.mjs tools/perf.mjs",
+    "playthrough": "node tools/shot.mjs tools/playthrough.mjs",
+    "keys": "node tools/shot.mjs tools/keys.mjs",
+    "pad": "node tools/shot.mjs tools/pad.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "three-gpu-pathtracer": "^0.0.31",
+    "three-mesh-bvh": "^0.10.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "geotiff": "^3.0.5",
+    "globals": "^17.15.0",
+    "laz-perf": "^0.0.7",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

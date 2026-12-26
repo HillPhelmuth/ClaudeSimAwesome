@@ -1,0 +1,1734 @@
+{
+  "nodes": [
+    {
+      "id": "file:awesome-fighter/src/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "awesome-fighter/src/App.jsx",
+      "summary": "Thin re-export shim that forwards the default App component from the ui/App.jsx module.",
+      "tags": [
+        "barrel",
+        "entry-point",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/src/main.jsx",
+      "type": "file",
+      "name": "main.jsx",
+      "filePath": "awesome-fighter/src/main.jsx",
+      "summary": "React entry point that mounts the root App component into the DOM and loads global styles for the fighting game.",
+      "tags": [
+        "entry-point",
+        "react",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-fighter/src/audio/audio.js",
+      "type": "file",
+      "name": "audio.js",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "summary": "Procedural Web Audio engine providing synthesized sound effects, speech-synthesis announcer lines, a step-sequenced music player, and an event-to-audio bridge for fight events.",
+      "tags": [
+        "audio",
+        "web-audio",
+        "service",
+        "singleton",
+        "synthesis"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Synthesizes all audio at runtime with OscillatorNode/noise buffers rather than loading sample files."
+    },
+    {
+      "id": "file:awesome-fighter/src/game/content/story.js",
+      "type": "file",
+      "name": "story.js",
+      "filePath": "awesome-fighter/src/game/content/story.js",
+      "summary": "Static arcade-mode narrative data: per-fighter intro, rival, pre-boss and ending story panels plus pre-match versus lines.",
+      "tags": [
+        "data-model",
+        "content",
+        "story",
+        "static-data"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/src/game/input/devices.js",
+      "type": "file",
+      "name": "devices.js",
+      "filePath": "awesome-fighter/src/game/input/devices.js",
+      "summary": "Keyboard and gamepad input layer that maps remappable bindings to simulation button bits, persists controls to localStorage, and provides gamepad-driven menu navigation.",
+      "tags": [
+        "input",
+        "gamepad",
+        "keyboard",
+        "service",
+        "persistence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/src/game/net/transport.js",
+      "type": "file",
+      "name": "transport.js",
+      "filePath": "awesome-fighter/src/game/net/transport.js",
+      "summary": "Netplay transports: a WebRTC DataChannel transport with copy/paste signalling codes and a BroadcastChannel tab-to-tab transport with simulated latency and packet loss.",
+      "tags": [
+        "networking",
+        "webrtc",
+        "netplay",
+        "transport"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/src/render/stages.js",
+      "type": "file",
+      "name": "stages.js",
+      "filePath": "awesome-fighter/src/render/stages.js",
+      "summary": "Defines the stage catalog and builds three.js stage scenes with painted gradient skies, textured floors, parallax midground layers and reactive props.",
+      "tags": [
+        "rendering",
+        "three-js",
+        "stages",
+        "factory",
+        "procedural"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "awesome-fighter/src/ui/App.jsx",
+      "summary": "Root React component and screen router for the fighting game, wiring title/main menus to arcade, versus, online, training, tutorials, replays, gallery and options screens.",
+      "tags": [
+        "component",
+        "entry-point",
+        "router",
+        "react",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/Arcade.jsx",
+      "type": "file",
+      "name": "Arcade.jsx",
+      "filePath": "awesome-fighter/src/ui/Arcade.jsx",
+      "summary": "Arcade ladder mode UI that sequences story panels, versus splashes and fights against an eight-opponent ladder ending in the Curator boss.",
+      "tags": [
+        "component",
+        "game-mode",
+        "react",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/CharSelect.jsx",
+      "type": "file",
+      "name": "CharSelect.jsx",
+      "filePath": "awesome-fighter/src/ui/CharSelect.jsx",
+      "summary": "Character and stage selection screen supporting one or two players with palette, control scheme and 3D fighter preview.",
+      "tags": [
+        "component",
+        "character-select",
+        "react",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/Couch.jsx",
+      "type": "file",
+      "name": "Couch.jsx",
+      "filePath": "awesome-fighter/src/ui/Couch.jsx",
+      "summary": "Party couch game modes: King of the Couch rotation, Volt Party with random modifiers, Team Gauntlet and Survival.",
+      "tags": [
+        "component",
+        "game-mode",
+        "party",
+        "react",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/FightScreen.jsx",
+      "type": "file",
+      "name": "FightScreen.jsx",
+      "filePath": "awesome-fighter/src/ui/FightScreen.jsx",
+      "summary": "Fight screen that hosts the FightController canvas and HUD, plus result screens, move list, training-mode panel and replay controls.",
+      "tags": [
+        "component",
+        "fight",
+        "hud",
+        "training",
+        "react"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/FighterPreview.jsx",
+      "type": "file",
+      "name": "FighterPreview.jsx",
+      "filePath": "awesome-fighter/src/ui/FighterPreview.jsx",
+      "summary": "React component rendering a rotating three.js preview of a selected fighter model with a chosen palette.",
+      "tags": [
+        "component",
+        "three-js",
+        "preview",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/Online.jsx",
+      "type": "file",
+      "name": "Online.jsx",
+      "filePath": "awesome-fighter/src/ui/Online.jsx",
+      "summary": "Online netplay lobby handling host/guest WebRTC or tab-link connection, character exchange, ping and delay setup, rematches and desync reporting.",
+      "tags": [
+        "component",
+        "networking",
+        "netplay",
+        "lobby",
+        "react"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/Options.jsx",
+      "type": "file",
+      "name": "Options.jsx",
+      "filePath": "awesome-fighter/src/ui/Options.jsx",
+      "summary": "Options screen for audio volumes, visual accessibility settings and keyboard/gamepad control remapping.",
+      "tags": [
+        "component",
+        "settings",
+        "options",
+        "react",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fighter/src/ui/profile.js",
+      "type": "file",
+      "name": "profile.js",
+      "filePath": "awesome-fighter/src/ui/profile.js",
+      "summary": "Local player profile stored in localStorage holding settings, unlocks, mastery XP, endings and high scores, with helpers to update it and sync audio volumes.",
+      "tags": [
+        "persistence",
+        "profile",
+        "state",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/audio/audio.js:audioCtx",
+      "type": "function",
+      "name": "audioCtx",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "lineRange": [
+        8,
+        30
+      ],
+      "summary": "Lazily creates and resumes the shared AudioContext with music, sfx and voice gain buses.",
+      "tags": [
+        "audio",
+        "singleton",
+        "web-audio"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/audio/audio.js:applyVolumes",
+      "type": "function",
+      "name": "applyVolumes",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "lineRange": [
+        32,
+        37
+      ],
+      "summary": "Applies the current volume settings to the master gain buses.",
+      "tags": [
+        "audio",
+        "settings"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/audio/audio.js:noise",
+      "type": "function",
+      "name": "noise",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "lineRange": [
+        44,
+        57
+      ],
+      "summary": "Plays a filtered white-noise burst with an envelope, used as a building block for impact sounds.",
+      "tags": [
+        "audio",
+        "synthesis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/audio/audio.js:tone",
+      "type": "function",
+      "name": "tone",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "lineRange": [
+        58,
+        68
+      ],
+      "summary": "Plays an oscillator tone with frequency sweep and envelope.",
+      "tags": [
+        "audio",
+        "synthesis"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/audio/audio.js:crunch",
+      "type": "function",
+      "name": "crunch",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "lineRange": [
+        70,
+        87
+      ],
+      "summary": "Layers noise and tones into a punchy hit/crunch effect scaled by intensity.",
+      "tags": [
+        "audio",
+        "synthesis",
+        "sfx"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/audio/audio.js:playSfx",
+      "type": "function",
+      "name": "playSfx",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "lineRange": [
+        90,
+        194
+      ],
+      "summary": "Plays a named synthesized sound effect (hits, blocks, menu, KO, supers, etc.) by dispatching to tone/noise recipes.",
+      "tags": [
+        "audio",
+        "sfx",
+        "dispatcher"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/audio/audio.js:say",
+      "type": "function",
+      "name": "say",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "lineRange": [
+        199,
+        215
+      ],
+      "summary": "Speaks announcer text via the Web Speech API respecting announcer settings and voice volume.",
+      "tags": [
+        "audio",
+        "speech",
+        "announcer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:awesome-fighter/src/audio/audio.js:Music",
+      "type": "class",
+      "name": "Music",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "lineRange": [
+        235,
+        314
+      ],
+      "summary": "Step-sequencer music player that schedules procedurally generated tracks ahead of the audio clock.",
+      "tags": [
+        "audio",
+        "music",
+        "sequencer"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:awesome-fighter/src/audio/audio.js:EventAudio",
+      "type": "class",
+      "name": "EventAudio",
+      "filePath": "awesome-fighter/src/audio/audio.js",
+      "lineRange": [
+        318,
+        382
+      ],
+      "summary": "Translates fight simulation events into sound effects and announcer calls.",
+      "tags": [
+        "audio",
+        "event-handler",
+        "adapter"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/input/devices.js:loadControls",
+      "type": "function",
+      "name": "loadControls",
+      "filePath": "awesome-fighter/src/game/input/devices.js",
+      "lineRange": [
+        15,
+        21
+      ],
+      "summary": "Loads saved key and pad bindings from localStorage, falling back to defaults.",
+      "tags": [
+        "input",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/game/input/devices.js:saveControls",
+      "type": "function",
+      "name": "saveControls",
+      "filePath": "awesome-fighter/src/game/input/devices.js",
+      "lineRange": [
+        22,
+        24
+      ],
+      "summary": "Persists key and pad bindings to localStorage.",
+      "tags": [
+        "input",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:awesome-fighter/src/game/input/devices.js:InputManager",
+      "type": "class",
+      "name": "InputManager",
+      "filePath": "awesome-fighter/src/game/input/devices.js",
+      "lineRange": [
+        26,
+        83
+      ],
+      "summary": "Tracks keyboard state and gamepads, supports binding capture, and reads per-device button bits for the simulation.",
+      "tags": [
+        "input",
+        "gamepad",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:awesome-fighter/src/game/input/devices.js:MenuNav",
+      "type": "class",
+      "name": "MenuNav",
+      "filePath": "awesome-fighter/src/game/input/devices.js",
+      "lineRange": [
+        100,
+        115
+      ],
+      "summary": "Polls gamepads and converts stick/button edges into menu navigation key events.",
+      "tags": [
+        "input",
+        "gamepad",
+        "menu"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:awesome-fighter/src/game/net/transport.js:Base",
+      "type": "class",
+      "name": "Base",
+      "filePath": "awesome-fighter/src/game/net/transport.js",
+      "lineRange": [
+        15,
+        30
+      ],
+      "summary": "Base transport with message/status handler sets, open state and simulated latency/loss delivery.",
+      "tags": [
+        "networking",
+        "base-class"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:awesome-fighter/src/game/net/transport.js:WebRTCTransport",
+      "type": "class",
+      "name": "WebRTCTransport",
+      "filePath": "awesome-fighter/src/game/net/transport.js",
+      "lineRange": [
+        32,
+        74
+      ],
+      "summary": "WebRTC DataChannel transport generating and accepting base64 offer/answer codes after ICE gathering.",
+      "tags": [
+        "networking",
+        "webrtc",
+        "netplay"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:awesome-fighter/src/game/net/transport.js:TabTransport",
+      "type": "class",
+      "name": "TabTransport",
+      "filePath": "awesome-fighter/src/game/net/transport.js",
+      "lineRange": [
+        76,
+        98
+      ],
+      "summary": "BroadcastChannel transport linking two local browser tabs for netplay testing.",
+      "tags": [
+        "networking",
+        "broadcast-channel",
+        "testing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/stages.js:homeStage",
+      "type": "function",
+      "name": "homeStage",
+      "filePath": "awesome-fighter/src/render/stages.js",
+      "lineRange": [
+        16,
+        19
+      ],
+      "summary": "Returns the home stage id for a given fighter.",
+      "tags": [
+        "stages",
+        "lookup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/stages.js:skyTexture",
+      "type": "function",
+      "name": "skyTexture",
+      "filePath": "awesome-fighter/src/render/stages.js",
+      "lineRange": [
+        21,
+        35
+      ],
+      "summary": "Creates a vertical gradient canvas texture for a stage sky.",
+      "tags": [
+        "rendering",
+        "texture",
+        "canvas"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/stages.js:floorTexture",
+      "type": "function",
+      "name": "floorTexture",
+      "filePath": "awesome-fighter/src/render/stages.js",
+      "lineRange": [
+        37,
+        53
+      ],
+      "summary": "Creates a procedural canvas texture for a stage floor.",
+      "tags": [
+        "rendering",
+        "texture",
+        "canvas"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/stages.js:buildStage",
+      "type": "function",
+      "name": "buildStage",
+      "filePath": "awesome-fighter/src/render/stages.js",
+      "lineRange": [
+        58,
+        169
+      ],
+      "summary": "Builds a full three.js stage group with sky, floor, fog, lighting, rain and reactive props, returning an update handle.",
+      "tags": [
+        "rendering",
+        "three-js",
+        "factory"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/render/stages.js:buildMid",
+      "type": "function",
+      "name": "buildMid",
+      "filePath": "awesome-fighter/src/render/stages.js",
+      "lineRange": [
+        171,
+        360
+      ],
+      "summary": "Builds stage-specific midground parallax scenery for each stage theme.",
+      "tags": [
+        "rendering",
+        "three-js",
+        "scenery"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/App.jsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "awesome-fighter/src/ui/App.jsx",
+      "lineRange": [
+        25,
+        128
+      ],
+      "summary": "Top-level screen state machine rendering menus and routing to every game mode screen.",
+      "tags": [
+        "component",
+        "router",
+        "react"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/App.jsx:Tutorials",
+      "type": "function",
+      "name": "Tutorials",
+      "filePath": "awesome-fighter/src/ui/App.jsx",
+      "lineRange": [
+        139,
+        173
+      ],
+      "summary": "Lists tutorial lessons and launches them as guided fights.",
+      "tags": [
+        "component",
+        "tutorial",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/App.jsx:Replays",
+      "type": "function",
+      "name": "Replays",
+      "filePath": "awesome-fighter/src/ui/App.jsx",
+      "lineRange": [
+        175,
+        203
+      ],
+      "summary": "Lists saved replays with watch and delete actions.",
+      "tags": [
+        "component",
+        "replay",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/App.jsx:Gallery",
+      "type": "function",
+      "name": "Gallery",
+      "filePath": "awesome-fighter/src/ui/App.jsx",
+      "lineRange": [
+        205,
+        233
+      ],
+      "summary": "Shows fighter gallery with 3D previews, bios and unlocked endings.",
+      "tags": [
+        "component",
+        "gallery",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/App.jsx:useGamepadMenus",
+      "type": "function",
+      "name": "useGamepadMenus",
+      "filePath": "awesome-fighter/src/ui/App.jsx",
+      "lineRange": [
+        236,
+        255
+      ],
+      "summary": "Hook that polls gamepads to drive focus navigation in menu screens.",
+      "tags": [
+        "hook",
+        "gamepad",
+        "menu"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/Arcade.jsx:StoryPanels",
+      "type": "function",
+      "name": "StoryPanels",
+      "filePath": "awesome-fighter/src/ui/Arcade.jsx",
+      "lineRange": [
+        11,
+        43
+      ],
+      "summary": "Steps through story dialogue panels with speaker portraits.",
+      "tags": [
+        "component",
+        "story",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/Arcade.jsx:VersusSplash",
+      "type": "function",
+      "name": "VersusSplash",
+      "filePath": "awesome-fighter/src/ui/Arcade.jsx",
+      "lineRange": [
+        45,
+        66
+      ],
+      "summary": "Shows the pre-fight versus splash with fighter names and VS lines.",
+      "tags": [
+        "component",
+        "splash",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/Arcade.jsx:Arcade",
+      "type": "function",
+      "name": "Arcade",
+      "filePath": "awesome-fighter/src/ui/Arcade.jsx",
+      "lineRange": [
+        68,
+        162
+      ],
+      "summary": "Runs the arcade ladder flow: character select, story, fights, scoring and ending.",
+      "tags": [
+        "component",
+        "game-mode",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/CharSelect.jsx:CharSelect",
+      "type": "function",
+      "name": "CharSelect",
+      "filePath": "awesome-fighter/src/ui/CharSelect.jsx",
+      "lineRange": [
+        9,
+        108
+      ],
+      "summary": "Character/stage select grid with per-player cursors, palettes, schemes and fighter previews.",
+      "tags": [
+        "component",
+        "character-select",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/Couch.jsx:KingOfTheCouch",
+      "type": "function",
+      "name": "KingOfTheCouch",
+      "filePath": "awesome-fighter/src/ui/Couch.jsx",
+      "lineRange": [
+        21,
+        82
+      ],
+      "summary": "Winner-stays-on rotation mode with a leaderboard for multiple local players.",
+      "tags": [
+        "component",
+        "game-mode",
+        "party"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/Couch.jsx:VoltParty",
+      "type": "function",
+      "name": "VoltParty",
+      "filePath": "awesome-fighter/src/ui/Couch.jsx",
+      "lineRange": [
+        103,
+        121
+      ],
+      "summary": "Versus mode with random gameplay modifiers applied each match.",
+      "tags": [
+        "component",
+        "game-mode",
+        "modifiers"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/Couch.jsx:TeamGauntlet",
+      "type": "function",
+      "name": "TeamGauntlet",
+      "filePath": "awesome-fighter/src/ui/Couch.jsx",
+      "lineRange": [
+        124,
+        183
+      ],
+      "summary": "Team elimination mode where health carries over between fighters.",
+      "tags": [
+        "component",
+        "game-mode",
+        "team"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/Couch.jsx:Survival",
+      "type": "function",
+      "name": "Survival",
+      "filePath": "awesome-fighter/src/ui/Couch.jsx",
+      "lineRange": [
+        186,
+        225
+      ],
+      "summary": "Endless survival mode against successive CPU opponents with best-score tracking.",
+      "tags": [
+        "component",
+        "game-mode",
+        "survival"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/FightScreen.jsx:FightScreen",
+      "type": "function",
+      "name": "FightScreen",
+      "filePath": "awesome-fighter/src/ui/FightScreen.jsx",
+      "lineRange": [
+        11,
+        158
+      ],
+      "summary": "Mounts a FightController on a canvas, renders HUD/pause overlays and reports results.",
+      "tags": [
+        "component",
+        "fight",
+        "react"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/FightScreen.jsx:ResultScreen",
+      "type": "function",
+      "name": "ResultScreen",
+      "filePath": "awesome-fighter/src/ui/FightScreen.jsx",
+      "lineRange": [
+        160,
+        197
+      ],
+      "summary": "Post-match result screen with rematch, character select and replay save options.",
+      "tags": [
+        "component",
+        "results",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/FightScreen.jsx:MoveList",
+      "type": "function",
+      "name": "MoveList",
+      "filePath": "awesome-fighter/src/ui/FightScreen.jsx",
+      "lineRange": [
+        207,
+        238
+      ],
+      "summary": "Displays a fighter move list with inputs and frame data.",
+      "tags": [
+        "component",
+        "move-list",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/FightScreen.jsx:TrainingPanel",
+      "type": "function",
+      "name": "TrainingPanel",
+      "filePath": "awesome-fighter/src/ui/FightScreen.jsx",
+      "lineRange": [
+        240,
+        310
+      ],
+      "summary": "Training-mode settings panel for dummy behavior, hitbox display, recording and trials.",
+      "tags": [
+        "component",
+        "training",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/FightScreen.jsx:ReplayBar",
+      "type": "function",
+      "name": "ReplayBar",
+      "filePath": "awesome-fighter/src/ui/FightScreen.jsx",
+      "lineRange": [
+        312,
+        339
+      ],
+      "summary": "Replay playback controls for pause, speed and seeking.",
+      "tags": [
+        "component",
+        "replay",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/FighterPreview.jsx:FighterPreview",
+      "type": "function",
+      "name": "FighterPreview",
+      "filePath": "awesome-fighter/src/ui/FighterPreview.jsx",
+      "lineRange": [
+        7,
+        54
+      ],
+      "summary": "Creates a small three.js scene rendering a posed, rotating fighter model.",
+      "tags": [
+        "component",
+        "three-js",
+        "preview"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/Online.jsx:Online",
+      "type": "function",
+      "name": "Online",
+      "filePath": "awesome-fighter/src/ui/Online.jsx",
+      "lineRange": [
+        10,
+        184
+      ],
+      "summary": "Netplay lobby state machine for hosting/joining, fighter exchange, match start and rematch handling.",
+      "tags": [
+        "component",
+        "netplay",
+        "lobby"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/Options.jsx:Options",
+      "type": "function",
+      "name": "Options",
+      "filePath": "awesome-fighter/src/ui/Options.jsx",
+      "lineRange": [
+        8,
+        92
+      ],
+      "summary": "Options screen with audio sliders, accessibility toggles and binding capture for controls.",
+      "tags": [
+        "component",
+        "settings",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/profile.js:getProfile",
+      "type": "function",
+      "name": "getProfile",
+      "filePath": "awesome-fighter/src/ui/profile.js",
+      "lineRange": [
+        26,
+        26
+      ],
+      "summary": "Returns the in-memory player profile.",
+      "tags": [
+        "profile",
+        "persistence",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-fighter/src/ui/profile.js:saveProfile",
+      "type": "function",
+      "name": "saveProfile",
+      "filePath": "awesome-fighter/src/ui/profile.js",
+      "lineRange": [
+        27,
+        31
+      ],
+      "summary": "Writes the profile to localStorage and resyncs audio settings.",
+      "tags": [
+        "profile",
+        "persistence",
+        "utility"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:audioCtx",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:applyVolumes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:playSfx",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:say",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "class:awesome-fighter/src/audio/audio.js:Music",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "class:awesome-fighter/src/audio/audio.js:EventAudio",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/audio/audio.js:crunch",
+      "target": "function:awesome-fighter/src/audio/audio.js:noise",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/audio/audio.js:crunch",
+      "target": "function:awesome-fighter/src/audio/audio.js:tone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/audio/audio.js:playSfx",
+      "target": "function:awesome-fighter/src/audio/audio.js:tone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/audio/audio.js:playSfx",
+      "target": "function:awesome-fighter/src/audio/audio.js:noise",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/game/input/devices.js",
+      "target": "function:awesome-fighter/src/game/input/devices.js:loadControls",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/game/input/devices.js",
+      "target": "function:awesome-fighter/src/game/input/devices.js:saveControls",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/game/input/devices.js",
+      "target": "class:awesome-fighter/src/game/input/devices.js:MenuNav",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:awesome-fighter/src/game/input/devices.js:InputManager",
+      "target": "function:awesome-fighter/src/game/input/devices.js:loadControls",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/game/net/transport.js",
+      "target": "class:awesome-fighter/src/game/net/transport.js:WebRTCTransport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/game/net/transport.js",
+      "target": "class:awesome-fighter/src/game/net/transport.js:TabTransport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:awesome-fighter/src/game/net/transport.js:WebRTCTransport",
+      "target": "class:awesome-fighter/src/game/net/transport.js:Base",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:awesome-fighter/src/game/net/transport.js:TabTransport",
+      "target": "class:awesome-fighter/src/game/net/transport.js:Base",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:awesome-fighter/src/render/stages.js",
+      "target": "function:awesome-fighter/src/render/stages.js:homeStage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/render/stages.js",
+      "target": "function:awesome-fighter/src/render/stages.js:buildStage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/render/stages.js:buildStage",
+      "target": "function:awesome-fighter/src/render/stages.js:skyTexture",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/render/stages.js:buildStage",
+      "target": "function:awesome-fighter/src/render/stages.js:floorTexture",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/render/stages.js:buildStage",
+      "target": "function:awesome-fighter/src/render/stages.js:buildMid",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/render/stages.js:buildStage",
+      "target": "function:awesome-fighter/src/render/toon.js:toon",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/App.jsx",
+      "target": "function:awesome-fighter/src/ui/App.jsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/App.jsx:App",
+      "target": "function:awesome-fighter/src/ui/profile.js:syncAudio",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/App.jsx:App",
+      "target": "function:awesome-fighter/src/audio/audio.js:playSfx",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/App.jsx:App",
+      "target": "function:awesome-fighter/src/ui/App.jsx:useGamepadMenus",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Arcade.jsx",
+      "target": "function:awesome-fighter/src/ui/Arcade.jsx:StoryPanels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Arcade.jsx",
+      "target": "function:awesome-fighter/src/ui/Arcade.jsx:VersusSplash",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Arcade.jsx",
+      "target": "function:awesome-fighter/src/ui/Arcade.jsx:Arcade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/Arcade.jsx:Arcade",
+      "target": "function:awesome-fighter/src/render/stages.js:homeStage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/CharSelect.jsx",
+      "target": "function:awesome-fighter/src/ui/CharSelect.jsx:CharSelect",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/CharSelect.jsx:CharSelect",
+      "target": "function:awesome-fighter/src/render/stages.js:homeStage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Couch.jsx",
+      "target": "function:awesome-fighter/src/ui/Couch.jsx:KingOfTheCouch",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Couch.jsx",
+      "target": "function:awesome-fighter/src/ui/Couch.jsx:VoltParty",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Couch.jsx",
+      "target": "function:awesome-fighter/src/ui/Couch.jsx:TeamGauntlet",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Couch.jsx",
+      "target": "function:awesome-fighter/src/ui/Couch.jsx:Survival",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/Couch.jsx:TeamGauntlet",
+      "target": "function:awesome-fighter/src/render/stages.js:homeStage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/FightScreen.jsx",
+      "target": "function:awesome-fighter/src/ui/FightScreen.jsx:FightScreen",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/FightScreen.jsx",
+      "target": "function:awesome-fighter/src/ui/FightScreen.jsx:MoveList",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/FightScreen.jsx:FightScreen",
+      "target": "class:awesome-fighter/src/game/FightController.js:FightController",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/FighterPreview.jsx",
+      "target": "function:awesome-fighter/src/ui/FighterPreview.jsx:FighterPreview",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Online.jsx",
+      "target": "function:awesome-fighter/src/ui/Online.jsx:Online",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/Online.jsx:Online",
+      "target": "class:awesome-fighter/src/game/net/transport.js:WebRTCTransport",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/Online.jsx:Online",
+      "target": "class:awesome-fighter/src/game/net/transport.js:TabTransport",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/Online.jsx:Online",
+      "target": "function:awesome-fighter/src/render/stages.js:homeStage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Options.jsx",
+      "target": "function:awesome-fighter/src/ui/Options.jsx:Options",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:getProfile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:saveProfile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:updateProfile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:syncAudio",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:masteryLevel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:addMastery",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:unlockedPalettes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/profile.js:saveProfile",
+      "target": "function:awesome-fighter/src/ui/profile.js:syncAudio",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/profile.js:syncAudio",
+      "target": "function:awesome-fighter/src/audio/audio.js:applyVolumes",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-fighter/src/ui/profile.js:unlockedPalettes",
+      "target": "function:awesome-fighter/src/ui/profile.js:masteryLevel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-fighter/src/game/content/story.js",
+      "target": "file:awesome-fighter/tests/content.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:audioCtx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:applyVolumes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:noise",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:tone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:crunch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:playSfx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "function:awesome-fighter/src/audio/audio.js:say",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "class:awesome-fighter/src/audio/audio.js:Music",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/audio/audio.js",
+      "target": "class:awesome-fighter/src/audio/audio.js:EventAudio",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/input/devices.js",
+      "target": "function:awesome-fighter/src/game/input/devices.js:loadControls",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/input/devices.js",
+      "target": "function:awesome-fighter/src/game/input/devices.js:saveControls",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/input/devices.js",
+      "target": "class:awesome-fighter/src/game/input/devices.js:InputManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/input/devices.js",
+      "target": "class:awesome-fighter/src/game/input/devices.js:MenuNav",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/net/transport.js",
+      "target": "class:awesome-fighter/src/game/net/transport.js:Base",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/net/transport.js",
+      "target": "class:awesome-fighter/src/game/net/transport.js:WebRTCTransport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/game/net/transport.js",
+      "target": "class:awesome-fighter/src/game/net/transport.js:TabTransport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/stages.js",
+      "target": "function:awesome-fighter/src/render/stages.js:homeStage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/stages.js",
+      "target": "function:awesome-fighter/src/render/stages.js:skyTexture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/stages.js",
+      "target": "function:awesome-fighter/src/render/stages.js:floorTexture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/stages.js",
+      "target": "function:awesome-fighter/src/render/stages.js:buildStage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/render/stages.js",
+      "target": "function:awesome-fighter/src/render/stages.js:buildMid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/App.jsx",
+      "target": "function:awesome-fighter/src/ui/App.jsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/App.jsx",
+      "target": "function:awesome-fighter/src/ui/App.jsx:Tutorials",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/App.jsx",
+      "target": "function:awesome-fighter/src/ui/App.jsx:Replays",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/App.jsx",
+      "target": "function:awesome-fighter/src/ui/App.jsx:Gallery",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/App.jsx",
+      "target": "function:awesome-fighter/src/ui/App.jsx:useGamepadMenus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Arcade.jsx",
+      "target": "function:awesome-fighter/src/ui/Arcade.jsx:StoryPanels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Arcade.jsx",
+      "target": "function:awesome-fighter/src/ui/Arcade.jsx:VersusSplash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Arcade.jsx",
+      "target": "function:awesome-fighter/src/ui/Arcade.jsx:Arcade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/CharSelect.jsx",
+      "target": "function:awesome-fighter/src/ui/CharSelect.jsx:CharSelect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Couch.jsx",
+      "target": "function:awesome-fighter/src/ui/Couch.jsx:KingOfTheCouch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Couch.jsx",
+      "target": "function:awesome-fighter/src/ui/Couch.jsx:VoltParty",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Couch.jsx",
+      "target": "function:awesome-fighter/src/ui/Couch.jsx:TeamGauntlet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Couch.jsx",
+      "target": "function:awesome-fighter/src/ui/Couch.jsx:Survival",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/FightScreen.jsx",
+      "target": "function:awesome-fighter/src/ui/FightScreen.jsx:FightScreen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/FightScreen.jsx",
+      "target": "function:awesome-fighter/src/ui/FightScreen.jsx:ResultScreen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/FightScreen.jsx",
+      "target": "function:awesome-fighter/src/ui/FightScreen.jsx:MoveList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/FightScreen.jsx",
+      "target": "function:awesome-fighter/src/ui/FightScreen.jsx:TrainingPanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/FightScreen.jsx",
+      "target": "function:awesome-fighter/src/ui/FightScreen.jsx:ReplayBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/FighterPreview.jsx",
+      "target": "function:awesome-fighter/src/ui/FighterPreview.jsx:FighterPreview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Online.jsx",
+      "target": "function:awesome-fighter/src/ui/Online.jsx:Online",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/Options.jsx",
+      "target": "function:awesome-fighter/src/ui/Options.jsx:Options",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:getProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:saveProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:updateProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:syncAudio",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:masteryLevel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:addMastery",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-fighter/src/ui/profile.js",
+      "target": "function:awesome-fighter/src/ui/profile.js:unlockedPalettes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

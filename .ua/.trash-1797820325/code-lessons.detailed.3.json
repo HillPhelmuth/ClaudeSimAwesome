@@ -1,0 +1,546 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T02:40:00Z",
+  "files": {
+    "awesome-fighter/src/render/Hud.js": {
+      "overview": "The fighter's 2D canvas heads-up display: health and Volt bars, round timer, combo counters, floating callouts, big round banners, and the training-mode overlays (frame meter, input log, hitbox view, frame advantage). It only reads sim state and sim events, never mutating them, which is what Step 10 of the tour emphasizes: presentation stays side-effect free so rollback can resimulate freely. Events are de-duplicated because a rollback can replay the same frames and re-emit the same events.",
+      "sections": [
+        {
+          "title": "Imports and palettes",
+          "lineRange": [1, 13],
+          "explanation": "Pulls in the roster plus several pure helpers from the sim (`hurtboxes`, `pushbox`, `frameKind`, `isActionable`, `dirOf`) so the HUD can visualize sim internals without owning any logic. `FM_COLORS` defines two frame-meter palettes, the second (`cb`) being a colorblind-friendly set. `ARROWS` maps numpad direction notation (1-9) to arrow glyphs for the input log.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Construction and DPI resize",
+          "lineRange": [15, 39],
+          "explanation": "The constructor sets up transient display state: damage trail values, callout lists, the per-player frame meter and input history, and a `seen` map for event de-duplication. `resize` scales the canvas backing store by device pixel ratio (capped at 2) and applies a matching transform, so all later drawing code can work in CSS pixels.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Event de-duplication and callouts",
+          "lineRange": [41, 93],
+          "explanation": "`handleEvents` builds a key from frame, type, player and x so an event re-emitted during rollback resimulation is only shown once; the map is pruned to the last ~30 frames when it grows past 300 entries. `on` switches over sim event types to set the big centre banner (ROUND, FIGHT!, K.O., winner), push floating callouts (COUNTER, SNAP!, SHATTER!), start super banners, or begin frame-advantage tracking on hits and blocks.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Frame sampling and advantage",
+          "lineRange": [95, 125],
+          "explanation": "`sampleFrame` runs once per new sim frame (guarded by `lastFrame`), not per render, so the 90-frame meter and input log stay accurate regardless of display refresh rate. Repeated identical inputs are run-length collapsed into a counter. When a hit or block is tracked, it records the frame each fighter becomes actionable again and turns the difference into a +/- frame-advantage readout.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Draw dispatch",
+          "lineRange": [127, 142],
+          "explanation": "`draw` clears the canvas and composes the layers in order. Optional overlays are gated by the options object `o`: training toggles (hitboxes, frame meter, inputs, info), online netcode stats, and captions. The big banner is drawn last so it sits on top of everything.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Health, Volt and timer bars",
+          "lineRange": [144, 249],
+          "explanation": "`drawBars` mirrors layout for player 1 (left) and player 2 (right). The white damage trail drains slowly toward actual health, a classic fighting-game cue; the health colour changes below 50% and pulses when the fighter is in redline. Below it draws round pips, the three-segment Volt gauge, Shatter availability and a stalling warning, plus the round timer. `mechText` adds per-character mechanic readouts (Kit's momentum, Tali's stance, Ozza's tempo, Vesper's lanterns, and so on).",
+          "tourOrder": 10
+        },
+        {
+          "title": "Combo counter and callouts",
+          "lineRange": [251, 330],
+          "explanation": "`drawCombo` shows hits and damage for the attacker once the defender's combo reaches 2, then fades it out over ~70 frames after the combo ends. `drawCallouts` projects text above a fighter using `renderer.project` from sim coordinates when a renderer is available, slides in the super-move banner, and draws the frame-advantage number in green or red.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Big centre banner",
+          "lineRange": [332, 352],
+          "explanation": "Draws ROUND/FIGHT/K.O. style text with a quick scale-down pop in the first 10% of its lifetime and a fade at the end. Uses `save`/`restore` around the translate and scale so the transform does not leak into other layers.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Training overlays",
+          "lineRange": [354, 426],
+          "explanation": "`drawFrameMeter` renders the 90-frame history as coloured cells (startup, active, recovery, stun) using the normal or colorblind palette. `drawInputs` prints the run-length-collapsed input log with arrow glyphs, and `drawInfo` shows combo scaling, juggle count, and the current move's startup/active/recovery frame data pulled from `moveFor`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Hitboxes, netcode and captions",
+          "lineRange": [428, 473],
+          "explanation": "`drawBoxes` projects sim boxes to screen space: green pushboxes, blue (or white when invulnerable) hurtboxes, red active hitboxes, yellow throw ranges and projectile boxes. `drawNet` reports input delay, last rollback length, frames ahead and desync status for online play, and `drawCaption` draws a tutorial caption strip near the bottom.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "awesome-fighter/src/game/ai/cpu.js": {
+      "overview": "The CPU opponent and training dummy for the fighter. It reads sim state and produces raw input bits each frame, exactly like a human controller, which is why the header notes it lives outside the sim: replays and netplay record its inputs rather than its decisions. Difficulty is expressed as a 1-8 level that shortens perception delay and raises the odds of good reactions. It is driven by the FightController described in Step 10.",
+      "sections": [
+        {
+          "title": "Motion inputs and direction bits",
+          "lineRange": [1, 28],
+          "explanation": "`MOTION_SEQ` encodes special-move motions in numpad notation (qcf = 2,3,6; dp = 6,2,3; super = two quarter-circles). `dirToBits` converts a numpad direction into UP/DOWN/LEFT/RIGHT bits relative to the fighter's facing, so 'forward' becomes left or right depending on side. `RANGE` and `PROJ` give per-character preferred spacing and projectile specials, a cheap way to give each fighter a recognisable AI style.",
+          "tourOrder": 10
+        },
+        {
+          "title": "CPU state, RNG and perception",
+          "lineRange": [30, 90],
+          "explanation": "The CPU keeps its own xorshift RNG seeded at construction, so its behaviour is reproducible and independent of `Math.random`. Multi-frame motions are queued in `q` (each step pushed twice to survive input parsing) and emitted one per frame. `perceived` returns the opponent's state from a history buffer delayed by `16 - level*2` frames, simulating human reaction time; `blockBits` then guesses high or low based on that delayed view with a level-scaled chance of reading correctly.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Fight decision tree",
+          "lineRange": [92, 202],
+          "explanation": "`fightThink` is a prioritised chain of probabilistic rules: tech throws, block or burst while in stun, continue combos by chaining to a heavier normal or cancelling into a special or super, attack from the air, block or Snap against threats, respond to projectiles, anti-air with a DP motion, punish whiffs, and finally manage spacing with pokes, dashes and character-specific tricks. Almost every branch scales its probability with level `L`, so a single tree serves all difficulties.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Held directions and special picking",
+          "lineRange": [204, 218],
+          "explanation": "`setHold` and `holdDir` let the CPU commit to walking or crouching for several frames instead of jittering each frame. `pickSpecial` picks a random special from the fighter's roster entry, excluding stance (`S`) and down-down motions, and for combo enders requires a heavy version with a hitbox.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Training dummy",
+          "lineRange": [220, 253],
+          "explanation": "`dummyThink` implements the configurable training dummy: stance (stand, crouch, jump), block mode (none, all, after first hit, random), Snap behaviour, throw teching, and wake-up options such as a reversal DP or backdash. `gotHit` gives a 30-frame window for 'block after hit' settings.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Scripted tutorial dummies",
+          "lineRange": [256, 293],
+          "explanation": "`scriptedDummy` is a stateless function returning input bits for tutorial scenarios like jump-ins, whiffed heavies, low/mixed attacks, pressure, zoning, blocking everything and throws. It keys timing off a frame counter `t` with modulo, which keeps lessons deterministic and repeatable.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "awesome-shooter/src/main.jsx": {
+      "overview": "The shooter's entry point. It imports global CSS and mounts the `App` component into the `#root` element. All game construction happens inside App, as Step 11 of the tour describes.",
+      "sections": [
+        {
+          "title": "React root mount",
+          "lineRange": [1, 5],
+          "explanation": "Uses React 18's `createRoot` API to render `<App />`. There is no StrictMode wrapper, which avoids double-invoking the effect that creates the three.js `Game` instance in development.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "awesome-shooter/src/ui/App.jsx": {
+      "overview": "The shooter's React shell. It owns the two canvases (3D view and HUD), creates the single `Game` instance, persists save data, and renders every menu screen (title, level select, options, pause, death, augment choice, level results, victory). The Game talks back to React only through a small callbacks object, keeping the game loop independent of React rendering, which is the split Step 11 of the tour describes.",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [1, 7],
+          "explanation": "Brings in the Game orchestrator, the level registry and `startLoadout`, save helpers, audio settings, a time formatter from the HUD module, and the weapon table used by the field manual.",
+          "tourOrder": 11
+        },
+        {
+          "title": "State and save updates",
+          "lineRange": [9, 21],
+          "explanation": "Refs hold the canvases and the Game, because those must not trigger re-renders. `screen` is a simple string state machine for menus. `saveRef` mirrors the latest save so callbacks captured once by the Game still see current data. `update` clones the save with `structuredClone`, applies a mutation, writes it to storage and sets state in one step.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Creating the Game once",
+          "lineRange": [23, 44],
+          "explanation": "An empty-dependency effect constructs the Game with both canvases, options, save data and callbacks that switch screens or record found weapons and augments. It immediately loads level 1 paused as an 'attract scene' behind the title menu, exposes the game on `window.__game` for debugging, and disposes it on unmount.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Campaign flow handlers",
+          "lineRange": [46, 91],
+          "explanation": "`startLevel` loads a level with either a carried-over loadout or a fresh one from `startLoadout`, records campaign progress, and resumes the game (which requests pointer lock). `onComplete` updates completion, unlocks, best time and best rank (ordered D to S), then chains into the next level with the carried inventory or shows victory. `setOption` both persists the change and pushes it live into the Game and audio.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Screen rendering",
+          "lineRange": [93, 195],
+          "explanation": "The canvases are always mounted; menus are conditionally rendered overlays keyed on `screen`. Clicking the view while playing re-requests pointer lock if it was lost. Pause and death screens offer restart from checkpoint or full level restart via `game.current.startCarry`, and the results screen shows time against par, kills, secrets, style and deaths.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Death-screen tips",
+          "lineRange": [197, 213],
+          "explanation": "A static list of gameplay tips shown randomly on death. They double as documentation of core mechanics: close kills heal, air kills give armor, Shred for ammo, Rend staggered enemies, slam-bounce and slide-hop.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Options controls",
+          "lineRange": [215, 247],
+          "explanation": "Small `Slider` and `Toggle` components bind to an option key and call `set`, keeping the Options screen declarative. Options cover sensitivity, FOV, screen shake, a pixelated retro mode, render scale, gore, difficulty and three volume channels.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Controls and field manual",
+          "lineRange": [249, 280],
+          "explanation": "`Controls` renders a keyboard/gamepad binding table. `FieldManual` explains the health, armor, ammo, stagger and Heat systems and lists every weapon from `WEAPONS` coloured by its own colour value.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "awesome-shooter/src/game/Game.js": {
+      "overview": "The shooter's central orchestrator and the largest file in the game. It owns the three.js renderer, scene and camera, runs a fixed-tick simulation loop under `requestAnimationFrame`, builds levels from builder definitions into collision, navigation and meshes, and implements combat resolution, drops, hazards, checkpoints and level scoring. Step 11 of the tour introduces it as the place where physics, AI, weapons, rendering and audio are wired together.",
+      "sections": [
+        {
+          "title": "Imports and difficulty",
+          "lineRange": [1, 29],
+          "explanation": "The import list is effectively a map of the game's subsystems: collision, navgrid, player, input, enemies, projectiles, weapons, level runtime, render passes, HUD and audio. `DIFF` defines four difficulties by damage taken, drop multiplier, attack-token counts (how many enemies may attack at once) and aggression.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Construction, options and resize",
+          "lineRange": [31, 91],
+          "explanation": "The constructor creates a WebGL renderer with manual clearing (for layered passes like the viewmodel and retro post-process), plus Input, ViewModel, RetroPass and Hud helpers. It listens for window resize and for pointer-lock loss, which auto-pauses the game. `applyOptions` maps saved options onto input sensitivity, FOV and difficulty; `resize` caps pixel ratio at 1.5 times a render-scale option for performance.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Loading a level",
+          "lineRange": [92, 179],
+          "explanation": "`loadLevel` runs the level's `build(B)` through `createBuilder`, adds every collidable brush to a `CollisionWorld` while computing bounds, builds merged meshes and lights, then constructs a `NavGrid` that bans lava, void and shock hazard areas. Nav-flagged movers are temporarily added as solids so the grid treats them as floor. It then places the player at the start entity, applies carried inventory, and restores flags, stats and time from a checkpoint snapshot when given one.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Unloading and checkpoints",
+          "lineRange": [180, 239],
+          "explanation": "Checkpoints are plain snapshots: player state, cloned level flags (sets of taken pickups, opened doors, finished encounters), stats, time and explored map cells. `restartFromCheckpoint` simply reloads the whole level from that snapshot, incrementing deaths, which is simpler and more robust than trying to undo runtime state in place.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Frame loop and input commands",
+          "lineRange": [240, 289],
+          "explanation": "`frame` applies mouse look every render frame for minimum latency, but advances gameplay in fixed `TICK` steps using an accumulator, capped at 12 ticks per frame to avoid a spiral of death after a stall. Hitstop simply freezes the accumulator. `buildCmd` snapshots input into a plain command object (move axes, edge-triggered presses, held buttons, weapon selection) that the player and arsenal consume.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Simulation tick",
+          "lineRange": [290, 409],
+          "explanation": "`tick` runs scheduled timers, steps the player with a context of world queries (anchors, water, gravity zones, unsafe hazard areas), updates weapons, decays overheal and Heat, and tracks explored automap cells. It re-floods the nav distance field every 0.3 s from the player position, updates enemies and separates overlapping bodies, then projectiles, drops and level logic, and finally sets music intensity from combat state.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Rendering and lifecycle",
+          "lineRange": [410, 495],
+          "explanation": "`render` places the camera at the player's eye with trauma-based screen shake (squared for a smoother falloff), roll and FOV kick, then draws the scene, viewmodel, retro pass and HUD. `pause` and `resume` toggle input, pointer lock and the accumulator; `dispose` cancels the RAF loop and removes listeners so React can unmount cleanly.",
+          "tourOrder": 11
+        },
+        {
+          "title": "System helpers and spawning",
+          "lineRange": [496, 643],
+          "explanation": "Thin helpers give other systems a single API on the Game: scheduling, HUD messages, shake, hitstop, noise that alerts nearby enemies, level actions, hazard pools and shockwaves, and Heat. `spawnEnemy` creates enemies with optional spawn effects; `findAnchor`, `raycastAll`, `findAimTarget` and `findMeleeTarget` provide targeting queries used by weapons and the grapple.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Combat resolution",
+          "lineRange": [644, 1098],
+          "explanation": "`fireHitscan` raycasts the world first, then does a cheap sphere test per enemy before detailed part checks. `damagePlayer` applies difficulty scaling and lets armor absorb 60% of damage, with knockback, directional indicators and death handling. `damageEnemy`, `breakPart` and `killEnemy` handle weak points, infighting and kill rewards, while drops, Rend, Shred, explosions, chain arcs and breakable walls implement the 'kill close to heal' resource loop.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Pickups, hazards and completion",
+          "lineRange": [1099, 1265],
+          "explanation": "`collect`, augment offering and `secretFound` handle progression; `playerHazard` and `enemyHazard` apply lava, void and similar effects. `levelComplete` scores the run from time versus par, kill and secret percentages, style and deaths into an S-D rank and passes a `carry` loadout to the UI. Module-level helpers at the end handle flag cloning, vector normalisation, automap cell keys and a simple ray-capsule test.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "awesome-shooter/src/levels/builder.js": {
+      "overview": "A tiny level-authoring DSL: `createBuilder` returns an object whose methods append brushes (solid geometry), lights and entities (gameplay objects) to arrays. Level files call these methods inside a `build(B)` function, and the same output then feeds collision, navigation, meshes and runtime logic. This is the subject of Step 12 of the tour.",
+      "sections": [
+        {
+          "title": "Builder state and box brush",
+          "lineRange": [1, 11],
+          "explanation": "The builder holds three arrays: `brushes`, `ents` and `lights`. `B.box` is the primitive everything else builds on; it normalises its corners with `Math.min`/`Math.max` so authors can pass coordinates in any order, and accepts a material name plus arbitrary extra props.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Ramps, floors and pillars",
+          "lineRange": [13, 24],
+          "explanation": "`B.ramp` records a wedge that rises along x or z in a direction, encoding the axis as an index (0 or 2) that collision code uses directly. `floor`, `plat` and `pillar` are convenience wrappers over `box` that express intent (top-of-floor height, thin catwalk, centred column) instead of raw min/max corners.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Walls with gaps and rooms",
+          "lineRange": [26, 57],
+          "explanation": "`B.wall` splits a wall into segments around sorted doorway gaps, also adding lintel and sill pieces above and below each opening. `B.room` composes a floor, four walls built outside the footprint and an optional ceiling, with gaps specified per side (n, s, w, e) at absolute coordinates. This is where the DSL saves the most hand-written geometry.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Decor, lights and generic entities",
+          "lineRange": [59, 62],
+          "explanation": "`strip` creates a non-colliding glowing box for decoration, `light` records a point light, and `ent` is the generic entity constructor that all gameplay helpers below delegate to.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Gameplay entity helpers",
+          "lineRange": [64, 90],
+          "explanation": "One-line helpers create typed entities: start, pickups, weapons, keys, jump pads and vents, gravity zones, enemies, message and secret volumes, hazards, doors, breakables, movers, switches, water and encounters. Encounters bundle a trigger volume, barrier boxes and waves of enemies, so an arena fight is declared in one call.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Path and wave helpers",
+          "lineRange": [92, 99],
+          "explanation": "`orbit` produces relative offsets for a mover circling a point. `ring` and `line` generate lists of enemy spawn tuples around a circle or along a segment, which is the language lesson in action: plain JavaScript loops and math to place repeated content.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "awesome-shooter/src/levels/index.js": {
+      "overview": "The campaign registry. It imports the five level definitions in play order and computes the starting loadout for any level, so level select can drop the player in with the weapons they would have found on the main path. Step 12 of the tour points here as the place levels are registered.",
+      "sections": [
+        {
+          "title": "Level list",
+          "lineRange": [1, 7],
+          "explanation": "Each level module default-exports a definition object; `LEVELS` fixes their order. Indexes into this array are used throughout the UI for unlocking and campaign progress.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Start loadout",
+          "lineRange": [9, 21],
+          "explanation": "`MAIN` lists weapons found on each level's critical path; `startLoadout(idx)` grants everything from earlier levels plus anything recorded in the save. Each owned weapon's ammo pool starts half full via `POOL` and `AMMO`, and armor starts at 25 after the first level.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "awesome-shooter/src/levels/l1_intake.js": {
+      "overview": "Level 1, Intake: the movement tutorial, written entirely with the builder DSL. Its header comment describes the route: Drop Bay, Sorting Hall hub, crusher lane, duct, Control Wing with the amber key, a bridge shortcut back to the hall, and the Lift Hall exit. It is the concrete example Step 12 of the tour uses to show the DSL.",
+      "sections": [
+        {
+          "title": "Level metadata",
+          "lineRange": [1, 10],
+          "explanation": "The default export carries id, name, par time (used for ranking), procedural music parameters, a colour palette for fog, lighting and materials, and intro text. `validate.js` checks that these required fields exist.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Drop Bay start room",
+          "lineRange": [11, 21],
+          "explanation": "A single `B.room` call with a north doorway gap builds the first room. The player start, crates, the scattergun, pickups, a glow strip and a light follow, and a `msg` volume teaches firing controls in-world instead of with popups.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Sorting Hall and first encounter",
+          "lineRange": [23, 50],
+          "explanation": "The hub is a tall room with a pit floor at y -8 and grate catwalks at y 0, a ramp out of the pit and cover crates. The encounter declares a trigger volume, three barrier boxes that seal exits, and three waves built with `line` and `ring`, where `until` controls when the next wave starts; `onClear` posts a hint toward the amber key.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Hidden areas off the hall",
+          "lineRange": [52, 64],
+          "explanation": "Two secrets: a breakable cracked wall leading to a room under the Drop Bay, and a jump pad hidden behind crates that throws the player to a high alcove holding an augment core. Each is marked with a `secret` volume so completion stats can count it.",
+          "tourOrder": 12
+        },
+        {
+          "title": "North corridor and crusher lane",
+          "lineRange": [66, 80],
+          "explanation": "The north corridor ends in an amber-keyed door. The crusher lane uses two `pingpong` movers with `crush` damage and a phase offset so the player must time or dash through them, and messages teach crouch-sliding under the low duct.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Control Wing and secrets",
+          "lineRange": [82, 111],
+          "explanation": "A tall room with a raised booth holds the amber key, reached by jump pad. It teaches wall kicks with a dedicated slot, hides the Hammerhead behind a breakable wall, and uses a timed switch whose `undo` action re-closes a locked door after 6 seconds, demonstrating the action-list system that validate.js cross-checks.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Bridge shortcut",
+          "lineRange": [113, 122],
+          "explanation": "A corridor at y 6 links back into the Sorting Hall's west balcony, forming a loop. A cracked alcove holds a lore terminal and health.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Lift Hall finale",
+          "lineRange": [124, 146],
+          "explanation": "A three-floor hall with platforms, jump pads and a lift mover that starts inactive. The final encounter's `onStart` activates the lift and `onClear` runs `unlockExit`, which is what makes the locked exit valid under validate.js. A wall-kick secret sits in the north-east corner.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "awesome-shooter/src/levels/validate.js": {
+      "overview": "Static checks for level data, run by `npm run validate` and the test suite. It builds a level into a real `CollisionWorld` and then checks for mistakes that are easy to make when levels are code: entities buried in solids or floating, unknown content ids, keys and doors that do not match, actions naming missing ids, and exits nothing unlocks. Step 12 of the tour describes it as the safety net for the builder DSL.",
+      "sections": [
+        {
+          "title": "Imports and constants",
+          "lineRange": [1, 11],
+          "explanation": "Reuses the real builder, collision world, and content tables (`PICKUPS`, enemy `DEFS`, `WEAPONS`) so validation checks against exactly what the game will use. Allowed augment kinds and key colours are listed locally.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Building a test world",
+          "lineRange": [13, 21],
+          "explanation": "`buildWorld` mirrors Game.loadLevel's collision setup: collidable brushes become solids (ramps keep their axis and direction), and non-blade movers count as dynamic floor at their starting position.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Collecting action lists",
+          "lineRange": [23, 34],
+          "explanation": "Gathers every action list in the level along with a label for error messages: switch actions and undo lists, encounter `onStart`/`onClear`, and boss phase actions, detected by shape (an array of plain objects).",
+          "tourOrder": 12
+        },
+        {
+          "title": "Required fields and the start",
+          "lineRange": [36, 57],
+          "explanation": "If `build` throws, that is reported as an error rather than crashing the validator. It checks required metadata, rejects degenerate brushes, and requires exactly one start that is not inside a solid and has a floor within 0.2 m below.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Placed items",
+          "lineRange": [59, 71],
+          "explanation": "Pickups, weapons, keys, augments, respawns and terminals must not be inside a solid and must have ground within 1.5 m below. Ids are checked against the content tables, and grapple anchors inside solids are reported with the offending solid's bounds.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Enemies and jump pads",
+          "lineRange": [73, 92],
+          "explanation": "Enemy references are collected from placed enemies, encounter waves and spawn actions, then checked for known type, not buried, and on a floor (flying types skip the floor check). Pad targets must land on a floor and not inside a solid.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Keys, doors and action ids",
+          "lineRange": [94, 128],
+          "explanation": "Doors and encounters that require a key must have that key in the level, and keys that open nothing produce a warning. Every action is checked against sets of existing door, mover, water and hazard ids, and locked doors that no action ever opens are an error.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Exits, encounters and stats",
+          "lineRange": [130, 144],
+          "explanation": "There must be an exit, and a locked exit needs some `unlockExit` action. Encounters need waves, and a boss must appear in its own waves. Fewer than three secrets is a warning, and the function returns errors, warnings and summary stats for reporting.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "awesome-shooter/src/game/collision.js": {
+      "overview": "A custom collision world for the shooter. Static solids (boxes and ramps) live in a uniform xz spatial hash, while dynamic solids (doors, lifts, barriers) are kept in a separate list so they can move or switch off. It provides overlap queries, ground probing, collide-and-slide movement with step-up, and raycasts, which Step 13 of the tour describes as the foundation for player movement, enemy navigation and line-of-sight.",
+      "sections": [
+        {
+          "title": "Solids",
+          "lineRange": [1, 12],
+          "explanation": "The header defines the model: bodies are upright AABBs with `pos` at the centre of the feet. `makeSolid` copies the bounds, assigns a unique id and `active` flag, and precomputes plane data for ramps.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Ramp geometry",
+          "lineRange": [14, 36],
+          "explanation": "`initRamp` derives the sloped plane (normal `n` and offset `d`) from the ramp's bounds and direction. `surfaceTop` returns the walkable height over a footprint: the box top for boxes, or the highest point of the slope within the overlap for ramps. It is reused by navgrid and player code.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Spatial hash",
+          "lineRange": [38, 63],
+          "explanation": "Static solids are inserted into every 4 m grid cell they overlap, using an integer key packed from cell coordinates. Dynamic solids bypass the grid entirely because they would need re-insertion every time they move.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Queries and ground probes",
+          "lineRange": [65, 114],
+          "explanation": "`query` visits candidate solids from the overlapped cells, using a per-query `stamp` to skip solids already seen in another cell without allocating a Set, then checks dynamic solids. `overlaps` treats ramps as solid only below their surface. `boxBlocked`, `pointInSolid` and `groundBelow` build on it; `groundBelow` also records `lastGround` so callers know what they are standing on.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Collide-and-slide move",
+          "lineRange": [116, 136],
+          "explanation": "`move` first ignores any solids the body already overlaps, so a door closing on the player never traps them. It then splits large moves into sub-steps no longer than ~0.9 of the radius to prevent tunnelling through thin walls, resolving x, z and y axes separately each step.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Per-axis resolution",
+          "lineRange": [138, 202],
+          "explanation": "`moveAxis` either steps up onto short obstacles (within `stepH`, if there is headroom) or clamps position against the nearest blocking face and records a wall normal used for wall kicks. `moveY` lands on the highest surface crossed when falling and stops at ceilings when rising, reporting `landed`, `ceiling` and the ground solid.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Raycasting and line of sight",
+          "lineRange": [204, 242],
+          "explanation": "`raycast` walks grid cells along the ray with a 2D DDA in xz, testing each solid once and stopping as soon as the best hit is nearer than the next cell boundary; dynamic solids are tested afterwards. `lineClear` wraps it as a line-of-sight test between two points.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Ray versus box or ramp",
+          "lineRange": [244, 276],
+          "explanation": "`rayConvex` uses the Kay-Kajiya slab method to clip the ray against the box, then additionally clips against a ramp's sloped plane. Rays starting inside a solid are ignored on purpose, which lets shots leave a wall the shooter is touching.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "awesome-shooter/src/game/player.js": {
+      "overview": "The Courier, the shooter's player character: movement state plus health, armor, ammo and weapons. `step` runs one fixed tick of a movement model with coyote time, jump buffering, dashes, slides, slams, wall kicks, double jumps, grappling and mantling, all resolved through the collision world. It is the main consumer of collision.js described in Step 13 of the tour.",
+      "sections": [
+        {
+          "title": "Player state",
+          "lineRange": [1, 58],
+          "explanation": "The constructor lists every piece of movement state (timers, dash charges, slide and slam flags, grapple target, water) and combat state (health, armor, ammo pools, owned weapons, keys, Heat, augments). `events` is cleared each tick and filled with names like 'jump' or 'dash' for audio and effects to react to, decoupling movement from presentation.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Direction helpers",
+          "lineRange": [60, 68],
+          "explanation": "Derive horizontal speed, forward and right vectors from yaw, a 3D aim direction from yaw and pitch, and the eye position used for the camera and hitscan origin.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Tick setup and grapple",
+          "lineRange": [70, 133],
+          "explanation": "`step` converts the command's move axes into a world-space wish direction, updates coyote, jump-buffer and dash-recharge timers (faster at high Heat), and checks water. The grapple either pulls the player toward an anchor with acceleration plus damping of sideways drift, or snaps them at a fixed speed toward an enemy, and settles velocity on arrival.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Dash, slam and slide",
+          "lineRange": [135, 189],
+          "explanation": "A dash spends a charge, sets a fixed-speed burst with brief invulnerability frames, and keeps some speed afterwards. Crouching in the air high above ground starts a slam; crouching while running starts a slide that boosts to at least slide speed. Body height shrinks for slides and crouches and only grows back if `boxBlocked` reports headroom.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Horizontal acceleration",
+          "lineRange": [191, 239],
+          "explanation": "Separate models for water, ground, slide and air. On the ground, overspeed from a dash or hop bleeds off gradually while remaining steerable; in the air it uses classic Quake-style air-strafe acceleration capped by projected speed, plus extra steering so air control feels good without strafe tech. A soft speed cap applies drag above `softCap`.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Jumps and gravity",
+          "lineRange": [241, 293],
+          "explanation": "Jumps fire from a buffered press when grounded or within coyote time, with a bounce multiplier right after a slam and a speed boost from slide-hops. Airborne, the player can wall-kick (reflecting velocity off the last wall normal) or double jump. Gravity differs on the way up and down, uses a gentler value during pad flight, and scales with level gravity zones.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Integration and ground state",
+          "lineRange": [295, 343],
+          "explanation": "Velocity is integrated through `world.move`, with a larger step height when grounded. Hitting walls zeroes the matching velocity and may trigger a mantle. Landing restores double jump and wall kicks and resolves slam landings; otherwise a ground snap keeps the player glued to ramps and small drops. A periodic `lastSafe` position is recorded for respawning after falls.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Walls, mantles and launches",
+          "lineRange": [345, 380],
+          "explanation": "`nearWall` reuses a recent wall normal or probes four directions with `boxBlocked`. `tryMantle` finds a ledge top ahead and gives just enough upward velocity to clear it. `launch` is used by jump pads and similar effects to set velocity and reset air abilities.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "awesome-shooter/src/game/navgrid.js": {
+      "overview": "Grid navigation for walking enemies. It creates one node per standable surface per 1 m column, connects neighbours with walk, jump and drop edges, and floods a distance field backwards from the player a few times a second so enemies can simply walk downhill. Step 13 of the tour lists it as the second consumer of the collision world.",
+      "sections": [
+        {
+          "title": "Building nodes",
+          "lineRange": [1, 38],
+          "explanation": "For every grid column it queries all solids, collects their surface tops (ignoring dynamic solids unless flagged `nav`), and keeps each top that has about 1.9 m of headroom and is not banned (Game passes a ban for lava and void areas). Multiple tops per column support stacked floors such as catwalks over pits.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Edges and reverse edges",
+          "lineRange": [39, 65],
+          "explanation": "Each node links to nodes in its eight neighbouring columns when the height difference is between a 3.2 m rise and a 10 m drop and the midpoint is clear. Diagonals require both orthogonal neighbours to exist, avoiding corner cutting. Jumps and big drops get extra cost, and incoming-edge lists are built because the flood runs from the target backwards, which matters since drops are one-way.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Finding nodes",
+          "lineRange": [67, 93],
+          "explanation": "`nodeNear` picks the node in a column closest in height within an up/down tolerance. `findNode` widens the search ring by ring up to 3 cells, so a target standing on a ledge or in the air still maps to a nearby node.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Dijkstra flood",
+          "lineRange": [95, 141],
+          "explanation": "`flood` runs Dijkstra from the target node over incoming edges using a hand-written binary heap keyed by the shared `dist` Float32Array, stopping past `maxCost`. Computing one distance field for all enemies is far cheaper than running a path search per enemy.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Next step query",
+          "lineRange": [143, 155],
+          "explanation": "`next` returns the neighbour with the lowest distance (with a small edge-cost tiebreak), plus whether that move is a jump. When no neighbour is better, it reports whether the enemy is already at the target node.",
+          "tourOrder": 13
+        }
+      ]
+    }
+  }
+}

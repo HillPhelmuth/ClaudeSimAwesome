@@ -1,0 +1,15 @@
+// Draws fighters to still pictures for menus, the HUD and cutscenes, using the same brush as the game.
+import * as THREE from 'three'
+import { Ink, inkMaterial } from './ink.js'
+import { LOOKS } from './looks/index.js'
+import { joints, mix, sample, solve, vec, BASE, moveTracks } from '../anim/rig.js'
+import { COMP, byId, system } from '../data/roster.js'
+
+let R = null; const cache = new Map()
+function rig() { if (R) return R; const c = document.createElement('canvas'), r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: true }); r.setPixelRatio(1); r.setClearColor(0, 0); r.outputColorSpace = THREE.LinearSRGBColorSpace; const m = inkMaterial(), k = new Ink(40000), scene = new THREE.Scene(), mesh = new THREE.Mesh(k.geo, m); m.fragmentShader = m.fragmentShader.replace('gl_FragColor = vec4(col, vC.a);', 'gl_FragColor = vec4(min(pow(max(col, 0.0), vec3(1.0/2.2)), vec3(1.0)) * vC.a, vC.a);'); m.blending = THREE.CustomBlending; m.blendSrc = m.blendSrcAlpha = THREE.OneFactor; m.blendDst = m.blendDstAlpha = THREE.OneMinusSrcAlphaFactor; mesh.frustumCulled = false; scene.add(mesh); return (R = { c, r, m, k, scene, cam: new THREE.OrthographicCamera(0, 1, 1, 0, -10, 10) }) }
+// pose: a state name, [move, frame], or a pose object. box: [x0, y0, x1, y1] in the fighter's own pixels
+export function draw(id, { pal = 0, pose = 'idle', t = 0, w = 300, h = 400, box = [-110, -8, 130, 250], face = 1, e = null, ghost = false } = {}) {
+  const key = JSON.stringify([id, pal, pose, t, w, h, box, face, e, ghost]); if (cache.has(key)) return cache.get(key); const { c, r, m, k, scene, cam } = rig(), d = byId[id], L = LOOKS[id], T = moveTracks(d, system, COMP[id]), J = joints(), v = Array.isArray(pose) ? sample(T.list[COMP[id].ix[pose[0]]], pose[1]) : typeof pose === 'object' ? vec(mix(BASE, d.stance, pose)) : sample(T.states[pose] ?? T.states.idle, t)
+  r.setSize(w, h, false); const [x0, y0, x1, y1] = box, s = Math.min(w / (x1 - x0), h / (y1 - y0)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; cam.left = cx - w / s / 2; cam.right = cx + w / s / 2; cam.top = cy + h / s / 2; cam.bottom = cy - h / s / 2; cam.updateProjectionMatrix(); k.begin(); k.at(0, 0, face); solve(v, d.body, J); const ch = L.chains?.(d.body) ?? {}, W = (x, y) => [x * face, y]; for (let n = 0; n < 50; n++) L.step?.(J, W, ch, n, face, 3, v, null); k.at(0, 0, face); L.draw(k, J, { p: L.palettes[pal % L.palettes.length], e: e ?? v.e, hs: v.hs ?? 'ff', ch, t: 0, blink: 0, v, r: d.body.head }); k.end(); m.uniforms.uGhost.value = ghost ? 1 : 0; r.clear(); r.render(scene, cam); const url = c.toDataURL('image/png'); cache.set(key, url); return url
+}
+export const headshot = (id, pal = 0, e = null, ghost = false) => { const d = byId[id], b = d.body, top = d.stats.push[1] - 4, y = d.portrait?.y ?? top - b.head * 1.1, x = d.portrait?.x ?? 6, r = d.portrait?.r ?? b.head * 2.1; return draw(id, { pal, pose: { ...(d.portrait?.pose ?? {}) }, w: 160, h: 160, box: [x - r, y - r, x + r, y + r], e, ghost }) }

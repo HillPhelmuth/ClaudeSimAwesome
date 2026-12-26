@@ -1,0 +1,8 @@
+// Shared helpers for the browser scripts: jump straight into a fight and fast-forward it instead of waiting in real time.
+export const enter = (page, o = {}) => page.evaluate(async (o) => { const g = window.game; await g.sound.start(); const ids = o.ids ?? ['mako', 'mako'], S = { ids, pals: o.pals ?? [0, 1], stage: o.stage ?? 'harbour', rounds: o.rounds ?? 2, time: 99, rules: o.rules ?? 0, seed: o.seed ?? 7, card: false, meter: o.meter ?? [300, 300], solo: true, ghost: o.ghost, onDone: (w, s) => g.ui.set({ screen: 'result', result: { w, ids, pals: s.cfg.pals, stats: s.stats, quote: 'The tide always comes back.' } }), build: (c) => (o.cpu ? [g.cpu(o.cpu, ids[0], c.seed), g.cpu(o.cpu, ids[1], c.seed + 5)] : [() => window.p1 | 0, () => window.p2 | 0]) }; window.p1 = window.p2 = 0; g.start(S); g.frame() }, o)
+// run n frames now, optionally holding inputs
+export const ff = (page, n, a = 0, b = 0) => page.evaluate(([n, a, b]) => { window.p1 = a; window.p2 = b; for (let i = 0; i < n; i++) window.game.frame(); window.p1 = window.p2 = 0; if (n > 30) document.querySelectorAll('.shout').forEach((e) => e.remove()); document.getAnimations().forEach((q) => { try { q.finish() } catch { /* endless ones stay */ } }) }, [n, a, b])
+// stop the clock so a screenshot shows exactly this frame
+export const hold = (page) => page.evaluate(() => { const g = window.game; cancelAnimationFrame(g.raf); g.raf = 0; g.view.draw(performance.now() / 1000) })
+export const run = (page) => page.evaluate(() => { const g = window.game; if (!g.raf) { g.last = 0; g.raf = requestAnimationFrame(g.loop) } })
+export const B = { U: 1, D: 2, L: 4, R: 8, LT: 16, MD: 32, HV: 64, SP: 128, FL: 256, TH: 512, DA: 1024 }

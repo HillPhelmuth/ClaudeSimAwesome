@@ -1,0 +1,1888 @@
+{
+ "nodes": [
+  {
+   "id": "file:awesome-fighter/scripts/combo-fuzz.js",
+   "summary": "Combo fuzzer script that runs random and hill-climbing searches over short input programs per fighter to detect touch-of-death combos and infinites in the deterministic sim.",
+   "tags": [
+    "script",
+    "testing-tool",
+    "fuzzing",
+    "balance"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/scripts/combo-fuzz.js:randomToken",
+   "summary": "Generates a random input token (motion plus button or normal) for building candidate combo programs.",
+   "tags": [
+    "fuzzing",
+    "random-generation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/scripts/combo-fuzz.js:expand",
+   "summary": "Expands a token program into per-frame input bitmasks, translating motion notation into directional sequences.",
+   "tags": [
+    "input-expansion",
+    "fuzzing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/scripts/combo-fuzz.js:baseState",
+   "summary": "Creates a match and steps it to a close-range starting position with optional full meter as the fuzzing baseline.",
+   "tags": [
+    "setup",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/scripts/combo-fuzz.js:evaluate",
+   "summary": "Runs an input program against a never-blocking defender on a cloned state and scores total damage, hit count, and duration.",
+   "tags": [
+    "evaluation",
+    "simulation",
+    "fuzzing"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/scripts/combo-fuzz.js:fuzzFighter",
+   "summary": "Searches many random programs with mutation-based hill climbing for one fighter and reports touch-of-death or infinite combo findings.",
+   "tags": [
+    "fuzzing",
+    "search",
+    "balance"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fighter/scripts/sync-test.js",
+   "summary": "Rollback sync test harness that runs two RollbackSession peers over a simulated lossy, laggy link and compares checksums to detect desyncs.",
+   "tags": [
+    "script",
+    "netcode",
+    "testing-tool",
+    "rollback"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/scripts/sync-test.js:runSyncTest",
+   "summary": "Simulates two networked peers with random inputs over a lossy pair, advancing rollback sessions and collecting desync, checksum, and rollback statistics.",
+   "tags": [
+    "netcode",
+    "determinism",
+    "test-harness"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/FightController.js",
+   "summary": "Orchestrates a live fight: owns the match state, reads local/CPU/online inputs, ticks the sim at a fixed rate, drives renderer, HUD and audio, and implements training mode, recording/playback, and replay takeover.",
+   "tags": [
+    "controller",
+    "game-loop",
+    "training-mode",
+    "orchestration"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fighter/src/game/FightController.js:FightController",
+   "summary": "Central fight session class wiring sim, rollback netcode, CPU AI, replays, renderer, HUD and audio with a fixed-timestep loop and training-mode tools.",
+   "tags": [
+    "controller",
+    "game-loop",
+    "service"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/ai/cpu.js",
+   "summary": "CPU opponent AI that perceives the match with reaction delay, picks blocks, specials and movement by difficulty, plus scripted training dummies.",
+   "tags": [
+    "ai",
+    "game-logic",
+    "cpu-opponent"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/ai/cpu.js:dirToBits",
+   "summary": "Converts a numpad direction (relative to facing) into directional input bits.",
+   "tags": [
+    "input",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:awesome-fighter/src/game/ai/cpu.js:CPU",
+   "summary": "Difficulty-tuned CPU fighter brain that queues motion inputs, reacts to perceived opponent moves, blocks, and chooses specials.",
+   "tags": [
+    "ai",
+    "state-machine",
+    "cpu-opponent"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/ai/cpu.js:scriptedDummy",
+   "summary": "Produces training-dummy inputs for scripted behaviors such as blocking, jumping, or attack mixes.",
+   "tags": [
+    "ai",
+    "training-mode"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/fighters/brannoch.js",
+   "summary": "Fighter data definition for Brannoch, a heavy rushdown fighter with Press, Rush and Bellows specials, built from shared normals, move factories and super moves.",
+   "tags": [
+    "data-model",
+    "fighter-content",
+    "frame-data",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/fighters/curator.js",
+   "summary": "Fighter data definition for the boss fighter Curator, using an Exhibit special that spawns objects, built from shared normals, move factories and super moves.",
+   "tags": [
+    "data-model",
+    "fighter-content",
+    "frame-data",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/fighters/grimsby.js",
+   "summary": "Fighter data definition for Grimsby, a scarecrow-themed fighter with Reap, Straw and Roost (crow) specials, built from shared normals, move factories and super moves.",
+   "tags": [
+    "data-model",
+    "fighter-content",
+    "frame-data",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/fighters/hollis.js",
+   "summary": "Fighter data definition for Hollis, a mechanic fighter with Spanner and remote Pinch claw specials, built from shared normals, move factories and super moves.",
+   "tags": [
+    "data-model",
+    "fighter-content",
+    "frame-data",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/fighters/juno.js",
+   "summary": "Fighter data definition for Juno, an all-rounder with Arc projectile, Volt and Step specials, built from shared normals, move factories and super moves.",
+   "tags": [
+    "data-model",
+    "fighter-content",
+    "frame-data",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/fighters/kit.js",
+   "summary": "Fighter data definition for Kit, a rushdown fighter with Jab, Flip and Rail specials, built from shared normals, move factories and super moves.",
+   "tags": [
+    "data-model",
+    "fighter-content",
+    "frame-data",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/fighters/ozza.js",
+   "summary": "Fighter data definition for Ozza, a drummer-themed fighter with Warbeat, Mallet and Stomp specials tied to rhythm mechanics, built from shared normals, move factories and super moves.",
+   "tags": [
+    "data-model",
+    "fighter-content",
+    "frame-data",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/fighters/tali.js",
+   "summary": "Fighter data definition for Tali, a two-stance (Tide/Stone) fighter with Undertow, Riptide, Rockfall, Bedrock and Geyser specials, built from shared normals, move factories and super moves.",
+   "tags": [
+    "data-model",
+    "fighter-content",
+    "frame-data",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/fighters/vesper.js",
+   "summary": "Fighter data definition for Vesper, a lantern-and-moth zoner with Beam, Moth and Snuff specials, built from shared normals, move factories and super moves.",
+   "tags": [
+    "data-model",
+    "fighter-content",
+    "frame-data",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/lessons.js",
+   "summary": "Tutorial lesson catalog with explanations, drills and pass/fail goals evaluated from sim events so lessons stay in sync with real mechanics.",
+   "tags": [
+    "data-model",
+    "tutorial",
+    "game-content"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/moves.js",
+   "summary": "Move definition factory and shared move data: universal normals, super moves, and frame-data calculation used by every fighter.",
+   "tags": [
+    "factory",
+    "frame-data",
+    "game-content",
+    "data-model"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/content/moves.js:move",
+   "summary": "Factory that normalizes a move spec with defaults for startup, active, recovery, hitboxes, damage, stun and animation fields.",
+   "tags": [
+    "factory",
+    "frame-data"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "summary": "Builds the standard set of standing, crouching and jumping normal attacks with per-fighter tweaks.",
+   "tags": [
+    "factory",
+    "normals"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "summary": "Builds the shared super moves (Spark Art and Finale) for a fighter.",
+   "tags": [
+    "factory",
+    "supers"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/content/moves.js:frameData",
+   "summary": "Computes total frames and on-hit/on-block advantage for a move.",
+   "tags": [
+    "frame-data",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/roster.js",
+   "summary": "Fighter roster registry that aggregates all fighter definitions, lists playable characters, and indexes every move by fighter and id.",
+   "tags": [
+    "registry",
+    "barrel",
+    "game-content"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/content/roster.js:getFighter",
+   "summary": "Looks up a fighter definition by id.",
+   "tags": [
+    "lookup",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/content/roster.js:getMove",
+   "summary": "Looks up a move by fighter id and move id from the move index.",
+   "tags": [
+    "lookup",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/content/trials.js",
+   "summary": "Generates combo trials from each fighter's move list and tracks trial progress from sim events.",
+   "tags": [
+    "game-content",
+    "combo-trials",
+    "training-mode"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/content/trials.js:trialsFor",
+   "summary": "Builds a list of combo trials (chains, cancels, supers, volt cancel) derived from a fighter's specials.",
+   "tags": [
+    "generator",
+    "combo-trials"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-fighter/src/game/content/trials.js:TrialTracker",
+   "summary": "Follows sim hit events to advance through a trial sequence and detect completion or drops.",
+   "tags": [
+    "event-handler",
+    "combo-trials"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/net/rollback.js",
+   "summary": "Rollback netcode implementation that predicts remote inputs, rewinds and resimulates on mispredictions, exchanges checksums, plus a lossy simulated transport pair for testing.",
+   "tags": [
+    "netcode",
+    "rollback",
+    "networking",
+    "determinism"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fighter/src/game/net/rollback.js:RollbackSession",
+   "summary": "Per-peer rollback session managing input buffers, state snapshots, prediction, resimulation, frame-advantage waiting and checksum comparison.",
+   "tags": [
+    "netcode",
+    "rollback",
+    "state-management"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/net/rollback.js:makeLossyPair",
+   "summary": "Creates two linked in-memory transports with configurable latency, jitter and packet loss for netcode testing.",
+   "tags": [
+    "networking",
+    "test-utility",
+    "simulation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/replay.js",
+   "summary": "Replay recording and playback: run-length encodes per-frame inputs, persists replays to localStorage, and provides a seekable player that resimulates the deterministic sim.",
+   "tags": [
+    "replay",
+    "serialization",
+    "persistence"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-fighter/src/game/replay.js:Recorder",
+   "summary": "Collects per-frame input pairs during a match and produces an RLE-compressed replay record.",
+   "tags": [
+    "replay",
+    "recording"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/replay.js:rle",
+   "summary": "Run-length encodes an array of input values.",
+   "tags": [
+    "compression",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/replay.js:unrle",
+   "summary": "Decodes a run-length encoded input array.",
+   "tags": [
+    "compression",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/replay.js:loadReplays",
+   "summary": "Loads saved replays from localStorage.",
+   "tags": [
+    "persistence",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/replay.js:saveReplay",
+   "summary": "Saves a replay to localStorage, keeping a bounded list.",
+   "tags": [
+    "persistence",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/replay.js:deleteReplay",
+   "summary": "Removes a saved replay from localStorage.",
+   "tags": [
+    "persistence",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:awesome-fighter/src/game/replay.js:ReplayPlayer",
+   "summary": "Replays a recorded match by resimulating inputs, with keyframe scanning for fast seeking and per-frame stepping.",
+   "tags": [
+    "replay",
+    "playback",
+    "simulation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/sim/constants.js",
+   "summary": "Shared simulation constants: frame rate, sub-pixel units, stage bounds, physics, round timing, meter costs, hitstop values and button bitmasks.",
+   "tags": [
+    "config",
+    "constants",
+    "simulation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/constants.js:px",
+   "summary": "Converts pixels to fixed-point sim sub-units.",
+   "tags": [
+    "utility",
+    "fixed-point"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/sim/input.js",
+   "summary": "Input buffer and motion detection for the sim: tracks button/direction history, pressed/held checks, and recognizes motion commands like quarter-circles, dragon punch and spinning piledriver.",
+   "tags": [
+    "input",
+    "motion-detection",
+    "simulation",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:dirOf",
+   "summary": "Converts input bits to a facing-relative numpad direction.",
+   "tags": [
+    "input",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:isDown",
+   "summary": "Checks whether a numpad direction is a down direction.",
+   "tags": [
+    "input",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:isUp",
+   "summary": "Checks whether a numpad direction is an up direction.",
+   "tags": [
+    "input",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:isBack",
+   "summary": "Checks whether a numpad direction points backward.",
+   "tags": [
+    "input",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:isFwd",
+   "summary": "Checks whether a numpad direction points forward.",
+   "tags": [
+    "input",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:held",
+   "summary": "Checks whether a button is currently held.",
+   "tags": [
+    "input",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:pressed",
+   "summary": "Checks whether a button was pressed within the buffer window.",
+   "tags": [
+    "input",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:curDir",
+   "summary": "Returns the current numpad direction from input state.",
+   "tags": [
+    "input",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:newInputState",
+   "summary": "Creates an empty per-fighter input history state.",
+   "tags": [
+    "input",
+    "factory"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:feedInput",
+   "summary": "Pushes a frame of raw input into the history buffer and records new button presses.",
+   "tags": [
+    "input",
+    "buffer"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:consume",
+   "summary": "Consumes a buffered button press so it is not reused.",
+   "tags": [
+    "input",
+    "buffer"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/input.js:seq",
+   "summary": "Matches a directional sequence against the input history within a frame window, backing motion detection.",
+   "tags": [
+    "motion-detection",
+    "input"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/sim/mechanics.js",
+   "summary": "Per-fighter unique mechanics layer: damage/speed/armor modifiers, rhythm and stance systems, move hooks, and stage objects such as lanterns, crows and the Pinch claw.",
+   "tags": [
+    "game-logic",
+    "mechanics",
+    "simulation",
+    "hooks"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:moveFor",
+   "summary": "Resolves a move definition for a fighter, accounting for stance variants.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:initMech",
+   "summary": "Initializes fighter-specific mechanic state at round start.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:dmgMul",
+   "summary": "Computes the damage multiplier from fighter mechanics.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:speedMul",
+   "summary": "Computes the movement/animation speed multiplier from fighter mechanics.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:extraArmor",
+   "summary": "Returns extra armor granted by mechanic state.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:beatPhase",
+   "summary": "Computes rhythm beat phase for drum-based mechanics.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:mechUpdate",
+   "summary": "Per-frame update of fighter-specific mechanic state such as rhythm, stance and meters.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:onHitMech",
+   "summary": "Applies mechanic side effects when a fighter lands a hit.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:canUseGroup",
+   "summary": "Checks whether a special move group is usable under current mechanic state.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:objsOf",
+   "summary": "Lists stage objects owned by a fighter.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:updateObjs",
+   "summary": "Per-frame update of stage objects owned by fighters.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:updatePinch",
+   "summary": "Updates the remote Pinch claw object movement and attack behavior.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:hitObject",
+   "summary": "Applies a hit to a stage object, destroying it and emitting an event.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:spawnInitialObjs",
+   "summary": "Spawns any objects a fighter starts the round with.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/mechanics.js:objBox",
+   "summary": "Returns the world-space hitbox for a stage object.",
+   "tags": [
+    "mechanics",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/sim/sim.js",
+   "summary": "Deterministic fixed-point fighting game simulation core: match creation, per-frame stepping, fighter state machine, special/super input parsing, attacks, throws, projectiles, hit resolution, pushboxes, KO and round flow, plus state cloning and checksums for rollback.",
+   "tags": [
+    "simulation",
+    "game-logic",
+    "state-machine",
+    "determinism"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Pure functional-style sim over plain objects with integer sub-pixel math so state can be cloned and checksummed for rollback netcode and replays."
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:createMatch",
+   "summary": "Creates a new match state with two fighters, round, timer and RNG seed.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:makeFighter",
+   "summary": "Builds a fighter runtime state from its definition.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:resetRound",
+   "summary": "Resets fighter positions, health and objects for a new round.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:step",
+   "summary": "Advances the match by one frame given both players' inputs, updating fighters, projectiles, hits, pushes and round state.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:updateFighter",
+   "summary": "Per-frame fighter state machine update covering stun, attacks, grabs, movement and actions.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:physicsOnly",
+   "summary": "Applies physics for non-actionable states.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:endStun",
+   "summary": "Ends hit/blockstun and returns the fighter to neutral.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:airPhysics",
+   "summary": "Handles airborne motion, gravity and landing.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:neutral",
+   "summary": "Handles neutral-state walking, jumping, crouching and dashing.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:dashSeq",
+   "summary": "Detects double-tap dash input sequences.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:tryActions",
+   "summary": "Attempts to start attacks, specials, supers, throws and volt actions from buffered input.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:superInput",
+   "summary": "Detects super-move motion inputs.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:specialInput",
+   "summary": "Detects special-move motion inputs and picks button strength variants.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:checkVoltInputs",
+   "summary": "Handles volt-meter actions such as Volt Cancel and Shatter.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:startMove",
+   "summary": "Starts a move, setting attack state and frame counters.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:updateAttack",
+   "summary": "Advances an active attack through startup, active and recovery frames, applying velocity and hooks.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:updateGrab",
+   "summary": "Advances a grab/throw sequence.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:techThrow",
+   "summary": "Resolves a throw tech.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:tryGrab",
+   "summary": "Attempts a throw against the opponent.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:updateCine",
+   "summary": "Advances cinematic super/finale sequences.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:updateProjectiles",
+   "summary": "Moves projectiles and resolves projectile collisions.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:resolveHits",
+   "summary": "Detects hitbox-hurtbox overlaps for both fighters and applies hits.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:applyHit",
+   "summary": "Applies a hit or block including damage scaling, stun, counter/punish, knockback, juggles and events.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:applyDamage",
+   "summary": "Subtracts health with scaling and redline rules.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:resolvePush",
+   "summary": "Separates overlapping fighters using pushboxes and stage bounds.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:updateFacing",
+   "summary": "Updates fighters' facing direction.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:checkKO",
+   "summary": "Detects KOs and starts KO sequences.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:endRound",
+   "summary": "Ends a round and updates win counts and match state.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:cloneState",
+   "summary": "Deep-clones the match state for snapshots and rollback.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:checksum",
+   "summary": "Computes a deterministic checksum of match state for desync detection.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:frameKind",
+   "summary": "Classifies a fighter's current frame (startup/active/recovery/stun) for frame meters.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/sim.js:isActionable",
+   "summary": "Checks whether a fighter can act.",
+   "tags": [
+    "simulation",
+    "game-logic"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/game/sim/world.js",
+   "summary": "Sim world helpers: event emission, hitbox/hurtbox/pushbox geometry, overlap tests, projectile spawning and deterministic RNG.",
+   "tags": [
+    "utility",
+    "geometry",
+    "simulation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:def",
+   "summary": "Returns a fighter's definition.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:emit",
+   "summary": "Appends an event to the match event list.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:isAir",
+   "summary": "Checks if a fighter is airborne.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:sign",
+   "summary": "Returns the facing sign.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:boxToWorld",
+   "summary": "Transforms a local box into world coordinates given facing.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:overlap",
+   "summary": "Tests two boxes for overlap.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:hurtboxes",
+   "summary": "Computes a fighter's hurtboxes for its current state.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:pushbox",
+   "summary": "Computes a fighter's pushbox.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:spawnProj",
+   "summary": "Spawns a projectile from a move definition.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:projBox",
+   "summary": "Returns a projectile's hitbox.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/game/sim/world.js:rand",
+   "summary": "Deterministic seeded RNG stored in match state.",
+   "tags": [
+    "utility",
+    "simulation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/render/FightRenderer.js",
+   "summary": "three.js fight renderer that builds fighter and projectile models, poses them from sim state each frame, and manages camera, stage, hit sparks and particle effects.",
+   "tags": [
+    "renderer",
+    "three-js",
+    "visual-effects",
+    "component"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fighter/src/render/FightRenderer.js:FightRenderer",
+   "summary": "Renders the match scene in three.js, projecting world positions, reacting to sim events with effects, and drawing optional hitbox overlays.",
+   "tags": [
+    "renderer",
+    "three-js"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/FightRenderer.js:hitboxesForOverlay",
+   "summary": "Collects hitbox and hurtbox rectangles for debug overlay drawing.",
+   "tags": [
+    "debug",
+    "renderer"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/render/Hud.js",
+   "summary": "Canvas 2D HUD drawing health and volt bars, timer, combo counters, callouts, frame meter, input display, hitbox overlays, netcode stats and captions.",
+   "tags": [
+    "ui",
+    "hud",
+    "canvas",
+    "training-mode"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fighter/src/render/Hud.js:Hud",
+   "summary": "Canvas HUD that tracks sim events and frame data to draw bars, combos, callouts, frame meter, inputs and debug info.",
+   "tags": [
+    "ui",
+    "hud",
+    "canvas"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fighter/src/render/models.js",
+   "summary": "Procedural low-poly toon character models built from capsules and joints, per-fighter props, a pose library, and projectile/object meshes.",
+   "tags": [
+    "three-js",
+    "procedural-modeling",
+    "animation",
+    "renderer"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/models.js:buildFighter",
+   "summary": "Builds a jointed toon-shaded fighter rig with colors and props from a fighter definition.",
+   "tags": [
+    "three-js",
+    "factory",
+    "modeling"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/models.js:addProps",
+   "summary": "Adds fighter-specific props (weapons, hats, accessories) to the rig.",
+   "tags": [
+    "three-js",
+    "modeling"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/models.js:applyPose",
+   "summary": "Applies a named pose's joint rotations to a fighter rig with blending.",
+   "tags": [
+    "animation",
+    "three-js"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/models.js:poseFor",
+   "summary": "Selects the pose for a fighter's current sim state and move phase.",
+   "tags": [
+    "animation",
+    "state-mapping"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/models.js:buildProjectile",
+   "summary": "Builds a mesh for a projectile type.",
+   "tags": [
+    "three-js",
+    "factory"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/models.js:buildObject",
+   "summary": "Builds a mesh for a stage object such as a lantern or crow.",
+   "tags": [
+    "three-js",
+    "factory"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fighter/src/render/toon.js",
+   "summary": "Toon-shading helpers for three.js: gradient maps, toon materials, outline meshes and additive glow materials.",
+   "tags": [
+    "three-js",
+    "materials",
+    "utility",
+    "shading"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/toon.js:gradientMap",
+   "summary": "Creates a stepped gradient texture for toon shading.",
+   "tags": [
+    "three-js",
+    "texture"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/toon.js:toon",
+   "summary": "Creates a cached toon material for a color.",
+   "tags": [
+    "three-js",
+    "material"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/toon.js:withOutline",
+   "summary": "Adds an inverted-hull outline to a mesh.",
+   "tags": [
+    "three-js",
+    "outline"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/toon.js:mesh",
+   "summary": "Creates an outlined toon mesh from geometry and color.",
+   "tags": [
+    "three-js",
+    "factory"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/toon.js:glow",
+   "summary": "Creates a glowing basic material.",
+   "tags": [
+    "three-js",
+    "material"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fighter/src/render/toon.js:additive",
+   "summary": "Creates an additive-blended transparent material.",
+   "tags": [
+    "three-js",
+    "material"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/src/ui/MoveLab.jsx",
+   "summary": "React dev tool for scrubbing a move frame by frame with a posed 3D model and boxes, editing frame data live and exporting JSON.",
+   "tags": [
+    "component",
+    "dev-tool",
+    "react",
+    "three-js"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/src/ui/MoveLab.jsx:MoveLab",
+   "summary": "React component rendering a three.js preview and controls to inspect and edit a fighter move's frame data and boxes.",
+   "tags": [
+    "component",
+    "react",
+    "dev-tool"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fighter/tests/content.test.js",
+   "summary": "Vitest suite validating fighter content: roster size, move integrity, story, trials, lessons, and that the combo fuzzer finds no touch-of-death combos.",
+   "tags": [
+    "test",
+    "content-validation",
+    "vitest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/tests/determinism.test.js",
+   "summary": "Vitest suite verifying the sim is deterministic: identical inputs produce identical checksums and cloned states resume identically.",
+   "tags": [
+    "test",
+    "determinism",
+    "vitest"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fighter/tests/determinism.test.js:inputs",
+   "summary": "Generates a deterministic pseudo-random input sequence for determinism tests.",
+   "tags": [
+    "test",
+    "fixture"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/tests/replay.test.js",
+   "summary": "Vitest suite checking RLE round-trips and that replay playback reproduces recorded match checksums.",
+   "tags": [
+    "test",
+    "replay",
+    "vitest"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fighter/tests/rollback.test.js",
+   "summary": "Vitest suite running the rollback sync test across fighter pairs over a lossy, laggy link and asserting no desyncs.",
+   "tags": [
+    "test",
+    "netcode",
+    "vitest"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "function:awesome-fighter/scripts/combo-fuzz.js:baseState",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:createMatch",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/scripts/combo-fuzz.js:baseState",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:step",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/scripts/combo-fuzz.js:evaluate",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:cloneState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/scripts/combo-fuzz.js:evaluate",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:step",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/scripts/combo-fuzz.js:evaluate",
+   "target": "function:awesome-fighter/src/game/ai/cpu.js:dirToBits",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/scripts/sync-test.js:runSyncTest",
+   "target": "function:awesome-fighter/src/game/net/rollback.js:makeLossyPair",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/scripts/sync-test.js:runSyncTest",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:createMatch",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/scripts/sync-test.js:runSyncTest",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:checksum",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/FightController.js:FightController",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:createMatch",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/FightController.js:FightController",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:cloneState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/FightController.js:FightController",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:step",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/FightController.js:FightController",
+   "target": "function:awesome-fighter/src/game/ai/cpu.js:scriptedDummy",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/FightController.js:FightController",
+   "target": "function:awesome-fighter/src/game/replay.js:saveReplay",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/ai/cpu.js:CPU",
+   "target": "function:awesome-fighter/src/game/sim/mechanics.js:moveFor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/ai/cpu.js:scriptedDummy",
+   "target": "function:awesome-fighter/src/game/sim/mechanics.js:moveFor",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/net/rollback.js:RollbackSession",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:createMatch",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/net/rollback.js:RollbackSession",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:cloneState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/net/rollback.js:RollbackSession",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:step",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/net/rollback.js:RollbackSession",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:checksum",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/replay.js:ReplayPlayer",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:createMatch",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/replay.js:ReplayPlayer",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:cloneState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fighter/src/game/replay.js:ReplayPlayer",
+   "target": "function:awesome-fighter/src/game/sim/sim.js:step",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:makeFighter",
+   "target": "function:awesome-fighter/src/game/sim/mechanics.js:initMech",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:makeFighter",
+   "target": "function:awesome-fighter/src/game/sim/input.js:newInputState",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:resetRound",
+   "target": "function:awesome-fighter/src/game/sim/mechanics.js:initMech",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:resetRound",
+   "target": "function:awesome-fighter/src/game/sim/mechanics.js:spawnInitialObjs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:step",
+   "target": "function:awesome-fighter/src/game/sim/input.js:feedInput",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:step",
+   "target": "function:awesome-fighter/src/game/sim/mechanics.js:updateObjs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:step",
+   "target": "function:awesome-fighter/src/game/sim/world.js:emit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:updateFighter",
+   "target": "function:awesome-fighter/src/game/sim/mechanics.js:mechUpdate",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:updateFighter",
+   "target": "function:awesome-fighter/src/game/sim/mechanics.js:speedMul",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:updateFighter",
+   "target": "function:awesome-fighter/src/game/sim/input.js:pressed",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:updateFighter",
+   "target": "function:awesome-fighter/src/game/sim/input.js:consume",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:neutral",
+   "target": "function:awesome-fighter/src/game/sim/input.js:curDir",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/sim.js:neutral",
+   "target": "function:awesome-fighter/src/game/sim/input.js:isUp",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/mechanics.js:mechUpdate",
+   "target": "function:awesome-fighter/src/game/sim/world.js:emit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/mechanics.js:onHitMech",
+   "target": "function:awesome-fighter/src/game/sim/world.js:emit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/mechanics.js:hitObject",
+   "target": "function:awesome-fighter/src/game/sim/world.js:emit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/mechanics.js:updatePinch",
+   "target": "function:awesome-fighter/src/game/sim/world.js:emit",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fighter/src/game/sim/mechanics.js:updatePinch",
+   "target": "function:awesome-fighter/src/game/sim/world.js:spawnProj",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/brannoch.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/brannoch.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/curator.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/curator.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/grimsby.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/grimsby.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/hollis.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/hollis.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/juno.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/juno.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/kit.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/kit.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/ozza.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/ozza.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/tali.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/tali.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/vesper.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:universalNormals",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/fighters/vesper.js",
+   "target": "function:awesome-fighter/src/game/content/moves.js:superMoves",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/roster.js",
+   "target": "file:awesome-fighter/tests/content.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/moves.js",
+   "target": "file:awesome-fighter/tests/content.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/trials.js",
+   "target": "file:awesome-fighter/tests/content.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/lessons.js",
+   "target": "file:awesome-fighter/tests/content.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/scripts/combo-fuzz.js",
+   "target": "file:awesome-fighter/tests/content.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/src/game/sim/sim.js",
+   "target": "file:awesome-fighter/tests/determinism.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/src/game/content/roster.js",
+   "target": "file:awesome-fighter/tests/determinism.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/src/game/replay.js",
+   "target": "file:awesome-fighter/tests/replay.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/src/game/sim/sim.js",
+   "target": "file:awesome-fighter/tests/replay.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/scripts/sync-test.js",
+   "target": "file:awesome-fighter/tests/rollback.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/src/game/net/rollback.js",
+   "target": "file:awesome-fighter/tests/rollback.test.js",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

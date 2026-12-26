@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T02:30:00Z",
+  "files": {
+    "awesome-fantasy-town-simulator/README.md": {
+      "overview": "The README for Sim Awesome, the procedurally generated fantasy town simulator and the most architecturally ambitious game in the repository. It explains how to run, build and test the project, how to play, and, most importantly for readers of the code, how `src/` is organised and why the simulation is deterministic and lives in a Web Worker. It is the natural starting point of the tour (Step 1) and sets up Steps 2 to 6.",
+      "sections": [
+        {
+          "title": "Pitch and design plan",
+          "lineRange": [1, 8],
+          "explanation": "Describes the game as \"a little SimCity, a little Civilization\": found a settlement for one of eight peoples on a generated realm and grow it into a capital. It notes the game implements an external plan doc (real-time with pause, stylised 3D diorama look). This framing explains why the code has both a town-level simulation and a realm-level layer.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Running and scripts",
+          "lineRange": [10, 31],
+          "explanation": "Lists the npm scripts, including `npm run sim -- <seed> <days>`, which runs a town headless with a scripted player. That headless mode is only possible because the simulation has no DOM dependency. The renderer section explains WebGPU-first rendering with an automatic WebGL2 fallback (also on device loss) and the `?renderer=` URL override, which you will see handled in `game.ts` and `render/engine.ts`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Gameplay loop and controls",
+          "lineRange": [33, 72],
+          "explanation": "Walks through the player-facing loop (build, grow, survive, magic, realm) and the three victory conditions, then a key-binding table. The key table maps directly onto the `onKey` handler in `src/game/game.ts` (Space, 1/2/3, B, R, X, M, H/G/C/F/L, F5, Esc). Saves use IndexedDB with a four-minute autosave, which matches the 240-second timer in `game.ts`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Debug helpers",
+          "lineRange": [74, 79],
+          "explanation": "Documents `window.game.debug(action, value)`, which is exposed by `main.tsx` and forwarded to the worker as a `debug` message. Actions like `autoplay`, `tod`, `season` and `raid` are implemented in the worker's message switch."
+        },
+        {
+          "title": "Architecture map",
+          "lineRange": [81, 104],
+          "explanation": "The most useful section for code readers: a folder-by-folder map (shared, content, worldgen, sim, protocol, render, game, ui, tests, tools). It states the core invariant: the sim runs at 10 ticks per second in a worker, never uses `Math.random`, and so a seed plus a command sequence always reproduces the same game. The UI thread only receives compact snapshots and interpolates movement.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Deviations and known gaps",
+          "lineRange": [106, 118],
+          "explanation": "Records pragmatic deviations from the plan: a single Vite package instead of a monorepo, plain typed arrays and objects instead of bitECS, and typed TypeScript content modules instead of Zod-validated JSON. These choices explain why content files like `content/buildings.ts` are imported directly by both sim and UI code. Known gaps (no audio, first-pass balance) round it off."
+        }
+      ]
+    },
+    "awesome-fighter/README.md": {
+      "overview": "The README for Thunderhold Throwdown, the browser 2D fighting game with rollback netcode. It summarises how to run it, the controls, the content and systems, and a code map of `src/`. In the tour it appears in Step 1 as one of the two architecturally ambitious projects, and it previews the deterministic fixed-point sim and rollback layers covered in Steps 7 to 10.",
+      "sections": [
+        {
+          "title": "Premise and Snap system",
+          "lineRange": [1, 7],
+          "explanation": "Introduces the game, its Vite + React + Three.js stack, and the signature Snap parry mechanic. It flags that the name still needs a trademark check, a reminder that this is an in-progress original project.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Scripts and test tooling",
+          "lineRange": [9, 24],
+          "explanation": "Beyond dev and build, the scripts include `synctest` (two rollback peers over a simulated lossy link for every matchup, failing on desync) and `fuzz` (a combo fuzzer hunting touch-of-death and infinite combos). These tools only make sense because the simulation is deterministic, which is the central theme of the fighter's architecture.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Controls and features",
+          "lineRange": [26, 47],
+          "explanation": "Gives the per-player key and gamepad bindings, numpad motion notation, and the Simple versus Classic control schemes. The feature list covers the roster, universal systems, modes, training tools and the online mode (GGPO-style rollback over WebRTC, with a tab-to-tab mode using fake lag and loss for testing)."
+        },
+        {
+          "title": "Code map",
+          "lineRange": [49, 65],
+          "explanation": "Maps folders to responsibilities: `src/game/sim/` is a deterministic fixed-point simulation with no floats and no `Math.random`, `src/game/net/` holds rollback and transports, and `FightController.js` runs a match in any mode. This separation between sim, net, render and UI is what the later tour steps walk through.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Gaps and plan documents",
+          "lineRange": [67, 85],
+          "explanation": "Lists known gaps (direct-connect only, procedural placeholder art and audio, first-pass balance) and links the seven plan documents in `docs/`, including `04-tech-and-netcode.md`, which Step 7 of the tour references."
+        }
+      ]
+    },
+    "awesome-shooter/README.md": {
+      "overview": "The README for Kilnbreaker, a fast first-person shooter built with Vite, React and three.js in plain JavaScript, with every asset generated in code. It covers running, controls, game content, and how the code is organised, including the level-builder DSL and custom collision. It appears in Step 1 as part of the repository overview and is the reference document for Steps 11 to 13.",
+      "sections": [
+        {
+          "title": "Premise and stack",
+          "lineRange": [1, 7],
+          "explanation": "Sets up the fiction (the Courier aboard the Kiln) and the design stance: no reloading, no regenerating health, no reason to hide. It notes that all models, textures, sounds and music are procedural, so the repository has no asset files.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Running and scripts",
+          "lineRange": [9, 23],
+          "explanation": "Besides dev, build and lint, the notable script is `npm run validate`, which statically checks levels (nothing buried in walls, door keys exist, actions reference real objects). The same checks run in the Vitest suite, which is how broken levels are caught before play.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Controls and content",
+          "lineRange": [25, 76],
+          "explanation": "Describes controls, the movement kit, the push-forward economy (Heat meter, Shred, Rend), the eight-weapon arsenal, enemies and bosses, augments, the five levels and options. This is player-facing, but it is a good index of which game systems you should expect to find in `src/game/`."
+        },
+        {
+          "title": "How it's built",
+          "lineRange": [78, 99],
+          "explanation": "The code map: `Game.js` is the loop and glue, `player.js` handles movement, `collision.js` is a custom AABB and ramp world, `navgrid.js` is a 1 m grid with a Dijkstra flow field, and `levels/builder.js` is the level DSL. It explains that the sim runs at a fixed 120 Hz while mouse look updates every frame, and that the plan's three-mesh-bvh and recast-navigation were dropped because box-built levels did not need them.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Plan docs and gaps",
+          "lineRange": [101, 109],
+          "explanation": "Points to the design plan in `docs/` and states that the README is the current truth where the build differs. Known gaps include automated-only balance tuning (with pointers to `enemies.js` `DEFS` and the `DIFF` table in `Game.js`) and no mid-level save."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/package.json": {
+      "overview": "The package manifest for the town simulator. It declares the module type, the npm scripts used to develop, type-check, test and run the simulation headless, and a deliberately small dependency set: React for the UI overlay and three.js for rendering. It belongs to Step 1 of the tour, which notes that each game in the repository builds and runs independently.",
+      "sections": [
+        {
+          "title": "Package identity",
+          "lineRange": [1, 6],
+          "explanation": "The package is named `sim-awesome`, marked private so it cannot be published by accident, and uses `\"type\": \"module\"` so all `.js`/`.ts` files are treated as ES modules.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Scripts",
+          "lineRange": [7, 14],
+          "explanation": "`build` runs `tsc --noEmit` before `vite build`, so type errors fail the build even though Vite itself does not type-check. `sim` uses `vite-node` to execute `tools/headless.ts` directly, which runs the deterministic simulation in Node without a browser; this works because the sim code has no DOM dependencies.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Dependencies",
+          "lineRange": [15, 31],
+          "explanation": "Runtime dependencies are only `react`, `react-dom` and `three`. Dev dependencies add TypeScript, Vite, Vitest (for the determinism and save/load tests), `vite-node` for the headless runner, and `playwright-core`, which the README mentions is used by screenshot scripts in `tools/`."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/main.tsx": {
+      "overview": "The entry point of the town simulator. In nine lines it mounts the React UI overlay into the `#ui` element, boots the game controller on the `#view` canvas, and exposes the controller on `window` for console debugging. It is the first file of Step 2, which explains how the client boots and hands the simulation off to a worker.",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [1, 4],
+          "explanation": "Imports React's `createRoot`, the top-level `App` component, and `game`, a singleton instance exported from `game/game.ts`. Because ES modules are evaluated once, every importer of `game` shares the same controller instance without prop drilling.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Mount UI and boot game",
+          "lineRange": [6, 9],
+          "explanation": "Two separate DOM elements are used: the canvas `#view` for 3D rendering and `#ui` for the React HUD layered on top. React renders first, then `game.boot(canvas)` asynchronously creates the renderer and worker client; `boot` is not awaited, so the UI can show loading state from the store while that happens. The final line attaches `game` to `window`, which is what makes `game.debug(...)` available in the console as the README describes.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/game/game.ts": {
+      "overview": "The main-thread game controller and the hub of the client. The `Game` class boots the rendering engine, owns the `GameClient` that talks to the simulation worker, reacts to worker messages by updating views and the UI store, drives the setup and save/load flow, and translates pointer and keyboard input into simulation commands. It is exported as a singleton (`game`), which is the pattern Step 2 of the tour highlights; note that it never runs simulation logic itself.",
+      "sections": [
+        {
+          "title": "Imports and random seeds",
+          "lineRange": [1, 25],
+          "explanation": "Imports the renderer views, worker client, store, save helpers, protocol types and content tables. `randomSeed()` builds a human-friendly seed like `ember-raven-417` from a word list. It deliberately uses `Math.random`, which is fine here because it only chooses a seed on the main thread; the simulation itself never calls `Math.random`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Controller state and boot",
+          "lineRange": [27, 70],
+          "explanation": "`Game` holds the engine, client, the town and realm views, and transient input state. `boot` awaits `Engine.create`, which may swap in a fresh canvas for the WebGL2 fallback, so the code re-reads `this.engine.canvas` before attaching listeners. It installs a device-lost handler (reload if nothing is at stake, otherwise show an error), creates the `GameClient`, subscribes to its messages, hooks the per-frame callback and pointer/keyboard listeners, then immediately forges a realm for the main menu backdrop.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Handling worker messages",
+          "lineRange": [72, 142],
+          "explanation": "`onMessage` is the single dispatcher for everything the worker sends. `realm` builds a pick-mode `RealmView` for choosing a start hex; `init` disposes old views and creates the `TownView` and game `RealmView`; `buildings`, `tiles` and `frame` forward snapshot data into the town view; `ui` pushes the aggregated `UIState` into the React store and syncs engine pause and speed; `log` appends chronicle entries and notifications with caps (400 and 40) so memory stays bounded. `disposeViews` releases GPU resources whenever views are replaced.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Setup, saves and debug",
+          "lineRange": [144, 225],
+          "explanation": "Implements the menu flow: `forge` derives a town name using the seeded `Rng` and posts a `forge` message; `startGame` guards against double starts with `pendingStart`; `loadState` posts a full `GameState` to the worker. `save` asks the worker to serialise via `client.save()` and then writes to IndexedDB, so the authoritative state always comes from the worker. `debug` simply forwards to the worker, matching the README's console helpers."
+        },
+        {
+          "title": "Commands and UI actions",
+          "lineRange": [227, 283],
+          "explanation": "`cmd` sends a `Command` and awaits the `CommandResult`, turning failure or success messages into toasts. Speed and pause are mostly plain `pause` messages, while speed changes also go through a `speed` command. `toggleMap` remembers the town camera before switching to the realm view and restores it on the way back, so toggling with M does not lose the player's place."
+        },
+        {
+          "title": "Client-side placement checks",
+          "lineRange": [285, 334],
+          "explanation": "`checkPlace` is explicitly a mirror of `Sim.canPlace`: it checks bounds, terrain, occupancy, roads and the building's `requires` rule (water, forest, rock, ley line and so on). It exists so the build ghost can turn red or green instantly on hover without a worker round trip. The worker still performs the authoritative check when the `build` command arrives, so the two implementations must be kept in sync. `canAfford` similarly checks costs against the latest `UIState`."
+        },
+        {
+          "title": "Pointer helpers and hover",
+          "lineRange": [336, 420],
+          "explanation": "`tileFromEvent` raycasts into the town to get a tile, and `linePath` produces an L-shaped tile path (longer axis first) for dragging roads. `onPointerMove` handles realm hovering (biome, river, owner and site tooltips) and, in the town, previews the active tool: build ghosts with a red/green overlay, road paths with tile and gold counts, demolition areas, and spell radii. Handlers are arrow-function properties so they keep `this` when passed to `addEventListener`."
+        },
+        {
+          "title": "Click and drag actions",
+          "lineRange": [422, 494],
+          "explanation": "`onPointerDown` records the press position and starts a drag for road and demolish tools. `onPointerUp` treats a movement over 5 pixels as a camera drag rather than a click, so panning never places buildings by accident. Depending on screen and tool it chooses a start hex, opens a realm site, issues `road`, `unroad`, `demolish`, `build` or `cast` commands, or falls back to inspecting a citizen or building. Right-click without dragging cancels the current tool."
+        },
+        {
+          "title": "Keyboard, frame loop, singleton",
+          "lineRange": [496, 536],
+          "explanation": "`onKey` ignores keystrokes aimed at text inputs and implements the README's key bindings; Escape peels back one layer at a time (tool, panel, inspector, map, then menu). `onFrame` accumulates time for the 240-second autosave and samples the FPS into the store roughly once per second via `Math.random() < dt`. The module exports `game = new Game()`, the single shared controller instance.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/game/client.ts": {
+      "overview": "The main-thread side of the worker protocol. `GameClient` spawns the simulation Web Worker, fans incoming messages out to subscribers, and wraps request/response style messages (commands and saves) in promises keyed by request id. It is the bridge Step 2 of the tour describes: the main thread never runs the sim, it only exchanges typed messages through this class.",
+      "sections": [
+        {
+          "title": "Imports and worker import",
+          "lineRange": [1, 7],
+          "explanation": "Types come from `protocol/messages`, `sim/commands` and `sim/types`, so every message is type-checked against one contract. `import SimWorker from '../sim/worker?worker'` uses Vite's `?worker` suffix, which bundles `worker.ts` as a separate worker script and returns a constructor for it.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Construction and dispatch",
+          "lineRange": [9, 25],
+          "explanation": "The client holds a set of handlers, an incrementing `reqId`, and two maps of pending promise resolvers. On each message it first resolves any matching `result` or `saved` request, then forwards the message to every handler, so `game.ts` still sees all traffic. Worker errors are converted into the same `{ type: 'error' }` message shape so handlers deal with a single error path.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Subscribe, post, request",
+          "lineRange": [27, 39],
+          "explanation": "`on` returns an unsubscribe function, a common pattern for event APIs. `post` is fire-and-forget. `command` and `save` allocate a request id, store the resolver, and post a message carrying that id; the worker echoes the id back in its reply. This turns the asynchronous, unordered postMessage channel into simple `await client.command(...)` calls. Note there is no timeout or rejection path: a request with no reply stays pending.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/protocol/messages.ts": {
+      "overview": "The only contract between the main thread and the simulation worker, as its header comment says. It defines the `ToWorker` and `FromWorker` discriminated unions, the stride constants for the packed agent and unit buffers, and the view types (`BuildingView`, `RivalView`, `InspectView`, `UIState` and others) that the worker builds for the UI. It is the first file of Step 3 of the tour.",
+      "sections": [
+        {
+          "title": "Type-only imports",
+          "lineRange": [1, 8],
+          "explanation": "Everything is imported with `import type`, so this module contributes no runtime code except the two constants. That keeps the protocol file safe to import from both the worker bundle and the main bundle.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Messages to the worker",
+          "lineRange": [10, 18],
+          "explanation": "`ToWorker` is a discriminated union on `type`: `forge` generates a realm, `start` founds a town, `load` restores a full `GameState`, `cmd` carries a player `Command` with a `reqId`, plus `pause`, `inspect`, `save` and `debug`. TypeScript narrows each case in the worker's `switch (m.type)`, so a misspelled field is a compile error.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Snapshot stride constants",
+          "lineRange": [20, 23],
+          "explanation": "`AGENT_STRIDE` and `UNIT_STRIDE` are both 9 floats per entity, and the doc comments list the field order (id, x, y, prevX, prevY, then kind or type, and so on). Both `snapshot.ts` (writer) and the renderer (reader) index into flat `Float32Array`s using these constants, so they are the shared definition of the binary layout.",
+          "tourOrder": 3
+        },
+        {
+          "title": "View types for the UI",
+          "lineRange": [25, 66],
+          "explanation": "These interfaces describe read-only projections of sim state: buildings, rivals, heroes and parties, the inspector panel, and `UIState`, a large flat object with everything the HUD shows. Sending views instead of raw `GameState` keeps the UI decoupled from internal sim structures and lets the worker precompute derived values like happiness, tier name or food days.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Messages from the worker",
+          "lineRange": [68, 81],
+          "explanation": "`FromWorker` covers progress (`stage`), world setup (`realm`, `init`), per-tick `frame` data with the packed `Float32Array` buffers and fx events, change-driven `buildings`, `tiles` and `realmUpdate` messages using compact typed arrays, throttled `ui` state, `log` entries, and replies (`result`, `saved`) carrying the `reqId`. Splitting traffic by how often it changes lets the worker send only what is dirty.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/sim/worker.ts": {
+      "overview": "The Web Worker host for the simulation. It owns the single `Sim` instance, runs a fixed-step accumulator loop at `TICKS_PER_SECOND` times the game speed, posts packed frame snapshots, and flushes change-driven updates (buildings, tiles, realm, UI, logs). It also handles every `ToWorker` message, including the debug actions. This is the core of Step 3: separating sim from rendering keeps the UI responsive and the sim frame-rate independent.",
+      "sections": [
+        {
+          "title": "Imports and worker state",
+          "lineRange": [1, 24],
+          "explanation": "The triple-slash `webworker` reference gives worker globals their types. Module-level variables hold the sim, a pre-forged realm and its seed, pause and inspect state, the tick accumulator, and throttling timestamps. `post` wraps `postMessage` with an optional transfer list, which is how typed-array buffers are moved rather than copied.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Init and change flushing",
+          "lineRange": [26, 65],
+          "explanation": "`sendInit` posts the town, realm and chronicle once, marks everything dirty and forces a flush. `flush` only sends what changed, using the sim's dirty flags: building views, tile arrays (whose buffers are transferred; heights only when `heightsDirty`), realm updates throttled to once per second, UI state throttled to every 250 ms, and any new chronicle, notification or report entries, which are then cleared. The `force` flag bypasses throttles after commands so feedback feels immediate.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Frame snapshot",
+          "lineRange": [67, 76],
+          "explanation": "`frame` packs citizens and units with `agentBuffer` and `unitBuffer` from `snapshot.ts`, then posts them with their `ArrayBuffer`s in the transfer list, so ownership moves to the main thread with no copy. It also sends `tickMs`, the real duration of one tick at the current speed, which the renderer uses to interpolate between previous and current positions.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Fixed-step loop",
+          "lineRange": [78, 97],
+          "explanation": "A classic accumulator loop driven by `setInterval(loop, 16)`. Elapsed real time (capped at 250 ms) is converted into fractional ticks and whole ticks are run, so the simulation advances at a fixed rate regardless of how often the interval fires. Two safety valves prevent a spiral of death: at most 40 ticks per call and a 30 ms time budget, after which the backlog is clamped to 2. When paused or the game has ended it only flushes.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Lifecycle messages",
+          "lineRange": [99, 140],
+          "explanation": "The `onmessage` switch handles `forge` (generate a realm and report stages), `start` (reuse the forged realm only if the seed matches, then `Sim.newGame`), `load` (construct a `Sim` from saved state), `cmd` (apply via `sim.command`, reply with the `reqId`, force a flush), `pause`, `inspect` and `save` (reply with `sim.serialize()`). The whole switch is wrapped in try/catch so exceptions become `error` messages instead of silently killing the worker.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Debug actions",
+          "lineRange": [141, 173],
+          "explanation": "Implements the console debug helpers. `autoplay` runs a scripted player for N days, ticking a full day at a time and auto-picking the first choice of every pending event; other actions jump the time of day or season, set weather, grant resources, complete research, or trigger a raid, dragon attack or fire. Afterwards everything is marked dirty and a flush plus frame are sent so the client catches up at once."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/sim/snapshot.ts": {
+      "overview": "Builds the read-only views the main thread needs from the live `Sim`: packed `Float32Array` buffers of visible citizens and units, a list of building views, the aggregated `UIState`, and inspector details. It is the producer side of the protocol defined in `messages.ts` and is called from `worker.ts`, which is why Step 3 groups the three files together.",
+      "sections": [
+        {
+          "title": "Imports and previous positions",
+          "lineRange": [1, 16],
+          "explanation": "Pulls in sim types, content tables, the stride constants and view types from the protocol, and a few helpers from economy, politics and realmsim. `UNIT_TYPES` fixes an ordering of unit type ids so a unit type can be sent as a number. The two module-level maps remember each entity's last sent position so the next buffer can include both previous and current coordinates for interpolation.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Agent buffer packing",
+          "lineRange": [18, 60],
+          "explanation": "Only walking or idle citizens are normally visible; working citizens become visible when building a construction site or tending a farm by day, and are placed in a ring around the building using a per-id angle so the crowd looks natural. Each visible citizen writes `AGENT_STRIDE` floats: id, position, previous position (snapped to the current one if it jumped more than 3 tiles, avoiding a slide across the map), kind, people index, animation and variant. The buffer is allocated one stride larger than needed and the `prev` map is pruned when it grows too large.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Unit buffer and building views",
+          "lineRange": [62, 88],
+          "explanation": "`unitBuffer` does the same for combat units: id, current and previous positions, type index, health fraction, an attacking flag derived from cooldown, and side. Its history map is simply cleared past 400 entries. `buildingViews` maps each building to a plain `BuildingView`, adding `maxHp` from the content table.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Aggregated UI state",
+          "lineRange": [90, 125],
+          "explanation": "`uiState` computes everything the HUD needs in one pass: free housing, employed and jobless adults, rival views with opinion modifiers, active parties with resolved hero details, floored resources and stock, faction and law state, spell cooldowns relative to today, filtered quests and modifiers, an estimated `foodDays`, and unit counts. Doing this aggregation in the worker means React components just render values rather than recomputing them."
+        },
+        {
+          "title": "Inspector views",
+          "lineRange": [127, 200],
+          "explanation": "`inspectView` builds the selected entity's panel. For buildings it shows construction and condition bars, workers, production rate (scaled by staffing and `productionMultiplier`), inputs, stall reasons, and for houses the family name, capacity, taxes and what is missing for the next upgrade. For citizens it lists people, age, current activity, job, home, spouse and health, plus happiness, skill and hunger bars and the eight strongest relationships labelled spouse, child, friend, rival and so on. The file ends by exporting a small `TIME` constant bundle."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/sim/sim.ts": {
+      "overview": "The heart of the town simulator. The `Sim` class wraps a plain `GameState` and provides the deterministic fixed-step `tick`, the daily and seasonal cycles that call into subsystems (citizens, economy, combat, magic, politics, heroes, realm, events), win and loss checks, and many shared helpers for stock, placement, buildings and citizens. It is also responsible for creating new games and serialising state, which is what Step 4 of the tour calls the deterministic core.",
+      "sections": [
+        {
+          "title": "Imports, save version, traits",
+          "lineRange": [1, 34],
+          "explanation": "The header states the contract: deterministic, fixed-step, no DOM, runnable in a worker or headless in tests. Imports show the subsystem split, with each system in its own module exposing tick or daily functions that take the `Sim`. `SAVE_VERSION` is stamped into saves, and `NewGameOptions` describes what the setup screen sends.",
+          "tourOrder": 4
+        },
+        {
+          "title": "State and constructor",
+          "lineRange": [36, 61],
+          "explanation": "`Sim` keeps the serialisable `GameState` in `s` and derives everything else from it: the RNG is restored with `Rng.fromState(state.rngState)`, the pathfinder is rebuilt from the town map, and id-to-object maps (`bmap`, `cmap`) are rebuilt for fast lookup. Dirty flags and the new-chronicle and notification buffers are transient and exist only to feed the worker's `flush`. Because the constructor reconstructs all derived state, loading a save is just `new Sim(state)`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "New game creation",
+          "lineRange": [63, 125],
+          "explanation": "`newGame` generates or reuses the realm, picks the home hex, generates the town map, and seeds a fresh `Rng` from the seed string. It builds the initial `GameState` with starting stock, gold, laws and faction approval, registers the player site, reveals nearby hexes, searches outward in rings for a valid town hall spot, lays a starter road cross, spawns four families, places pre-built starter houses, and writes the founding chronicle. Every random choice goes through the seeded RNG, so the same seed produces the same starting town.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Time and the tick loop",
+          "lineRange": [127, 190],
+          "explanation": "Time of day, season and year are derived from `tick` and `day` via getters rather than stored separately, so they can never drift out of sync. `tick` advances one step and, when a day boundary is crossed, runs `daily`, then the per-tick systems in a fixed order. `daily` runs the daily systems in a fixed order, expires modifiers, records stats every two days (capped at 400), and calls `checkEnd`, which sets defeat or one of the victory conditions. The fixed call order matters: changing it would change outcomes for a given seed.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Shared helpers",
+          "lineRange": [192, 290],
+          "explanation": "Small utilities used by every subsystem: `id` hands out monotonically increasing ids from state; `chronicle` and `notify` record history (with caps and a same-day duplicate check for notifications); `emit` queues visual fx; modifier helpers query and set timed effects; stock helpers `addStock`, `take`, `canAfford` and `pay` handle costs including gold; `revealAround` marks hexes explored using offset-row hex math. Keeping all mutations on the `Sim` makes subsystems simple functions of `(sim)`."
+        },
+        {
+          "title": "Town map and buildings",
+          "lineRange": [292, 442],
+          "explanation": "`setRoad` validates tiles and clears trees. `canPlace` is the authoritative placement check (mirrored client-side in `game.ts`), covering terrain, occupancy, uniqueness and resource adjacency rules. `addBuilding` stamps tiles, converts nearby grass to farmland for farms, rebuilds the pathfinder and sets dirty flags; `removeBuilding` reverses this and unassigns workers, residents and walkers. `door` picks the best adjacent walkable tile, preferring roads and avoiding corners, and `nearestBuilding` and `coveredBy` support service-radius logic."
+        },
+        {
+          "title": "Citizens and families",
+          "lineRange": [444, 558],
+          "explanation": "`newCitizen` creates a citizen with a seeded name, two or three unique traits and starting stats. `spawnFamily` creates partners with mutual high opinion and children linked to both parents. `family` and `moveFamilyInto` keep households together when moving house, `killCitizen` cleans up references and records grief in partners' and children's memories, and `pickImmigrantPeople` uses weighted random selection influenced by nearby peoples, diplomatic stances and border law. `opinionOf` sums a rival's opinion modifiers."
+        },
+        {
+          "title": "Commands and serialisation",
+          "lineRange": [560, 583],
+          "explanation": "`command`, `chooseEvent` and `cast` delegate to the commands, events and magic modules, so the `Sim` class stays a hub rather than a monolith. `serialize` writes the RNG's internal state back into `rngState` before returning the state object; this is the key step that lets a loaded save continue with exactly the same random sequence, which the determinism tests verify. `takeFx` hands accumulated fx to the worker and resets the buffer.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/sim/types.ts": {
+      "overview": "The core simulation state types and time constants, and the most depended-upon file in the town simulator. Everything here is plain data (numbers, strings, arrays, records), so `GameState` serialises directly to a save file and can be passed to and from the worker. Step 4 of the tour pairs it with `sim.ts` as the foundation of the deterministic core.",
+      "sections": [
+        {
+          "title": "Time and size constants",
+          "lineRange": [1, 11],
+          "explanation": "`TICKS_PER_SECOND = 10` drives the worker loop, and `TICKS_PER_DAY = 240` means a day lasts 24 seconds at 1x speed. Seasons are 8 days and a year is 32 days; the town map is 128 by 128 tiles. Centralising these constants keeps the worker, sim, snapshot and UI agreeing on time.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Realm types",
+          "lineRange": [13, 90],
+          "explanation": "Describes the world map: `RealmHex` holds elevation, biome, climate, river flow, ley strength, resources, people, exploration and owner (with -1, 0 and positive ids as sentinel conventions). `Site` is a loosely typed union of cities, ruins, lairs, the player and nexuses using optional fields. `Rival` captures a rival nation's stats, `Stance` and decaying `OpinionMod`s, and `Realm` bundles hexes, sites, rivals, history, start candidates and ley lines.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Town map and buildings",
+          "lineRange": [92, 129],
+          "explanation": "`Terrain` and `Deposit` are numeric enums so they fit in flat per-tile arrays. `TownMap` stores the town as parallel arrays indexed by `y * size + x` (height, terrain, trees, deposit, ley, road, building id), which is cache-friendly and easy to copy into typed arrays for the renderer. `Building` tracks construction progress, workers, residents, production, fire, hit points and a `stalled` reason string.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Citizens, heroes and parties",
+          "lineRange": [131, 211],
+          "explanation": "`CState` enumerates what a citizen is doing, and its order matches the `states` label array in `snapshot.ts`. `Citizen` is a rich record: identity, home and job as building ids, path-following state, needs, traits, a relationship map keyed by citizen id, family links, and memories. Entities reference each other by numeric id rather than object pointers, which keeps the state serialisable. `Hero`, `Party` and `Quest` model the adventuring layer."
+        },
+        {
+          "title": "Units, events and records",
+          "lineRange": [213, 281],
+          "explanation": "`Unit` represents combat units with an encoded `target` (positive for units, negative for buildings, 0 for none) and optional raider and militia fields. `PendingEvent` and `EventChoice` drive decision cards, while `ChronicleEntry`, `Notification`, `Modifier` and `FxEvent` are the log, alerts, timed effects and visual effects."
+        },
+        {
+          "title": "GameState",
+          "lineRange": [283, 336],
+          "explanation": "The full save-file shape: version, seed and tick, the realm and town, all entity arrays, resources, research, laws and factions, modifiers, events, chronicle, `nextId`, and `rngState`. Storing `nextId` and `rngState` in state is what makes a loaded game continue identically, since both id allocation and random numbers resume where they left off. Victory and defeat are strings where empty means not yet decided.",
+          "tourOrder": 4
+        }
+      ]
+    }
+  }
+}

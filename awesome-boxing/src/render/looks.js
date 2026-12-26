@@ -1,0 +1,5 @@
+// Visual identity for each corner.
+export const LOOKS = {
+  drazen: { first: 'Marko', last: 'Drazen', nick: 'The Foundry', from: 'Split', record: '27-2 (21 KO)', age: 31, reach: 188, stance: 'Orthodox', weight: 91.4, tone: 0.66, sss: 0.85, beard: 0.9, hair: 0x4a3524, guard: 0xe9e4da, iris: [0.34, 0.42, 0.48], glove: 0x8e1016, gloveTrim: 0x74090f, gloveText: 0xe8d9b0, tape: 0xe6e0d2, brand: 'BRASSWELL', boot: 0x14161b, bootSole: 0xd8d4ca, bootTrim: 0x9b1218, lace: 0xf0ece2, trunks: 0x9c1219, trunksTrim: 0xe8dfc8, color: '#b3202a' },
+  vale: { first: 'Desmond', last: 'Vale', nick: 'Midnight', from: 'Bristol', record: '24-0 (17 KO)', age: 28, reach: 196, stance: 'Orthodox', weight: 90.8, tone: 1.35, sss: 0.6, beard: 0.35, hair: 0x0c0908, guard: 0x1d2f66, iris: [0.62, 0.8, 0.8], glove: 0x121a33, gloveTrim: 0xb99343, gloveText: 0xd8b768, tape: 0xdcd8ce, brand: 'BRASSWELL', boot: 0xe9e6df, bootSole: 0x20232b, bootTrim: 0xb99343, lace: 0x11141c, trunks: 0x101a3c, trunksTrim: 0xb99343, color: '#2b55c4' },
+}

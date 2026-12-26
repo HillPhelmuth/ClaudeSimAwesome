@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "id": "file:awesome-shooter/tests/levels.test.js",
+      "type": "file",
+      "name": "levels.test.js",
+      "filePath": "awesome-shooter/tests/levels.test.js",
+      "summary": "Vitest suite verifying the five campaign levels are ordered, pass static validation, include bosses/arenas and secrets, and have consistent start loadouts.",
+      "tags": [
+        "test",
+        "level-data",
+        "validation",
+        "vitest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/tests/movement.test.js",
+      "type": "file",
+      "name": "movement.test.js",
+      "filePath": "awesome-shooter/tests/movement.test.js",
+      "summary": "Vitest suite for player movement: run speed, jump heights including double jump, dash distance and low-gravity falling.",
+      "tags": [
+        "test",
+        "movement",
+        "physics",
+        "vitest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-shooter/tests/nav.test.js",
+      "type": "file",
+      "name": "nav.test.js",
+      "filePath": "awesome-shooter/tests/nav.test.js",
+      "summary": "Vitest suite for the enemy navigation grid: routing around walls, ledge jump links and excluding banned lava cells.",
+      "tags": [
+        "test",
+        "navigation",
+        "ai",
+        "vitest"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

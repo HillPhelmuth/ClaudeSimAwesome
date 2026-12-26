@@ -1,0 +1,14 @@
+// Honest frame cost at fixed spots, GPU kept busy. Run alone: anything else on the GPU skews it. `node tools/shot.mjs tools/perf.mjs`
+export default async ({ page, ready, wait }) => {
+  await ready(); await wait(500)
+  const at = process.env.PLACE ?? 'laguna', S = at === 'bigsur' ? [['start, dry', { rivals: 3 }, 0, 'chase'], ['Bixby, dry', { rivals: 3 }, 0, 'chase', 1440], ['Bixby, cockpit', { rivals: 3 }, 0, 'cockpit', 1440], ['coast, storm', { rivals: 3, weather: 'storm' }, 0, 'chase', 5000], ['coast, night', { rivals: 3, hour: 22 }, 0, 'chase', 5000], ['woods, sunset', { rivals: 0, hour: 17.4 }, 0, 'chase', 6800]] : [['alone, dry', { rivals: 0 }, 6, 'chase'], ['grid, dry', { rivals: 7 }, 0, 'chase'], ['pack, dry', { rivals: 7 }, 9, 'chase'], ['pack, cockpit', { rivals: 7 }, 9, 'cockpit'], ['pack, storm', { rivals: 7, weather: 'storm' }, 9, 'chase'], ['pack, night storm', { rivals: 7, weather: 'storm', hour: 22 }, 9, 'chase'], ['Corkscrew, sunset', { rivals: 0, hour: 17.4 }, 52, 'chase']]
+  if (at !== 'laguna') { await page.evaluate((id) => { game.setEvent({ track: id }) }, at); await page.waitForFunction((id) => !game.busy && game.track.id === id, at, { timeout: 60000 }); await wait(500) }
+  const out = []
+  for (const [name, cfg, t, view, from = 0] of S) out.push(await page.evaluate(async ([name, cfg, t, view, from]) => {
+    const g = window.game, e = g.e; g.hold = true; e.fixedScale = true; g.go({ auto: true, mode: 'race', laps: 2, weather: 'clear', hour: 16.5, seed: 5, ...cfg }); g.advance(0.01); if (from) g.race.cars.forEach((c, i) => c.place(from - i * 9, -1.8 + (i % 2) * 3.4, 0, 0)); const n = Math.round((t + 4) * 240); for (let i = 0; i < n; i++) g.race.step({ steer: 0, throttle: 0, brake: 0, hand: 0 }); g.paintAll(); g.rig.set(view); for (let i = 0; i < 12; i++) g.view(1 / 60)
+    const run = (k) => { const gl = e.r.getContext(), px = new Uint8Array(4), sync = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); for (let i = 0; i < 10; i++) g.view(1 / 60); sync(); const a = performance.now(); for (let i = 0; i < k; i++) { for (let j = 0; j < 4; j++) g.race.step({ steer: 0, throttle: 0, brake: 0, hand: 0 }); g.view(1 / 60) } sync(); return (performance.now() - a) / k }
+    const r = [run(25), run(25), run(25)].sort((a, b) => a - b), I = e.r.info.render; const c0 = performance.now(); for (let i = 0; i < 240; i++) g.race.step({ steer: 0, throttle: 0, brake: 0, hand: 0 }); const sim = (performance.now() - c0) / 60
+    return `${name.padEnd(20)} ${r[1].toFixed(1)} ms (cpu ${e.cpu.toFixed(1)}, sim ${sim.toFixed(1)})  ${(I.triangles / 1e6).toFixed(2)} M tris, ${I.calls} calls`
+  }, [name, cfg, t, view, from]))
+  console.log(out.join('\n')); console.log(await page.evaluate(() => `${game.e.post.w}x${game.e.post.h} ${game.o.quality} ${game.e.gpu}`))
+}

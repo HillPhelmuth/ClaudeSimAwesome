@@ -1,0 +1,1159 @@
+{
+  "scriptCompleted": true,
+  "contentDigest": "eabc987cfc817c9ebe73ec57270d399e8b900a67d44cd0daf65cb9e53315bf88",
+  "excludePatterns": [
+    "*.tgz"
+  ],
+  "excludeAnalysisData": true,
+  "files": [
+    {
+      "path": "awesome-fantasy-town-simulator/README.md",
+      "language": "markdown",
+      "sizeLines": 118,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/index.html",
+      "language": "html",
+      "sizeLines": 19,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/package.json",
+      "language": "json",
+      "sizeLines": 32,
+      "fileCategory": "config"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/content/buildings.ts",
+      "language": "typescript",
+      "sizeLines": 102,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/content/goods.ts",
+      "language": "typescript",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/content/magic.ts",
+      "language": "typescript",
+      "sizeLines": 91,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+      "language": "typescript",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/content/politics.ts",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/content/units.ts",
+      "language": "typescript",
+      "sizeLines": 71,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/game/client.ts",
+      "language": "typescript",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/game/game.ts",
+      "language": "typescript",
+      "sizeLines": 536,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/game/saves.ts",
+      "language": "typescript",
+      "sizeLines": 89,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/game/store.ts",
+      "language": "typescript",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/main.tsx",
+      "language": "typescript",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+      "language": "typescript",
+      "sizeLines": 81,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/camera.ts",
+      "language": "typescript",
+      "sizeLines": 150,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/engine.ts",
+      "language": "typescript",
+      "sizeLines": 254,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/env.ts",
+      "language": "typescript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/fx.ts",
+      "language": "typescript",
+      "sizeLines": 435,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/geo.ts",
+      "language": "typescript",
+      "sizeLines": 110,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/instances.ts",
+      "language": "typescript",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/materials.ts",
+      "language": "typescript",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/models.ts",
+      "language": "typescript",
+      "sizeLines": 589,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/palette.ts",
+      "language": "typescript",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+      "language": "typescript",
+      "sizeLines": 388,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/sky.ts",
+      "language": "typescript",
+      "sizeLines": 174,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/terrain.ts",
+      "language": "typescript",
+      "sizeLines": 367,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+      "language": "typescript",
+      "sizeLines": 553,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/shared/hex.ts",
+      "language": "typescript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/shared/names.ts",
+      "language": "typescript",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/shared/noise.ts",
+      "language": "typescript",
+      "sizeLines": 97,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/shared/rng.ts",
+      "language": "typescript",
+      "sizeLines": 110,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+      "language": "typescript",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+      "language": "typescript",
+      "sizeLines": 455,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/combat.ts",
+      "language": "typescript",
+      "sizeLines": 342,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/commands.ts",
+      "language": "typescript",
+      "sizeLines": 151,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/economy.ts",
+      "language": "typescript",
+      "sizeLines": 479,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/events.ts",
+      "language": "typescript",
+      "sizeLines": 653,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/heroes.ts",
+      "language": "typescript",
+      "sizeLines": 268,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/magic.ts",
+      "language": "typescript",
+      "sizeLines": 176,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/pathfind.ts",
+      "language": "typescript",
+      "sizeLines": 159,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/politics.ts",
+      "language": "typescript",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+      "language": "typescript",
+      "sizeLines": 238,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+      "language": "typescript",
+      "sizeLines": 583,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+      "language": "typescript",
+      "sizeLines": 199,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+      "language": "typescript",
+      "sizeLines": 336,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/sim/worker.ts",
+      "language": "typescript",
+      "sizeLines": 173,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/ui/App.tsx",
+      "language": "typescript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+      "language": "typescript",
+      "sizeLines": 271,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+      "language": "typescript",
+      "sizeLines": 203,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+      "language": "typescript",
+      "sizeLines": 297,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/ui/styles.css",
+      "language": "css",
+      "sizeLines": 215,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+      "language": "typescript",
+      "sizeLines": 410,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/src/worldgen/town.ts",
+      "language": "typescript",
+      "sizeLines": 241,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/tests/determinism.test.ts",
+      "language": "typescript",
+      "sizeLines": 73,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/tools/biomes.ts",
+      "language": "typescript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/tools/gputest.mjs",
+      "language": "javascript",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/tools/headless.ts",
+      "language": "typescript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/tools/scene.mjs",
+      "language": "javascript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/tools/shot.mjs",
+      "language": "javascript",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/tsconfig.json",
+      "language": "json",
+      "sizeLines": 19,
+      "fileCategory": "config"
+    },
+    {
+      "path": "awesome-fantasy-town-simulator/vite.config.ts",
+      "language": "typescript",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/README.md",
+      "language": "markdown",
+      "sizeLines": 85,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-fighter/docs/01-vision-and-pillars.md",
+      "language": "markdown",
+      "sizeLines": 46,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-fighter/docs/02-core-combat.md",
+      "language": "markdown",
+      "sizeLines": 113,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-fighter/docs/03-roster.md",
+      "language": "markdown",
+      "sizeLines": 136,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-fighter/docs/04-tech-and-netcode.md",
+      "language": "markdown",
+      "sizeLines": 89,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-fighter/docs/05-training-and-learning.md",
+      "language": "markdown",
+      "sizeLines": 69,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-fighter/docs/06-presentation-and-modes.md",
+      "language": "markdown",
+      "sizeLines": 86,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-fighter/docs/07-roadmap.md",
+      "language": "markdown",
+      "sizeLines": 96,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-fighter/eslint.config.js",
+      "language": "javascript",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/index.html",
+      "language": "html",
+      "sizeLines": 13,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-fighter/package.json",
+      "language": "json",
+      "sizeLines": 32,
+      "fileCategory": "config"
+    },
+    {
+      "path": "awesome-fighter/scripts/combo-fuzz.js",
+      "language": "javascript",
+      "sizeLines": 135,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/scripts/sync-test.js",
+      "language": "javascript",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/App.css",
+      "language": "css",
+      "sizeLines": 184,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-fighter/src/App.jsx",
+      "language": "javascript",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/audio/audio.js",
+      "language": "javascript",
+      "sizeLines": 382,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/FightController.js",
+      "language": "javascript",
+      "sizeLines": 342,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/ai/cpu.js",
+      "language": "javascript",
+      "sizeLines": 293,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/fighters/brannoch.js",
+      "language": "javascript",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/fighters/curator.js",
+      "language": "javascript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/fighters/grimsby.js",
+      "language": "javascript",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/fighters/hollis.js",
+      "language": "javascript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/fighters/juno.js",
+      "language": "javascript",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/fighters/kit.js",
+      "language": "javascript",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/fighters/ozza.js",
+      "language": "javascript",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/fighters/tali.js",
+      "language": "javascript",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/fighters/vesper.js",
+      "language": "javascript",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/lessons.js",
+      "language": "javascript",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/moves.js",
+      "language": "javascript",
+      "sizeLines": 104,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/roster.js",
+      "language": "javascript",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/story.js",
+      "language": "javascript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/content/trials.js",
+      "language": "javascript",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/input/devices.js",
+      "language": "javascript",
+      "sizeLines": 115,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/net/rollback.js",
+      "language": "javascript",
+      "sizeLines": 214,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/net/transport.js",
+      "language": "javascript",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/replay.js",
+      "language": "javascript",
+      "sizeLines": 102,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/sim/constants.js",
+      "language": "javascript",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/sim/input.js",
+      "language": "javascript",
+      "sizeLines": 90,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/sim/mechanics.js",
+      "language": "javascript",
+      "sizeLines": 259,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/sim/sim.js",
+      "language": "javascript",
+      "sizeLines": 1258,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/game/sim/world.js",
+      "language": "javascript",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/index.css",
+      "language": "css",
+      "sizeLines": 189,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-fighter/src/main.jsx",
+      "language": "javascript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/render/FightRenderer.js",
+      "language": "javascript",
+      "sizeLines": 413,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/render/Hud.js",
+      "language": "javascript",
+      "sizeLines": 473,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/render/models.js",
+      "language": "javascript",
+      "sizeLines": 599,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/render/stages.js",
+      "language": "javascript",
+      "sizeLines": 360,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/render/toon.js",
+      "language": "javascript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/App.jsx",
+      "language": "javascript",
+      "sizeLines": 255,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/Arcade.jsx",
+      "language": "javascript",
+      "sizeLines": 162,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/CharSelect.jsx",
+      "language": "javascript",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/Couch.jsx",
+      "language": "javascript",
+      "sizeLines": 225,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/FightScreen.jsx",
+      "language": "javascript",
+      "sizeLines": 350,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/FighterPreview.jsx",
+      "language": "javascript",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/MoveLab.jsx",
+      "language": "javascript",
+      "sizeLines": 123,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/Online.jsx",
+      "language": "javascript",
+      "sizeLines": 184,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/Options.jsx",
+      "language": "javascript",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/src/ui/profile.js",
+      "language": "javascript",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/tests/content.test.js",
+      "language": "javascript",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/tests/determinism.test.js",
+      "language": "javascript",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/tests/replay.test.js",
+      "language": "javascript",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/tests/rollback.test.js",
+      "language": "javascript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-fighter/vite.config.js",
+      "language": "javascript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-rts/README.md",
+      "language": "markdown",
+      "sizeLines": 16,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-rts/eslint.config.js",
+      "language": "javascript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-rts/index.html",
+      "language": "html",
+      "sizeLines": 13,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-rts/package.json",
+      "language": "json",
+      "sizeLines": 27,
+      "fileCategory": "config"
+    },
+    {
+      "path": "awesome-rts/src/App.css",
+      "language": "css",
+      "sizeLines": 184,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-rts/src/App.jsx",
+      "language": "javascript",
+      "sizeLines": 122,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-rts/src/index.css",
+      "language": "css",
+      "sizeLines": 111,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-rts/src/main.jsx",
+      "language": "javascript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-rts/vite.config.js",
+      "language": "javascript",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/README.md",
+      "language": "markdown",
+      "sizeLines": 109,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/docs/00-plan-overview.md",
+      "language": "markdown",
+      "sizeLines": 42,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/docs/01-vision-and-pillars.md",
+      "language": "markdown",
+      "sizeLines": 40,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/docs/02-movement.md",
+      "language": "markdown",
+      "sizeLines": 47,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/docs/03-combat-and-arsenal.md",
+      "language": "markdown",
+      "sizeLines": 81,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/docs/04-enemies.md",
+      "language": "markdown",
+      "sizeLines": 49,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/docs/05-levels.md",
+      "language": "markdown",
+      "sizeLines": 84,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/docs/06-feedback-and-aesthetics.md",
+      "language": "markdown",
+      "sizeLines": 42,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/docs/07-tech.md",
+      "language": "markdown",
+      "sizeLines": 52,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/docs/08-roadmap.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "awesome-shooter/eslint.config.js",
+      "language": "javascript",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/index.html",
+      "language": "html",
+      "sizeLines": 13,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-shooter/package.json",
+      "language": "json",
+      "sizeLines": 29,
+      "fileCategory": "config"
+    },
+    {
+      "path": "awesome-shooter/scripts/validate-levels.js",
+      "language": "javascript",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/App.css",
+      "language": "css",
+      "sizeLines": 184,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-shooter/src/App.jsx",
+      "language": "javascript",
+      "sizeLines": 122,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/audio/audio.js",
+      "language": "javascript",
+      "sizeLines": 326,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/Game.js",
+      "language": "javascript",
+      "sizeLines": 1265,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/augments.js",
+      "language": "javascript",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/bosses.js",
+      "language": "javascript",
+      "sizeLines": 261,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/collision.js",
+      "language": "javascript",
+      "sizeLines": 276,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/constants.js",
+      "language": "javascript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/enemies.js",
+      "language": "javascript",
+      "sizeLines": 665,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/input.js",
+      "language": "javascript",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/levelRuntime.js",
+      "language": "javascript",
+      "sizeLines": 615,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/navgrid.js",
+      "language": "javascript",
+      "sizeLines": 155,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/player.js",
+      "language": "javascript",
+      "sizeLines": 381,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/projectiles.js",
+      "language": "javascript",
+      "sizeLines": 217,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/game/weapons.js",
+      "language": "javascript",
+      "sizeLines": 365,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/index.css",
+      "language": "css",
+      "sizeLines": 47,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "awesome-shooter/src/levels/builder.js",
+      "language": "javascript",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/levels/index.js",
+      "language": "javascript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/levels/l1_intake.js",
+      "language": "javascript",
+      "sizeLines": 146,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/levels/l2_smelt.js",
+      "language": "javascript",
+      "sizeLines": 120,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/levels/l3_coolant.js",
+      "language": "javascript",
+      "sizeLines": 118,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/levels/l4_spindle.js",
+      "language": "javascript",
+      "sizeLines": 180,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/levels/l5_heart.js",
+      "language": "javascript",
+      "sizeLines": 177,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/levels/validate.js",
+      "language": "javascript",
+      "sizeLines": 144,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/main.jsx",
+      "language": "javascript",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/render/effects.js",
+      "language": "javascript",
+      "sizeLines": 249,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/render/enemyModels.js",
+      "language": "javascript",
+      "sizeLines": 219,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/render/hud.js",
+      "language": "javascript",
+      "sizeLines": 316,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/render/levelMesh.js",
+      "language": "javascript",
+      "sizeLines": 125,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/render/post.js",
+      "language": "javascript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/render/textures.js",
+      "language": "javascript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/render/toon.js",
+      "language": "javascript",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/render/viewmodel.js",
+      "language": "javascript",
+      "sizeLines": 161,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/ui/App.jsx",
+      "language": "javascript",
+      "sizeLines": 282,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/src/ui/save.js",
+      "language": "javascript",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/tests/collision.test.js",
+      "language": "javascript",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/tests/levels.test.js",
+      "language": "javascript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/tests/movement.test.js",
+      "language": "javascript",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/tests/nav.test.js",
+      "language": "javascript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "awesome-shooter/vite.config.js",
+      "language": "javascript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 188,
+  "filteredByIgnore": 2,
+  "estimatedComplexity": "large",
+  "failures": [],
+  "stats": {
+    "filesScanned": 188,
+    "byCategory": {
+      "docs": 20,
+      "markup": 11,
+      "config": 5,
+      "code": 152
+    },
+    "byLanguage": {
+      "markdown": 20,
+      "html": 4,
+      "json": 5,
+      "typescript": 54,
+      "css": 7,
+      "javascript": 98
+    }
+  }
+}

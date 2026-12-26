@@ -1,0 +1,77 @@
+{
+ "nodes": [
+  {
+   "id": "document:awesome-fighter/README.md",
+   "summary": "Guide to Thunderhold Throwdown, a 2D fighting game with rollback netcode, covering run/test/fuzz/synctest scripts, rebindable controls, fighters, modes, training and online features, and a source code map.",
+   "tags": [
+    "documentation",
+    "entry-point",
+    "overview",
+    "game-design"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fighter/index.html",
+   "type": "file",
+   "name": "index.html",
+   "filePath": "awesome-fighter/index.html",
+   "summary": "Vite HTML shell for Thunderhold Throwdown that provides the #root mount point and loads src/main.jsx as an ES module.",
+   "tags": [
+    "entry-point",
+    "html-shell",
+    "vite",
+    "markup"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:awesome-fighter/package.json",
+   "summary": "npm manifest for the fighting game declaring React 19 and three.js plus scripts for Vite dev/build, ESLint, Vitest, a combo fuzzer and a rollback sync test.",
+   "tags": [
+    "configuration",
+    "build-system",
+    "dependencies",
+    "npm"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "document:awesome-fighter/README.md",
+   "target": "file:awesome-fighter/src/game/FightController.js",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:awesome-fighter/README.md",
+   "target": "file:awesome-fighter/src/game/replay.js",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:awesome-fighter/index.html",
+   "target": "file:awesome-fighter/src/main.jsx",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:awesome-fighter/package.json",
+   "target": "file:awesome-fighter/scripts/combo-fuzz.js",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:awesome-fighter/package.json",
+   "target": "file:awesome-fighter/scripts/sync-test.js",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

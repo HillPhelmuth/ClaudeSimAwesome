@@ -1,0 +1,19 @@
+{
+  "runId": "70a29a55-b13a-4619-a241-1766ecc970f1",
+  "projectRoot": "C:\\Users\\adamh\\source\\repos\\ClaudeSimAwesome",
+  "inputIdentity": "2147c283f9495c6dcb464c409959dd2ce2fe0a2a2656b8bbb83aaccfe5974766",
+  "configuration": {
+    "outputLanguage": "en",
+    "exclude": [
+      "*.tgz"
+    ],
+    "review": false,
+    "mode": "full"
+  },
+  "context": {
+    "configurationFile": "C:\\Users\\adamh\\source\\repos\\ClaudeSimAwesome\\.ua\\intermediate\\analysis-config.json"
+  },
+  "selectionDigest": "5e5ffa46fe07ba4a1fcb20ae3130933863d0a7eb3b6d276c89cdaa5b23a6e0ad",
+  "manifestFile": "batches.json",
+  "manifestDigest": "91b2b436c0a97d7767f71dbdeef6cf3f1b6b4c8ff192db70b9974d77a61d252a"
+}

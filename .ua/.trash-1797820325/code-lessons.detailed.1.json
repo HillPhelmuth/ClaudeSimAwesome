@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T02:30:00Z",
+  "files": {
+    "awesome-fantasy-town-simulator/src/shared/rng.ts": {
+      "overview": "A small, self-contained deterministic pseudo-random number generator (xoshiro128** seeded via splitmix32) used by every random decision in the town simulator. Its header comment states the core rule of the project: never use `Math.random` inside the simulation, so the same seed plus the same commands always yields the same game. Because its internal state is four 32-bit words that can be exported and restored, the RNG can be saved with the game and resumed exactly, which the determinism tests rely on (tour step 4).",
+      "sections": [
+        {
+          "title": "String hashing and seeding",
+          "lineRange": [1, 23],
+          "explanation": "`hashString` is an FNV-1a hash that turns a human-readable seed like 'determinism' into a 32-bit number. `splitmix32` is a tiny mixing generator used only to expand that single seed into four well-distributed state words. `Math.imul` and `>>> 0` keep every operation in unsigned 32-bit integer space, which is what makes the results identical across JavaScript engines.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Constructor, streams and state",
+          "lineRange": [25, 43],
+          "explanation": "The constructor accepts a number or string seed plus an optional `stream` index, which is mixed into the seed so independent subsystems (for example world generation uses stream 1) get uncorrelated sequences from the same seed. An all-zero state is invalid for xoshiro, so it is guarded against. `state()` and `Rng.fromState()` export and restore the four-word state as a plain array, which is how the RNG survives JSON save and load.",
+          "tourOrder": 4
+        },
+        {
+          "title": "xoshiro128** core step",
+          "lineRange": [45, 61],
+          "explanation": "`nextU32` is the xoshiro128** algorithm: a scrambled output (`rotl(s1*5, 7)*9`) followed by xor/shift/rotate updates of the four state words. Because `this.s` is a `Uint32Array`, writes are automatically truncated to 32 bits. `next()` divides by 2^32 to produce a float in [0, 1), the primitive all helpers build on.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Convenience helpers",
+          "lineRange": [63, 105],
+          "explanation": "Game code rarely needs raw numbers, so the class offers `int`, `range`, `irange` (inclusive), `chance`, `pick`, `weighted`, an in-place Fisher-Yates `shuffle`, and `gauss`, an approximate normal distribution built from summing four uniforms. `weighted` clamps negative weights to zero and returns `undefined` when nothing has positive weight, so callers must handle the empty case. Every helper consumes values from the same stream, so calling them in a different order would change all later results; this is why simulation code must be careful about iteration order.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Bit rotation utility",
+          "lineRange": [108, 110],
+          "explanation": "`rotl` performs a 32-bit left rotation using shifts, normalised with `>>> 0` to stay unsigned. JavaScript has no native rotate operator, so this helper is needed by the xoshiro step."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/sim/commands.ts": {
+      "overview": "The single entry point for player intent in the town simulator. Every state change the player causes (building, roads, spells, research, laws, quests, diplomacy, game speed) arrives as a `Command` value and is applied by `handleCommand` against the `Sim`. Funnelling all input through one typed function is what keeps the simulation deterministic and replayable: the same seed plus the same command sequence reproduces the same town (tour step 4).",
+      "sections": [
+        {
+          "title": "Imports and Command union",
+          "lineRange": [1, 25],
+          "explanation": "`Command` is a TypeScript discriminated union keyed on `type`, so each variant carries exactly the fields it needs (coordinates for `build`, a tile list for `road`, a rival id and action for `diplomacy`). Commands are plain serialisable objects, which means they can be posted from the main thread to the simulation worker without conversion. `CommandResult` returns an ok flag plus a message the UI can show.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Building, roads and demolition",
+          "lineRange": [27, 75],
+          "explanation": "`handleCommand` switches on `cmd.type`. Building validates the definition, required tech, placement and cost before paying and adding the building, emitting an effect and a chronicle entry for wonders. Roads cost 2 gold per tile and stop when gold runs out; any road change triggers `sim.pf.rebuild()` so pathfinding sees the new network. Demolition refuses the town hall and refunds half the materials only for unfinished buildings.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Spells, events, research, laws, quests",
+          "lineRange": [76, 95],
+          "explanation": "These cases mostly delegate to subsystem functions (`sim.cast`, `canResearch`, `changeLaw`, `assignQuest`, `partyArrives`) that return an error string or empty string, which is mapped to `{ ok: !msg, msg }`. Recruiting a hero party requires a finished tavern or guild and costs 150 gold. Keeping the validation inside the sim, not the UI, means the rules hold no matter how a command is issued."
+        },
+        {
+          "title": "Arcane Apex stages",
+          "lineRange": [96, 110],
+          "explanation": "Advancing the Apex wonder requires a completed apex, costs 60% of its original materials per stage, and is capped at stage 5 (the Ascendancy victory). Each stage marks buildings dirty for the renderer, emits a spell effect, writes to the chronicle, and raises `calamity`, a deliberate risk trade-off for pursuing the magic victory."
+        },
+        {
+          "title": "Diplomacy actions",
+          "lineRange": [111, 151],
+          "explanation": "Diplomacy looks up the rival city and the current opinion, then gates each action: trade needs neutral stance and opinion 10+, alliance needs opinion 50+ and 40 influence, breaking an oath to declare war costs influence, and peace may be refused if opinion is very low. Opinion changes go through `addOpinion` and war/peace through `declareWar`/`makePeace` from realmsim.ts. Unknown commands fall through to a final `fail('Unknown command')`."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/sim/citizens.ts": {
+      "overview": "Implements individual citizen life in the town simulator: per-tick movement along paths and schedule decisions, plus daily aging, sickness, emigration, births, social relationships, marriage, notable-citizen selection and job assignment. It is one of the subsystems the core `Sim` delegates to each tick (tour step 5) and reads static content tables such as `BUILDINGS` and `PEOPLES`. All randomness goes through `sim.rng`, keeping citizen behaviour deterministic.",
+      "sections": [
+        {
+          "title": "Per-tick driver",
+          "lineRange": [1, 22],
+          "explanation": "`citizensTick` walks every citizen each tick. Walking citizens move every tick, but decision-making is throttled with `(s.tick + c.id) % 6`, so each citizen thinks only every sixth tick and the load is staggered by id. Away, fighting and dead citizens are skipped entirely.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Movement and arrival",
+          "lineRange": [24, 81],
+          "explanation": "`speedAt` makes roads faster than open ground and slows children and carriers, with a portal modifier tripling hauler speed. `move` spends a per-tick distance budget along the tile path, possibly crossing several tiles in one tick. `arrive` switches the citizen into the right state for their goal; haulers deposit their cargo into stock and immediately head back to work, and leaving citizens are removed from the sim."
+        },
+        {
+          "title": "Pathing helpers and leaving town",
+          "lineRange": [83, 148],
+          "explanation": "`goTo` paths a citizen to a building's door; if no path exists it teleports them to the door rather than letting the simulation stall when the player walls someone in. `goTile` and `wander` handle aimless movement with a capped pathfinding search. `leaveTown` detaches the citizen from home and job, then walks them to the nearest walkable map edge."
+        },
+        {
+          "title": "Daily schedule decisions",
+          "lineRange": [150, 215],
+          "explanation": "`decide` picks what a citizen wants based on time of day (`tod`): home at night, work during working hours, and leisure buildings within range in the evening. Heroes are special-cased to stay near a tavern or guild. Children mostly stay home. The function avoids redundant re-pathing when the citizen is already heading to the desired place and never interrupts hauling.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Daily life: aging, sickness, births",
+          "lineRange": [217, 280],
+          "explanation": "`citizensDaily` iterates over a copy of the citizen list because citizens can die during the loop. It handles birthdays, old-age death probability, plague sickness reduced by healer coverage and herbs, skill growth modified by traits, and emigration of whole families after several unhappy days. Births require a partnered woman of the right age with space at home, scaled by the people's `growth` modifier; stonewardens, with near-zero growth, effectively never breed.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Socializing and relationships",
+          "lineRange": [282, 353],
+          "explanation": "`socialize` groups citizens by workplace or home and by nearby leisure spot, then has random pairs interact. Relationship deltas depend on traits (Kind, Charming, Hot-headed, Greedy, Gossip, Drunkard) and on people differences, which fade after day 200. `adjust` clamps opinions to -100..100 and keeps at most 14 relationships per citizen by forgetting the weakest non-partner one, bounding memory and save size."
+        },
+        {
+          "title": "Marriage and notables",
+          "lineRange": [355, 389],
+          "explanation": "`marry` links partners, moves one spouse into the higher-level home, writes a chronicle entry (always for mixed-people marriages), and leaves a heartbroken memory on admirers. `markNotables` scores citizens by skill, strong relationships, hero status and memories every four days and flags the top 12, which controls whose life events are chronicled.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Job assignment",
+          "lineRange": [391, 455],
+          "explanation": "`assignJobs` sorts open workplaces by priority: construction sites first, then food (top priority when food is short), industry, services and finally barracks, which are skipped half the time unless conscription is on. Each slot is filled with the idle adult whose home is closest. When food is short and nobody is idle, up to three workers are reassigned from workshops to food producers. `ticksToday` is a small helper returning the tick within the current day."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/sim/economy.ts": {
+      "overview": "The town simulator's economic engine: production chains, hauling, construction progress, feeding, house upgrades, happiness, taxes and upkeep, immigration and forestry. Like citizens.ts it is a subsystem called from the core `Sim` (tour step 5), with a per-tick part (`economyTick`) and a daily part (`economyDaily`). It reads building and people definitions from the content tables, so balancing happens largely in data.",
+      "sections": [
+        {
+          "title": "Production multipliers",
+          "lineRange": [1, 45],
+          "explanation": "`productionMultiplier` stacks every factor that affects a building's output: seasonal yields for farms and foragers, weather, active magic modifiers (bountiful, haste, runeblessing, strike, quarantine), the owning people's talents from `PEOPLES[...].mods`, a tools bonus, average staff skill, and a penalty when the town is unhappy. Centralising these in one function makes the balance easy to reason about.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Resource availability and staff",
+          "lineRange": [47, 78],
+          "explanation": "`resourceFactor` counts nearby tiles (trees, stone, iron or mana deposits, water, farmland) to decide how productive a building's location is, returning 0 when the needed resource is exhausted. `present` returns only workers who are actually inside the building in the Working state."
+        },
+        {
+          "title": "Per-tick production and hauling",
+          "lineRange": [80, 152],
+          "explanation": "`economyTick` spreads work by updating each building only every fifth tick based on its id, so the cost per tick stays flat. Unbuilt buildings advance construction faster with staff; built ones generate knowledge and mana, then produce goods when staffed, supplied and not blocked, recording a human-readable `stalled` reason otherwise. Output accumulates in `b.out` and is carried by a hauler to the nearest storage, or taken by an implied cart when it piles up.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Tree felling and construction",
+          "lineRange": [154, 191],
+          "explanation": "`fellTree` removes tree density near a woodcutter, turns depleted forest into grass and updates the pathfinding cost for that tile. `completeConstruction` releases surplus builders, emits a completion effect, chronicles notable buildings, grants renown for wonders, and raises the mana cap for mage towers."
+        },
+        {
+          "title": "Daily orchestration and feeding",
+          "lineRange": [193, 248],
+          "explanation": "`economyDaily` runs the daily systems in a fixed order (feed, housing, happiness, money, immigration, forestry, job assignment), then applies spoilage, mana cap, wild-magic decay and stonewarden mana needs. `feed` rotates through available food types to spread consumption, raises hunger and can kill on starvation, and posts early-warning notifications using timed modifiers as one-shot flags. Food variety is stored for housing checks.",
+          "tourOrder": 5
+        },
+        {
+          "title": "House needs and upgrade tiers",
+          "lineRange": [250, 301],
+          "explanation": "`houseNeeds` evaluates service coverage and stocked goods for one house. The tiers L1 to L4 are built by spreading the previous list, so each house level requires everything below it plus more, and `LEVEL_REQ` turns them into predicates. `UPGRADE_COST` and `MISSING_LABEL` are data tables, and `nextLevelMissing` produces the UI hint of what a house still needs."
+        },
+        {
+          "title": "Housing and happiness",
+          "lineRange": [303, 371],
+          "explanation": "`housing` consumes household goods by level, upgrades a house after two satisfied days if the town can pay, and downgrades it after six days of unmet needs, a hysteresis that prevents flicker. `happiness` combines laws, modifiers, home level, services, food variety, hunger, sickness, partners, friendships and people-specific quirks (for example emberkin dislike winter, sylvari dislike heavy logging), then smooths the result with an exponential moving average."
+        },
+        {
+          "title": "Money: taxes, trade, upkeep",
+          "lineRange": [373, 411],
+          "explanation": "`money` collects taxes from adult residents scaled by house level and the tax law, sales income from markets and taverns, and trade income from friendly rivals, then subtracts per-slot maintenance and staff wages. Seasonal costs (festivals, hero party wages) are charged on season boundaries. Debt is floored at -500 and triggers a one-time warning plus an unhappiness modifier."
+        },
+        {
+          "title": "Immigration, edges and forestry",
+          "lineRange": [413, 479],
+          "explanation": "`immigration` first houses homeless families, then admits new families when there is free housing, enough food and acceptable happiness, scaled by border law and renown. New families spawn at a walkable map edge found by `randomEdge` and walk to their house. `forestry` lets foresters replant trees nearby and allows wild regrowth in spring and summer, rebuilding the pathfinder if tiles changed."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/content/peoples.ts": {
+      "overview": "A pure data file defining the eight playable peoples of the realm, the biome identifiers, and the schools of magic. Each `PeopleDef` bundles flavour text, home biomes, a colour palette used by the renderer, magic preferences, AI temperament weights for rival cities, and simulation modifiers. This is a prime example of the content-versus-behaviour split described in tour step 5: the economy, citizen, realm and worldgen systems all read these tables rather than hard-coding per-people rules.",
+      "sections": [
+        {
+          "title": "Type definitions",
+          "lineRange": [1, 31],
+          "explanation": "`PeopleId`, `BiomeId` and `SchoolId` are string literal unions, giving type-safe identifiers without enums. `PeopleDef` documents what each people provides: `palette` (hex colours for walls, roofs, clothing, skin), `temperament` weights from 0 to 1 that drive rival AI, and `mods`, a partial record of multipliers such as `farm`, `mine`, `growth` or `foodNeed` applied by the simulation.",
+          "tourOrder": 5
+        },
+        {
+          "title": "The eight peoples",
+          "lineRange": [33, 106],
+          "explanation": "`PEOPLES` maps each id to its definition. The mods encode gameplay identity: Khazrun mine faster, Sylvari get magic but grow slowly, Stonewardens have `foodNeed: 0` (they never starve, and economy.ts makes them consume mana instead), Tuskari are warlike with high aggression. Typing it as `Record<PeopleId, PeopleDef>` forces every people to be defined.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Id list export",
+          "lineRange": [108, 108],
+          "explanation": "`PEOPLE_IDS` exposes the keys as a typed array. Since object key order is insertion order, this list is stable, which matters because worldgen shuffles it with the seeded RNG and the renderer encodes people as numeric indices into it."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/content/buildings.ts": {
+      "overview": "The building catalogue for the town simulator: types for services, categories and placement requirements, the `BuildingDef` schema, and the full `BUILDINGS` table from the town hall to the Arcane Apex wonder. It also defines town tier thresholds and house levels. Systems such as economy.ts, citizens.ts and commands.ts read these definitions, and the renderer builds a procedural model from each `model` key plus the owner's palette (tour step 5).",
+      "sections": [
+        {
+          "title": "Schema types",
+          "lineRange": [1, 37],
+          "explanation": "`BuildingDef` describes everything the simulation needs: footprint size, cost, build time, worker slots, production (`produces` per day at full staff) and per-unit `inputs`, placement `requires`, service type and radius, housing capacity, tech and tier gates, and optional knowledge, mana, soldiers and hero slots. Most fields are optional so simple buildings stay concise.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Building catalogue",
+          "lineRange": [39, 85],
+          "explanation": "The identity helper `B` gives each entry type checking while keeping literal values. Entries form production chains, for example farm to bakery (grain into bread at 0.5 grain per loaf), woodcutter to sawmill, mine plus wood to smithy, and herbs plus mana crystals to alchemist. Wonders like the Everbloom, Cathedral, Skyforge and Apex are `unique`, gated by advanced tech, and very expensive. `BUILDING_IDS` lists the keys for UI enumeration.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Town tiers and house levels",
+          "lineRange": [87, 102],
+          "explanation": "`TOWN_TIERS` maps population thresholds to settlement names from Camp to Capital. `HOUSE_LEVELS` gives capacity and tax per house level from Hut to Manor; economy.ts uses the tax values for income and upgrades houses through these levels as their needs are met."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/sim/realmsim.ts": {
+      "overview": "Simulates the wider realm around the player's town: rival city-states with opinions and temperament-driven AI, wars between rivals, player-declared wars and marches, vassalage, monster lairs that breed and raid, and caravan trade. It is another subsystem run daily by the core Sim (tour step 5), and it exports `addOpinion`, `declareWar`, `makePeace` and `marchOn`, which commands.ts uses for diplomacy actions.",
+      "sections": [
+        {
+          "title": "Helpers and player strength",
+          "lineRange": [1, 32],
+          "explanation": "`hexDist` converts flat hex indices to column/row and measures hex distance. `playerStrength` estimates military power from soldiers (barracks soldiers count more), weapons stock, idle heroes and defensive buildings; rival AI uses it to decide whether war is attractive. `addOpinion` stacks repeated reasons into one decaying modifier rather than adding duplicates.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Daily realm update",
+          "lineRange": [34, 71],
+          "explanation": "`realmDaily` grows rival population, military and wealth each season using their people's temperament, decays opinion modifiers and collects vassal tribute. Each rival acts at most once a week with a 25% chance. Every ninth day two nearby rivals may fight, with the result chronicled and occasionally producing refugees. Lairs and trade are processed last."
+        },
+        {
+          "title": "Rival AI and war state",
+          "lineRange": [73, 129],
+          "explanation": "`rivalAI` adds border tension for expansionist neighbours, launches raids while at war, offers peace when losing, declares war when opinion is low and the rival is stronger and nearby, and proposes trade when friendly. `declareWar` sets stance, applies a permanent opinion penalty and, if the player started it, a warmonger penalty with every other rival. `makePeace` resets stance and leaves a decaying 'Recent war' grudge."
+        },
+        {
+          "title": "Marching on a rival",
+          "lineRange": [131, 190],
+          "explanation": "`marchOn` resolves a battle immediately: it sums the player's forces with weapon, skill, hero, mage tower, starmetal and people war modifiers, compares against the rival's military plus a defenders' bonus, and plays out three randomized phases. Casualties scale with losses. A win plunders gold and may turn a weakened rival into a tribute-paying vassal; a loss raises the rival's war score. The narrative report is returned for the UI and stored via `sim.report`."
+        },
+        {
+          "title": "Monster lairs and trade caravans",
+          "lineRange": [192, 238],
+          "explanation": "`lairs` gives a 14-day grace period, then handles the legendary dragon separately (more likely to attack once awake or when the town is renowned), while normal lairs breed over time and raid nearby towns with probability rising by year and proximity. `trade` runs every six days, and each trading or allied rival delivers goods typical of its people (Khazrun iron ore, Sylvari herbs, and so on) and gains a little opinion."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/worldgen/realm.ts": {
+      "overview": "Procedurally generates the realm map before play begins: an 80x52 hex grid with elevation from noise and tectonic plates, smoothing, climate, biomes, rivers, ley lines, resources, people homelands, around 400 years of city history, rival cities, monster lairs and starting locations. Everything is driven by a seeded `Rng` and seeded noise, so the same seed always produces the same realm, as verified by determinism.test.ts (tour step 6). Optional `onStage` callbacks report progress for the loading screen.",
+      "sections": [
+        {
+          "title": "Setup and elevation from plates",
+          "lineRange": [1, 48],
+          "explanation": "Generation uses RNG stream 1 and three separately seeded noise fields (elevation, moisture, ley). Elevation combines fractal noise with an elliptical continent falloff, then raises ridges where two Voronoi plate seeds are nearly equidistant, which creates mountain chains along plate borders. Odd rows are offset by half a hex and y is scaled by 0.866 to match hex geometry.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Erosion, normalisation, rank reshape",
+          "lineRange": [49, 70],
+          "explanation": "Two smoothing passes average each hex with its neighbours as a cheap erosion. Elevation is normalised and then reshaped by rank: sorting cells (with index as a deterministic tie-breaker) and assigning heights by quantile guarantees about 36% sea and a power curve that keeps most land low with a few high ranges, regardless of the raw noise.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Climate, biomes and coasts",
+          "lineRange": [72, 96],
+          "explanation": "Temperature falls with latitude and altitude. Moisture is carried west to east along each row, replenished over the sea and dropped over high ground, producing rain shadows. Each hex then gets a biome via `pickBiome`, and low land next to ocean becomes coast."
+        },
+        {
+          "title": "Rivers and ley lines",
+          "lineRange": [98, 164],
+          "explanation": "Rivers come from a flow accumulation pass: hexes are processed from highest to lowest, each sending its accumulated moisture to its lowest neighbour, and hexes over a flow threshold become rivers. Ley lines pick up to eight well-spaced nexus points and connect them with a minimum spanning tree (Prim's algorithm), drawing slightly wobbly lines that mark ley strength. Areas around each nexus are warped into magical biomes.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Resources and homelands",
+          "lineRange": [166, 208],
+          "explanation": "Resources are rolled per biome (iron and gems in mountains, horses on steppe, herbs in forests) and strong ley hexes may yield crystal. People homelands are chosen in shuffled order, scoring random land hexes for matching home biomes and distance from other cores; every land hex is then assigned to its nearest core, with home biomes counting as closer."
+        },
+        {
+          "title": "Four hundred years of history",
+          "lineRange": [210, 263],
+          "explanation": "The history loop steps from year -420 to 0 in 20-year increments. Cities are founded at scored sites (rivers, coasts, resources, home biomes) away from existing ones, more of them in early eras. Established cities may fall to a randomly chosen cause, becoming ruins with a danger level, a story and a secret. Occasional world events are added to the history log.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Rivals, territory and lairs",
+          "lineRange": [265, 321],
+          "explanation": "Surviving cities become `Rival` records with a named leader, a trait, and population, military and wealth derived from their power and age. Each rival claims land within three hexes. Up to 22 lairs are placed on unclaimed land; the first suitable mountain, peak or ashland hex gets the single legendary dragon with its own name and history entry. Nexus points become sites too."
+        },
+        {
+          "title": "Start candidates and return",
+          "lineRange": [323, 353],
+          "explanation": "Unclaimed land hexes are scored for rivers, friendly biomes, nearby hills, forest and ley, and nearby ruins, while hexes too close to sites are excluded and hexes near lairs are penalised. Up to three well-separated top candidates are offered to the player. History is sorted by year and the full `Realm` object is returned."
+        },
+        {
+          "title": "Biome rules and flavour tables",
+          "lineRange": [355, 410],
+          "explanation": "`pickBiome` is a decision tree over height, temperature and moisture. `warp` maps ordinary biomes to magical ones near ley nexuses. The remaining constants (`FALL_CAUSES`, `RUIN_SECRETS`, `LEADER_TRAITS`, `WORLD_EVENTS`) are narrative tables; some story entries are functions so they can splice in city or people names, and one world event uses the RNG to name a hero."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/render/engine.ts": {
+      "overview": "The rendering engine for the town simulator. It owns a three.js `WebGPURenderer` with automatic fallback to WebGL2, the scene, an RTS-style camera, the sky, and a TSL post-processing pipeline, and it swaps between the town and realm views. It also smooths time of day between simulation snapshots so lighting animates continuously even though the sim runs in discrete ticks in a worker (tour step 6).",
+      "sections": [
+        {
+          "title": "Imports and engine state",
+          "lineRange": [1, 54],
+          "explanation": "The engine imports three.js's WebGPU build and TSL (three shading language) node functions for post-processing. Fields hold the renderer, camera, sky, optional town and realm views, quality level, uniforms for tilt-shift, bloom and grading, and a cached clock from the sim. `onFrame` and `onDeviceLost` are hooks for the game controller. `teardown` cleans up a failed instance during fallback.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Constructor",
+          "lineRange": [56, 71],
+          "explanation": "The private constructor configures the renderer (pixel ratio capped at 2, ACES filmic tone mapping, PCF shadows), creates the RTS camera and sky, and inserts an HTML label layer next to the canvas for realm map labels. It is private so callers must use the async `create` factory, which performs initialisation that can fail."
+        },
+        {
+          "title": "Async creation with WebGPU fallback",
+          "lineRange": [73, 103],
+          "explanation": "`create` honours `?renderer=webgl` or a remembered fallback in localStorage. It tries WebGPU first; on failure it tears down and, because a canvas that has handed out a WebGPU context cannot later provide WebGL, replaces it with a cloned fresh canvas before retrying with WebGL2. It records which backend is active, listens for GPU device loss (remembering to use WebGL next time), applies the saved quality level and starts the animation loop.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Quality and post-processing",
+          "lineRange": [105, 143],
+          "explanation": "`setQuality` toggles shadows, shadow map size and pixel ratio and rebuilds the pipeline. `buildPipeline` composes a TSL node graph: a scene pass, a tilt-shift effect on high quality that blends a Gaussian blur toward the top and bottom of the screen, bloom, a saturation boost, warm colour grading and a vignette. Low quality skips post-processing entirely. `onResize` keeps renderer and camera aspect in sync."
+        },
+        {
+          "title": "Switching town and realm views",
+          "lineRange": [145, 182],
+          "explanation": "`showTown` and `showRealm` attach a view's group to the scene and reconfigure the camera limits, pitch range and ground-height function for that view; the town camera follows the terrain heightfield, while the realm uses a flat height. `clearViews` detaches views without disposing them, so switching back is cheap.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Clock, grid and picking rays",
+          "lineRange": [184, 198],
+          "explanation": "`setClock` stores the time of day, season, weather and speed from the latest sim snapshot along with a timestamp, so the loop can extrapolate. `uGridOn` toggles a shared grid uniform, and `ray` converts mouse coordinates into a world-space ray for picking."
+        },
+        {
+          "title": "Per-frame loop and disposal",
+          "lineRange": [200, 254],
+          "explanation": "The loop clamps frame delta to 0.1 s, computes FPS, and in the town view advances time of day from the last sim value based on elapsed real time, speed and a 30-tick cap so lighting does not run away if snapshots stop. It updates the camera, sky, shared shader uniforms (camera basis for billboards, seasonal crop colour, snow and wetness), the active view and labels, then renders through the pipeline or directly. `dispose` stops the loop and frees resources."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/src/render/town.ts": {
+      "overview": "The `TownView` renders the town diorama: terrain, props, trees, buildings, citizens, units, markers, birds and effects. It consumes data from worker snapshots (tile arrays, building views, and packed agent and unit buffers using the stride constants from protocol/messages.ts) and draws them mainly with instanced meshes. It interpolates agent positions between snapshots and handles picking and placement ghosts, making it the main-thread counterpart of the worker simulation (tour step 6).",
+      "sections": [
+        {
+          "title": "Imports and helpers",
+          "lineRange": [1, 45],
+          "explanation": "Shared scratch objects (`m4`, `q`, `v`, `sc`) are reused to avoid allocating per instance per frame. `lin3` converts sRGB hex to linear colour. `hash` is a deterministic sine-based hash used for visual variety; it lets tree and rock placement be stable without consuming the simulation RNG. `treeKind` picks tree species by biome."
+        },
+        {
+          "title": "Fields and constructor",
+          "lineRange": [47, 141],
+          "explanation": "The view keeps local copies of the building map, roads, trees and terrain as typed arrays, plus agent and unit buffers from the latest frame. The constructor builds a heightfield and terrain layer, then creates several `InstancePool`s (buildings, props, trees, folk, crates, units, marks) each with a material and geometry factory keyed by string, which batch identical models into instanced draws. It also sets up selection and radius rings, the placement ghost material, and a decorative flock of birds that uses `Math.random`, fine here because rendering is not part of the deterministic sim.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Geometry keys and static props",
+          "lineRange": [143, 206],
+          "explanation": "`geomFor` decodes keys like `b|type|level|people|variant` into procedural building geometry, so each distinct combination becomes one instanced batch. `rebuildProps` scatters crystals and rocks on mana, stone and iron deposits and rock tiles, and `rebuildTrees` places up to two trees per tile based on density, skipping occupied, road and underwater spots."
+        },
+        {
+          "title": "Applying tile and building updates",
+          "lineRange": [208, 265],
+          "explanation": "`setTiles` copies new road, tree and terrain arrays from the worker and only rebuilds props when terrain or heights actually changed. `setBuildings` recomputes flattened building pads only when the building footprint set changes (detected via a joined string key), then refreshes the local building map. `facing` orients a building toward an adjacent road, checking south, north, then east and west for square buildings.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Building instances and frame intake",
+          "lineRange": [267, 324],
+          "explanation": "`rebuildBuildings` places each building at terrain height, adds a stone plinth on slopes, scales unfinished buildings vertically by construction progress with a scaffold, and passes fire, selection and health through a per-instance `iinfo` attribute for the shader. `setFrame` stores the latest packed agent and unit buffers and the tick duration for interpolation, spawns effects, and flashes the unit nearest to each hit.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Selection, radius and placement ghost",
+          "lineRange": [326, 373],
+          "explanation": "Selecting a building or citizen updates a glowing ring, and buildings with a service radius also show a radius ring. `setGhost` shows a translucent preview of the building being placed, recreating its geometry only when the type changes, and colours it green or red depending on whether placement is valid."
+        },
+        {
+          "title": "Per-frame update and clothing colours",
+          "lineRange": [375, 416],
+          "explanation": "`update` rebuilds trees at most every 0.6 seconds when dirty, computes an interpolation `alpha` between the previous and current snapshot, updates agents, units and birds, and drives continuous effects: fire, magic sparkles, chimney smoke at night or in winter (capped at 60 houses), and workshop smoke. `cloth` caches per-person clothing colours derived from the people palette or hero class."
+        },
+        {
+          "title": "Agents and units from packed buffers",
+          "lineRange": [418, 503],
+          "explanation": "`updateAgents` reads each citizen from the Float32Array at `i * AGENT_STRIDE`: id, current and previous positions, kind, people, animation and variant. Positions are lerped by `alpha`, facing is derived from movement, and walk animations add a bob; haulers get a crate and heroes a spinning marker. `updateUnits` does the same with `UNIT_STRIDE`, adding flight height, attack lunges, ally or enemy ground rings and health bars. Birds circle on simple parametric paths.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Picking and disposal",
+          "lineRange": [505, 553],
+          "explanation": "`pick` ray-marches over the heightfield in fixed steps and refines the hit with a 12-step bisection, which is simpler than raycasting against terrain triangles. `citizenNear` finds the closest rendered agent for clicking. Accessors expose local tile state, `dispose` frees all pools and geometry, and `equal` compares typed arrays to detect terrain changes."
+        }
+      ]
+    },
+    "awesome-fantasy-town-simulator/tests/determinism.test.ts": {
+      "overview": "A Vitest suite that verifies the town simulator's determinism guarantees: the RNG is reproducible and restorable, world generation is identical for the same seed, simulation runs with the same seed and scripted commands produce identical state hashes, and a saved and reloaded game continues identically. It also checks the scripted autoplayer actually grows a town. This is the safety net behind the design highlighted in tour step 6.",
+      "sections": [
+        {
+          "title": "State hashing and play helpers",
+          "lineRange": [1, 28],
+          "explanation": "`hashState` JSON-serialises state with a replacer that converts typed arrays to plain arrays, then FNV-1a hashes the string, giving a compact fingerprint for equality checks. `play` advances a sim day by day: the autoplayer issues commands, the sim ticks `TICKS_PER_DAY` times, and pending events always take choice 0 so runs are reproducible. `newSim` caches generated realms per seed and hands each game a `structuredClone`, avoiding repeated expensive worldgen while keeping runs isolated.",
+          "tourOrder": 6
+        },
+        {
+          "title": "RNG and world generation tests",
+          "lineRange": [30, 50],
+          "explanation": "The RNG test checks that two generators with the same seed produce the same 50 values and that restoring from `state()` continues the sequence exactly. The world generation tests confirm two realms from the same seed hash identically, and sanity-check that a realm has more than two rivals, at least one ruin and at least one start candidate.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Simulation determinism and save/load",
+          "lineRange": [52, 73],
+          "explanation": "Two independent 25-day runs of the same seed must reach the same day and the same serialized state hash. The save/load test plays 10 days, constructs a second `Sim` from a cloned `serialize()` snapshot, plays both for 8 more days and requires identical hashes, proving that all state, including RNG state, is captured in saves. The growth test is a smoke test that the autoplayer builds more than 8 buildings and exceeds 10 population in 30 days. Long timeouts accommodate the heavy runs.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "awesome-fighter/docs/04-tech-and-netcode.md": {
+      "overview": "The technical design document for Thunderhold Throwdown, the fighting game. It records the decision to build in the browser on the existing Vite + React template rather than Godot, lays out the sim/content/net/render/audio/ui module architecture, specifies a GGPO-style rollback netcode design and its test strategy, and plans online services, the content pipeline and CI quality gates. It frames the deterministic-simulation-plus-rollback approach that the fighter's code implements (tour step 7).",
+      "sections": [
+        {
+          "title": "Stack decision: browser (Option A)",
+          "lineRange": [1, 16],
+          "explanation": "The chosen stack reuses the repo's Vite + React template. The sim must be plain modules with integer or fixed-point math only, a seeded PRNG in state, no `Date` and no unordered-map iteration, since any of these could break cross-machine determinism. Rendering uses three.js with toon shading, input uses the Gamepad API and keyboard polled per tick, and networking uses WebRTC DataChannels. Crossplay comes for free because every device runs the same deterministic build.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Fallback option and rationale",
+          "lineRange": [18, 24],
+          "explanation": "Godot 4 with C# is kept as a fallback for native performance and possible console ports. Option A wins because it is the fastest path to a playable online prototype with one codebase, and keeping the sim engine-agnostic means move and hitbox data could be reused in a later native port."
+        },
+        {
+          "title": "Architecture and the golden rule",
+          "lineRange": [26, 39],
+          "explanation": "The module layout separates `/sim`, `/content`, `/net`, `/render`, `/audio`, `/ui`, `/tools` and `/server`. The key rule is that game state is one plain serialisable struct and `step(state, p1Input, p2Input)` is a pure function; rendering, audio and UI only read the state. This is what makes rollback possible.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Rollback netcode design",
+          "lineRange": [41, 54],
+          "explanation": "The design is GGPO-style: 1 to 3 frames of adaptive input delay, prediction that the remote player keeps the last input, an 8-frame rollback window with a 9-snapshot ring buffer, and a step budget under 0.5 ms so eight resimulations fit in a frame. Packets carry redundant recent inputs to survive loss, peers exchange state checksums every 30 frames to detect desyncs, and audio and effects are keyed by frame and event so rollbacks do not replay sounds.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Testing the netcode",
+          "lineRange": [56, 60],
+          "explanation": "Sync test mode rolls back and resimulates every frame and compares checksums, failing CI on any non-determinism. A network simulator adds latency, jitter and loss in dev builds, and headless bot matches cross-check checksums over long runs."
+        },
+        {
+          "title": "Online services",
+          "lineRange": [62, 76],
+          "explanation": "A table plans quick match, Glicko-2 ranked play, lobbies, invite links, instant rematch over a kept-open P2P connection, replays stored as compact input logs, ping display, light anti-cheat and version-hash matching. The server footprint stays small (signalling, matchmaking, replay storage), with TURN relay costs called out as the main scaling expense."
+        },
+        {
+          "title": "Content pipeline and CI gates",
+          "lineRange": [78, 89],
+          "explanation": "Fighters are data: each move is a JSON entry with frame ranges, boxes, damage, stun and cancels, authored in an in-house browser move editor, and displayed frame data is generated from these files. CI quality gates include determinism sync tests across all fighters, a combo fuzzer to find infinites, a step performance budget, and replay regression tests that require a version bump if results change."
+        }
+      ]
+    }
+  }
+}

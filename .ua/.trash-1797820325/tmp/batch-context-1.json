@@ -1,0 +1,526 @@
+{
+ "batchImportData": {
+  "awesome-fantasy-town-simulator/src/content/buildings.ts": [
+   "awesome-fantasy-town-simulator/src/content/goods.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/content/goods.ts": [],
+  "awesome-fantasy-town-simulator/src/content/magic.ts": [
+   "awesome-fantasy-town-simulator/src/content/peoples.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/content/peoples.ts": [],
+  "awesome-fantasy-town-simulator/src/content/politics.ts": [],
+  "awesome-fantasy-town-simulator/src/content/units.ts": [],
+  "awesome-fantasy-town-simulator/src/game/client.ts": [
+   "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "awesome-fantasy-town-simulator/src/sim/commands.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/game/game.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/magic.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/game/client.ts",
+   "awesome-fantasy-town-simulator/src/game/saves.ts",
+   "awesome-fantasy-town-simulator/src/game/store.ts",
+   "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "awesome-fantasy-town-simulator/src/render/engine.ts",
+   "awesome-fantasy-town-simulator/src/render/realm.ts",
+   "awesome-fantasy-town-simulator/src/render/town.ts",
+   "awesome-fantasy-town-simulator/src/shared/names.ts",
+   "awesome-fantasy-town-simulator/src/shared/rng.ts",
+   "awesome-fantasy-town-simulator/src/sim/commands.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/game/saves.ts": [
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/game/store.ts": [
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/main.tsx": [
+   "awesome-fantasy-town-simulator/src/game/game.ts",
+   "awesome-fantasy-town-simulator/src/ui/App.tsx"
+  ],
+  "awesome-fantasy-town-simulator/src/protocol/messages.ts": [
+   "awesome-fantasy-town-simulator/src/content/goods.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/politics.ts",
+   "awesome-fantasy-town-simulator/src/sim/commands.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/autoplay.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/citizens.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/combat.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/units.ts",
+   "awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/commands.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/magic.ts",
+   "awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "awesome-fantasy-town-simulator/src/sim/magic.ts",
+   "awesome-fantasy-town-simulator/src/sim/politics.ts",
+   "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/economy.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/goods.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/events.ts": [
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/politics.ts",
+   "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/heroes.ts": [
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/units.ts",
+   "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/magic.ts": [
+   "awesome-fantasy-town-simulator/src/content/magic.ts",
+   "awesome-fantasy-town-simulator/src/content/units.ts",
+   "awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/pathfind.ts": [
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/politics.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/politics.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/realmsim.ts": [
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/units.ts",
+   "awesome-fantasy-town-simulator/src/shared/hex.ts",
+   "awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/sim.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/goods.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/politics.ts",
+   "awesome-fantasy-town-simulator/src/shared/names.ts",
+   "awesome-fantasy-town-simulator/src/shared/rng.ts",
+   "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "awesome-fantasy-town-simulator/src/sim/commands.ts",
+   "awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "awesome-fantasy-town-simulator/src/sim/events.ts",
+   "awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "awesome-fantasy-town-simulator/src/sim/magic.ts",
+   "awesome-fantasy-town-simulator/src/sim/pathfind.ts",
+   "awesome-fantasy-town-simulator/src/sim/politics.ts",
+   "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts",
+   "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+   "awesome-fantasy-town-simulator/src/worldgen/town.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/snapshot.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/goods.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/units.ts",
+   "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "awesome-fantasy-town-simulator/src/sim/politics.ts",
+   "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/types.ts": [
+   "awesome-fantasy-town-simulator/src/content/goods.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/politics.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/sim/worker.ts": [
+   "awesome-fantasy-town-simulator/src/content/goods.ts",
+   "awesome-fantasy-town-simulator/src/content/magic.ts",
+   "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+   "awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/ui/App.tsx": [
+   "awesome-fantasy-town-simulator/src/game/store.ts",
+   "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+   "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "awesome-fantasy-town-simulator/src/ui/panels.tsx"
+  ],
+  "awesome-fantasy-town-simulator/src/ui/hud.tsx": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/goods.ts",
+   "awesome-fantasy-town-simulator/src/content/magic.ts",
+   "awesome-fantasy-town-simulator/src/game/game.ts",
+   "awesome-fantasy-town-simulator/src/game/store.ts",
+   "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "awesome-fantasy-town-simulator/src/ui/menus.tsx"
+  ],
+  "awesome-fantasy-town-simulator/src/ui/menus.tsx": [
+   "awesome-fantasy-town-simulator/src/content/magic.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/game/game.ts",
+   "awesome-fantasy-town-simulator/src/game/saves.ts",
+   "awesome-fantasy-town-simulator/src/game/store.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/src/ui/panels.tsx": [
+   "awesome-fantasy-town-simulator/src/content/goods.ts",
+   "awesome-fantasy-town-simulator/src/content/magic.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/politics.ts",
+   "awesome-fantasy-town-simulator/src/content/units.ts",
+   "awesome-fantasy-town-simulator/src/game/game.ts",
+   "awesome-fantasy-town-simulator/src/game/store.ts",
+   "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts",
+   "awesome-fantasy-town-simulator/src/ui/menus.tsx"
+  ],
+  "awesome-fantasy-town-simulator/tests/determinism.test.ts": [
+   "awesome-fantasy-town-simulator/src/shared/rng.ts",
+   "awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ],
+  "awesome-fantasy-town-simulator/tools/headless.ts": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+   "awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "awesome-fantasy-town-simulator/src/sim/types.ts"
+  ]
+ },
+ "neighborMap": {
+  "awesome-fantasy-town-simulator/src/content/buildings.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/models.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "buildingGeometry",
+     "scaffoldGeometry",
+     "conifer",
+     "broadleaf",
+     "palm",
+     "feyTree",
+     "rock",
+     "crystal",
+     "personGeometry",
+     "unitGeometry",
+     "siteGeometry"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "TownView"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/content/peoples.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/models.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "buildingGeometry",
+     "scaffoldGeometry",
+     "conifer",
+     "broadleaf",
+     "palm",
+     "feyTree",
+     "rock",
+     "crystal",
+     "personGeometry",
+     "unitGeometry",
+     "siteGeometry"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/palette.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "BIOME_COLOR",
+     "GROUND",
+     "SAND",
+     "ROCK",
+     "MARSH",
+     "SILT",
+     "SNOW",
+     "CRATER",
+     "CLAY",
+     "SOIL",
+     "ROAD",
+     "ROAD_STONE",
+     "OWNER_COLORS",
+     "CROP"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "RealmView"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/terrain.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "VS",
+     "Heightfield",
+     "TerrainLayer"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "TownView"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/shared/names.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "personName",
+     "placeName",
+     "legendName"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "REALM_W",
+     "REALM_H",
+     "SEA_LEVEL",
+     "generateRealm"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/worldgen/town.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "generateTown"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/content/units.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "TownView"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "REALM_W",
+     "REALM_H",
+     "SEA_LEVEL",
+     "generateRealm"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/game/game.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/engine.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "Engine"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "RealmView"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "TownView"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/shared/names.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "personName",
+     "placeName",
+     "legendName"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/shared/rng.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "hashString",
+     "Rng"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/protocol/messages.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "TownView"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/sim/realmsim.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/shared/hex.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "HEX_SIZE",
+     "hexToWorld",
+     "hexNeighbors",
+     "hexDistance"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/sim/sim.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/shared/names.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "personName",
+     "placeName",
+     "legendName"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/shared/rng.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "hashString",
+     "Rng"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "REALM_W",
+     "REALM_H",
+     "SEA_LEVEL",
+     "generateRealm"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/worldgen/town.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "generateTown"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/src/sim/types.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/engine.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "Engine"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/fx.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "FxSystem"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "RealmView"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/terrain.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "VS",
+     "Heightfield",
+     "TerrainLayer"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+    "batchIndex": 6,
+    "symbols": [
+     "TownView"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "REALM_W",
+     "REALM_H",
+     "SEA_LEVEL",
+     "generateRealm"
+    ]
+   },
+   {
+    "path": "awesome-fantasy-town-simulator/src/worldgen/town.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "generateTown"
+    ]
+   }
+  ],
+  "awesome-fantasy-town-simulator/tests/determinism.test.ts": [
+   {
+    "path": "awesome-fantasy-town-simulator/src/shared/rng.ts",
+    "batchIndex": 7,
+    "symbols": [
+     "hashString",
+     "Rng"
+    ]
+   }
+  ]
+ },
+ "semanticContext": null
+}

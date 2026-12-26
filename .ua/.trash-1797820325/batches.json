@@ -1,0 +1,4489 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 188,
+  "totalBatches": 14,
+  "exportsByPath": {
+    "awesome-fantasy-town-simulator/src/content/buildings.ts": [
+      "BUILDINGS",
+      "BUILDING_IDS",
+      "TOWN_TIERS",
+      "HOUSE_LEVELS"
+    ],
+    "awesome-fantasy-town-simulator/src/content/goods.ts": [
+      "GOODS",
+      "GOOD_IDS",
+      "FOOD_IDS"
+    ],
+    "awesome-fantasy-town-simulator/src/content/magic.ts": [
+      "SCHOOLS",
+      "SPELLS",
+      "TECHS"
+    ],
+    "awesome-fantasy-town-simulator/src/content/peoples.ts": [
+      "PEOPLES",
+      "PEOPLE_IDS"
+    ],
+    "awesome-fantasy-town-simulator/src/content/politics.ts": [
+      "FACTIONS",
+      "FACTION_IDS",
+      "LAWS"
+    ],
+    "awesome-fantasy-town-simulator/src/content/units.ts": [
+      "UNITS",
+      "HERO_CLASSES",
+      "BASE_HERO_CLASSES",
+      "LAIR_KINDS"
+    ],
+    "awesome-fantasy-town-simulator/src/game/client.ts": [
+      "GameClient"
+    ],
+    "awesome-fantasy-town-simulator/src/game/game.ts": [
+      "randomSeed",
+      "game",
+      "PEOPLES"
+    ],
+    "awesome-fantasy-town-simulator/src/game/saves.ts": [
+      "saveGame",
+      "loadGame",
+      "listSaves",
+      "deleteSave",
+      "exportSave",
+      "importSave"
+    ],
+    "awesome-fantasy-town-simulator/src/game/store.ts": [
+      "store",
+      "useStore"
+    ],
+    "awesome-fantasy-town-simulator/src/main.tsx": [],
+    "awesome-fantasy-town-simulator/src/protocol/messages.ts": [
+      "AGENT_STRIDE",
+      "UNIT_STRIDE"
+    ],
+    "awesome-fantasy-town-simulator/src/render/camera.ts": [
+      "RTSCamera"
+    ],
+    "awesome-fantasy-town-simulator/src/render/engine.ts": [
+      "Engine"
+    ],
+    "awesome-fantasy-town-simulator/src/render/env.ts": [
+      "env"
+    ],
+    "awesome-fantasy-town-simulator/src/render/fx.ts": [
+      "FxSystem"
+    ],
+    "awesome-fantasy-town-simulator/src/render/geo.ts": [
+      "GB",
+      "shade",
+      "mixHex",
+      "hashRand"
+    ],
+    "awesome-fantasy-town-simulator/src/render/instances.ts": [
+      "InstancePool"
+    ],
+    "awesome-fantasy-town-simulator/src/render/materials.ts": [
+      "objectMaterial",
+      "foliageMaterial",
+      "personMaterial",
+      "unitMaterial",
+      "glowMaterial",
+      "resetMaterials"
+    ],
+    "awesome-fantasy-town-simulator/src/render/models.ts": [
+      "buildingGeometry",
+      "scaffoldGeometry",
+      "conifer",
+      "broadleaf",
+      "palm",
+      "feyTree",
+      "rock",
+      "crystal",
+      "personGeometry",
+      "unitGeometry",
+      "siteGeometry"
+    ],
+    "awesome-fantasy-town-simulator/src/render/palette.ts": [
+      "BIOME_COLOR",
+      "GROUND",
+      "SAND",
+      "ROCK",
+      "MARSH",
+      "SILT",
+      "SNOW",
+      "CRATER",
+      "CLAY",
+      "SOIL",
+      "ROAD",
+      "ROAD_STONE",
+      "OWNER_COLORS",
+      "CROP"
+    ],
+    "awesome-fantasy-town-simulator/src/render/realm.ts": [
+      "RealmView"
+    ],
+    "awesome-fantasy-town-simulator/src/render/sky.ts": [
+      "Sky"
+    ],
+    "awesome-fantasy-town-simulator/src/render/terrain.ts": [
+      "VS",
+      "Heightfield",
+      "TerrainLayer"
+    ],
+    "awesome-fantasy-town-simulator/src/render/town.ts": [
+      "TownView"
+    ],
+    "awesome-fantasy-town-simulator/src/shared/hex.ts": [
+      "HEX_SIZE",
+      "hexToWorld",
+      "hexNeighbors",
+      "hexDistance"
+    ],
+    "awesome-fantasy-town-simulator/src/shared/names.ts": [
+      "personName",
+      "placeName",
+      "legendName"
+    ],
+    "awesome-fantasy-town-simulator/src/shared/noise.ts": [
+      "Noise2D",
+      "clamp",
+      "lerp",
+      "smoothstep"
+    ],
+    "awesome-fantasy-town-simulator/src/shared/rng.ts": [
+      "hashString",
+      "Rng"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/autoplay.ts": [
+      "autoPlay"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/citizens.ts": [
+      "citizensTick",
+      "goTo",
+      "leaveTown",
+      "citizensDaily",
+      "assignJobs",
+      "ticksToday"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/combat.ts": [
+      "spawnUnit",
+      "startRaid",
+      "dragonAttack",
+      "combatTick",
+      "damageBuilding",
+      "destroyBuilding"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/commands.ts": [
+      "handleCommand"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/economy.ts": [
+      "productionMultiplier",
+      "economyTick",
+      "economyDaily",
+      "houseNeeds",
+      "MISSING_LABEL",
+      "nextLevelMissing",
+      "randomEdge"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/events.ts": [
+      "EVENT_IDS",
+      "storytellerDaily",
+      "resolveEvent"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/heroes.ts": [
+      "heroesDaily",
+      "partyArrives",
+      "assignQuest"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/magic.ts": [
+      "canResearch",
+      "magicDaily",
+      "magicTick",
+      "castSpell"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/pathfind.ts": [
+      "Pathfinder"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/politics.ts": [
+      "councilSupport",
+      "politicsDaily",
+      "changeLaw"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/realmsim.ts": [
+      "hexDist",
+      "rivalSite",
+      "playerStrength",
+      "addOpinion",
+      "realmDaily",
+      "declareWar",
+      "makePeace",
+      "marchOn"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/sim.ts": [
+      "SAVE_VERSION",
+      "TRAITS",
+      "Sim"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/snapshot.ts": [
+      "UNIT_TYPES",
+      "agentBuffer",
+      "unitBuffer",
+      "buildingViews",
+      "uiState",
+      "TIME"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/types.ts": [
+      "TICKS_PER_SECOND",
+      "TICKS_PER_DAY",
+      "DAYS_PER_SEASON",
+      "SEASONS",
+      "DAYS_PER_YEAR",
+      "TOWN_SIZE"
+    ],
+    "awesome-fantasy-town-simulator/src/sim/worker.ts": [],
+    "awesome-fantasy-town-simulator/src/ui/App.tsx": [
+      "App"
+    ],
+    "awesome-fantasy-town-simulator/src/ui/hud.tsx": [
+      "Cursor",
+      "Toast",
+      "HUD"
+    ],
+    "awesome-fantasy-town-simulator/src/ui/menus.tsx": [
+      "dateText",
+      "Boot",
+      "MainMenu",
+      "SaveList",
+      "Setup",
+      "Loading",
+      "GameMenu",
+      "EndScreen"
+    ],
+    "awesome-fantasy-town-simulator/src/ui/panels.tsx": [
+      "RealmPanel",
+      "HeroesPanel",
+      "MagicPanel",
+      "CouncilPanel",
+      "EconomyPanel",
+      "ChroniclePanel",
+      "HelpPanel"
+    ],
+    "awesome-fantasy-town-simulator/src/worldgen/realm.ts": [
+      "REALM_W",
+      "REALM_H",
+      "SEA_LEVEL",
+      "generateRealm"
+    ],
+    "awesome-fantasy-town-simulator/src/worldgen/town.ts": [
+      "generateTown"
+    ],
+    "awesome-fantasy-town-simulator/tests/determinism.test.ts": [],
+    "awesome-fantasy-town-simulator/tools/biomes.ts": [],
+    "awesome-fantasy-town-simulator/tools/gputest.mjs": [],
+    "awesome-fantasy-town-simulator/tools/headless.ts": [],
+    "awesome-fantasy-town-simulator/tools/scene.mjs": [],
+    "awesome-fantasy-town-simulator/tools/shot.mjs": [],
+    "awesome-fantasy-town-simulator/vite.config.ts": [
+      "default"
+    ],
+    "awesome-fighter/eslint.config.js": [
+      "default"
+    ],
+    "awesome-fighter/scripts/combo-fuzz.js": [
+      "randomToken",
+      "baseState",
+      "evaluate",
+      "fuzzFighter"
+    ],
+    "awesome-fighter/scripts/sync-test.js": [
+      "runSyncTest"
+    ],
+    "awesome-fighter/src/App.jsx": [
+      "default"
+    ],
+    "awesome-fighter/src/audio/audio.js": [
+      "settings",
+      "audioCtx",
+      "applyVolumes",
+      "playSfx",
+      "say",
+      "Music",
+      "music",
+      "EventAudio"
+    ],
+    "awesome-fighter/src/game/FightController.js": [
+      "FightController"
+    ],
+    "awesome-fighter/src/game/ai/cpu.js": [
+      "dirToBits",
+      "CPU",
+      "scriptedDummy"
+    ],
+    "awesome-fighter/src/game/content/fighters/brannoch.js": [
+      "default"
+    ],
+    "awesome-fighter/src/game/content/fighters/curator.js": [
+      "default"
+    ],
+    "awesome-fighter/src/game/content/fighters/grimsby.js": [
+      "default"
+    ],
+    "awesome-fighter/src/game/content/fighters/hollis.js": [
+      "default"
+    ],
+    "awesome-fighter/src/game/content/fighters/juno.js": [
+      "default"
+    ],
+    "awesome-fighter/src/game/content/fighters/kit.js": [
+      "default"
+    ],
+    "awesome-fighter/src/game/content/fighters/ozza.js": [
+      "default"
+    ],
+    "awesome-fighter/src/game/content/fighters/tali.js": [
+      "default"
+    ],
+    "awesome-fighter/src/game/content/fighters/vesper.js": [
+      "default"
+    ],
+    "awesome-fighter/src/game/content/lessons.js": [
+      "LESSONS"
+    ],
+    "awesome-fighter/src/game/content/moves.js": [
+      "move",
+      "universalNormals",
+      "superMoves",
+      "frameData"
+    ],
+    "awesome-fighter/src/game/content/roster.js": [
+      "FIGHTERS",
+      "PLAYABLE",
+      "MOVES",
+      "getFighter",
+      "getMove",
+      "SYSTEM"
+    ],
+    "awesome-fighter/src/game/content/story.js": [
+      "STORY",
+      "VS_LINES"
+    ],
+    "awesome-fighter/src/game/content/trials.js": [
+      "trialsFor",
+      "TrialTracker"
+    ],
+    "awesome-fighter/src/game/input/devices.js": [
+      "ACTIONS",
+      "ACTION_LABEL",
+      "DEFAULT_KEYS",
+      "DEFAULT_PAD",
+      "loadControls",
+      "saveControls",
+      "input",
+      "MenuNav"
+    ],
+    "awesome-fighter/src/game/net/rollback.js": [
+      "MAX_ROLLBACK",
+      "RollbackSession",
+      "makeLossyPair"
+    ],
+    "awesome-fighter/src/game/net/transport.js": [
+      "WebRTCTransport",
+      "TabTransport"
+    ],
+    "awesome-fighter/src/game/replay.js": [
+      "Recorder",
+      "rle",
+      "unrle",
+      "loadReplays",
+      "saveReplay",
+      "deleteReplay",
+      "ReplayPlayer"
+    ],
+    "awesome-fighter/src/game/sim/constants.js": [
+      "FPS",
+      "SUB",
+      "px",
+      "STAGE_HALF",
+      "MAX_SEPARATION",
+      "GRAVITY",
+      "ROUND_FRAMES",
+      "INTRO_FRAMES",
+      "KO_FRAMES",
+      "DEFAULT_HEALTH",
+      "VOLT_BAR",
+      "VOLT_MAX",
+      "B",
+      "ATTACK_BTNS",
+      "ALL_BTNS",
+      "HITSTOP",
+      "COUNTER_HITSTOP_BONUS",
+      "PUNISH_HITSTOP_BONUS",
+      "SNAP",
+      "VOLT_CANCEL_COST",
+      "VOLT_CANCEL_SLOW",
+      "SHATTER_COST",
+      "EX_COST",
+      "REDLINE_PCT",
+      "SIMPLE_DAMAGE_PCT",
+      "THROW_TECH_WINDOW",
+      "SUPER_FREEZE",
+      "FINALE_CINE"
+    ],
+    "awesome-fighter/src/game/sim/input.js": [
+      "HIST",
+      "dirOf",
+      "isDown",
+      "isUp",
+      "isBack",
+      "isFwd",
+      "newInputState",
+      "feedInput",
+      "held",
+      "pressed",
+      "consume",
+      "MOTIONS",
+      "curDir"
+    ],
+    "awesome-fighter/src/game/sim/mechanics.js": [
+      "moveFor",
+      "initMech",
+      "dmgMul",
+      "speedMul",
+      "extraArmor",
+      "beatPhase",
+      "mechUpdate",
+      "onHitMech",
+      "canUseGroup",
+      "objsOf",
+      "HOOKS",
+      "updateObjs",
+      "hitObject",
+      "spawnInitialObjs",
+      "objBox",
+      "FIGHTERS",
+      "def"
+    ],
+    "awesome-fighter/src/game/sim/sim.js": [
+      "SIM_VERSION",
+      "createMatch",
+      "step",
+      "cloneState",
+      "checksum",
+      "frameKind",
+      "isActionable",
+      "moveFor",
+      "SUB"
+    ],
+    "awesome-fighter/src/game/sim/world.js": [
+      "def",
+      "emit",
+      "isAir",
+      "sign",
+      "boxToWorld",
+      "overlap",
+      "hurtboxes",
+      "pushbox",
+      "spawnProj",
+      "projBox",
+      "rand"
+    ],
+    "awesome-fighter/src/main.jsx": [],
+    "awesome-fighter/src/render/FightRenderer.js": [
+      "FightRenderer",
+      "hitboxesForOverlay",
+      "glow"
+    ],
+    "awesome-fighter/src/render/Hud.js": [
+      "Hud"
+    ],
+    "awesome-fighter/src/render/models.js": [
+      "buildFighter",
+      "POSES",
+      "applyPose",
+      "poseFor",
+      "buildProjectile",
+      "buildObject"
+    ],
+    "awesome-fighter/src/render/stages.js": [
+      "STAGES",
+      "STAGE_IDS",
+      "homeStage",
+      "buildStage"
+    ],
+    "awesome-fighter/src/render/toon.js": [
+      "gradientMap",
+      "toon",
+      "OUTLINE",
+      "withOutline",
+      "mesh",
+      "glow",
+      "additive"
+    ],
+    "awesome-fighter/src/ui/App.jsx": [
+      "GAME_NAME",
+      "App"
+    ],
+    "awesome-fighter/src/ui/Arcade.jsx": [
+      "StoryPanels",
+      "VersusSplash",
+      "Arcade"
+    ],
+    "awesome-fighter/src/ui/CharSelect.jsx": [
+      "CharSelect"
+    ],
+    "awesome-fighter/src/ui/Couch.jsx": [
+      "KingOfTheCouch",
+      "VoltParty",
+      "TeamGauntlet",
+      "Survival"
+    ],
+    "awesome-fighter/src/ui/FightScreen.jsx": [
+      "FightScreen",
+      "MoveList"
+    ],
+    "awesome-fighter/src/ui/FighterPreview.jsx": [
+      "FighterPreview"
+    ],
+    "awesome-fighter/src/ui/MoveLab.jsx": [
+      "MoveLab"
+    ],
+    "awesome-fighter/src/ui/Online.jsx": [
+      "Online"
+    ],
+    "awesome-fighter/src/ui/Options.jsx": [
+      "Options"
+    ],
+    "awesome-fighter/src/ui/profile.js": [
+      "getProfile",
+      "saveProfile",
+      "updateProfile",
+      "syncAudio",
+      "masteryLevel",
+      "addMastery",
+      "unlockedPalettes"
+    ],
+    "awesome-fighter/tests/content.test.js": [],
+    "awesome-fighter/tests/determinism.test.js": [],
+    "awesome-fighter/tests/replay.test.js": [],
+    "awesome-fighter/tests/rollback.test.js": [],
+    "awesome-fighter/vite.config.js": [
+      "default"
+    ],
+    "awesome-rts/eslint.config.js": [
+      "default"
+    ],
+    "awesome-rts/src/App.jsx": [
+      "default"
+    ],
+    "awesome-rts/src/main.jsx": [],
+    "awesome-rts/vite.config.js": [
+      "default"
+    ],
+    "awesome-shooter/eslint.config.js": [
+      "default"
+    ],
+    "awesome-shooter/scripts/validate-levels.js": [],
+    "awesome-shooter/src/App.jsx": [
+      "default"
+    ],
+    "awesome-shooter/src/audio/audio.js": [
+      "settings",
+      "resume",
+      "applyVolumes",
+      "setListener",
+      "audio",
+      "music$"
+    ],
+    "awesome-shooter/src/game/Game.js": [
+      "Game"
+    ],
+    "awesome-shooter/src/game/augments.js": [
+      "AUGMENTS"
+    ],
+    "awesome-shooter/src/game/bosses.js": [
+      "bossMultiplier"
+    ],
+    "awesome-shooter/src/game/collision.js": [
+      "makeSolid",
+      "surfaceTop",
+      "CollisionWorld"
+    ],
+    "awesome-shooter/src/game/constants.js": [
+      "TICK",
+      "MOVE",
+      "PLAYER",
+      "AMMO_MAX",
+      "KEY_COLORS",
+      "COLORS"
+    ],
+    "awesome-shooter/src/game/enemies.js": [
+      "DEFS",
+      "Enemy",
+      "BRAINS",
+      "ANIMS"
+    ],
+    "awesome-shooter/src/game/input.js": [
+      "DEFAULT_BINDS",
+      "Input"
+    ],
+    "awesome-shooter/src/game/levelRuntime.js": [
+      "LevelRuntime",
+      "PICKUPS"
+    ],
+    "awesome-shooter/src/game/navgrid.js": [
+      "NavGrid"
+    ],
+    "awesome-shooter/src/game/player.js": [
+      "Player"
+    ],
+    "awesome-shooter/src/game/projectiles.js": [
+      "Projectiles",
+      "segCapsule"
+    ],
+    "awesome-shooter/src/game/weapons.js": [
+      "WEAPONS",
+      "WEAPON_ORDER",
+      "Arsenal"
+    ],
+    "awesome-shooter/src/levels/builder.js": [
+      "createBuilder",
+      "orbit",
+      "ring",
+      "line"
+    ],
+    "awesome-shooter/src/levels/index.js": [
+      "LEVELS",
+      "startLoadout"
+    ],
+    "awesome-shooter/src/levels/l1_intake.js": [
+      "default"
+    ],
+    "awesome-shooter/src/levels/l2_smelt.js": [
+      "default"
+    ],
+    "awesome-shooter/src/levels/l3_coolant.js": [
+      "default"
+    ],
+    "awesome-shooter/src/levels/l4_spindle.js": [
+      "default"
+    ],
+    "awesome-shooter/src/levels/l5_heart.js": [
+      "default"
+    ],
+    "awesome-shooter/src/levels/validate.js": [
+      "buildWorld",
+      "validateLevel"
+    ],
+    "awesome-shooter/src/main.jsx": [],
+    "awesome-shooter/src/render/effects.js": [
+      "Effects"
+    ],
+    "awesome-shooter/src/render/enemyModels.js": [
+      "MODELS",
+      "buildModel"
+    ],
+    "awesome-shooter/src/render/hud.js": [
+      "Hud",
+      "fmtTime"
+    ],
+    "awesome-shooter/src/render/levelMesh.js": [
+      "MATS",
+      "materialFor",
+      "brushGeometry",
+      "buildGeometry",
+      "buildLevelMeshes",
+      "brushMesh"
+    ],
+    "awesome-shooter/src/render/post.js": [
+      "RetroPass"
+    ],
+    "awesome-shooter/src/render/textures.js": [
+      "texture"
+    ],
+    "awesome-shooter/src/render/toon.js": [
+      "gradientMap",
+      "toon",
+      "OUTLINE",
+      "glow",
+      "additive",
+      "outlined"
+    ],
+    "awesome-shooter/src/render/viewmodel.js": [
+      "ViewModel"
+    ],
+    "awesome-shooter/src/ui/App.jsx": [
+      "App"
+    ],
+    "awesome-shooter/src/ui/save.js": [
+      "DEFAULT_OPTIONS",
+      "loadSave",
+      "writeSave"
+    ],
+    "awesome-shooter/tests/collision.test.js": [],
+    "awesome-shooter/tests/levels.test.js": [],
+    "awesome-shooter/tests/movement.test.js": [],
+    "awesome-shooter/tests/nav.test.js": [],
+    "awesome-shooter/vite.config.js": [
+      "default"
+    ]
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "language": "typescript",
+          "sizeLines": 102,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/content/goods.ts",
+          "language": "typescript",
+          "sizeLines": 46,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/content/magic.ts",
+          "language": "typescript",
+          "sizeLines": 91,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "language": "typescript",
+          "sizeLines": 108,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/content/politics.ts",
+          "language": "typescript",
+          "sizeLines": 61,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/content/units.ts",
+          "language": "typescript",
+          "sizeLines": 71,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/game/client.ts",
+          "language": "typescript",
+          "sizeLines": 39,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/game/game.ts",
+          "language": "typescript",
+          "sizeLines": 536,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/game/saves.ts",
+          "language": "typescript",
+          "sizeLines": 89,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/game/store.ts",
+          "language": "typescript",
+          "sizeLines": 80,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/main.tsx",
+          "language": "typescript",
+          "sizeLines": 9,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+          "language": "typescript",
+          "sizeLines": 81,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+          "language": "typescript",
+          "sizeLines": 49,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+          "language": "typescript",
+          "sizeLines": 455,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/combat.ts",
+          "language": "typescript",
+          "sizeLines": 342,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/commands.ts",
+          "language": "typescript",
+          "sizeLines": 151,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/economy.ts",
+          "language": "typescript",
+          "sizeLines": 479,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/events.ts",
+          "language": "typescript",
+          "sizeLines": 653,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/heroes.ts",
+          "language": "typescript",
+          "sizeLines": 268,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/magic.ts",
+          "language": "typescript",
+          "sizeLines": 176,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/pathfind.ts",
+          "language": "typescript",
+          "sizeLines": 159,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/politics.ts",
+          "language": "typescript",
+          "sizeLines": 70,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+          "language": "typescript",
+          "sizeLines": 238,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "language": "typescript",
+          "sizeLines": 583,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+          "language": "typescript",
+          "sizeLines": 199,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+          "language": "typescript",
+          "sizeLines": 336,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/sim/worker.ts",
+          "language": "typescript",
+          "sizeLines": 173,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/ui/App.tsx",
+          "language": "typescript",
+          "sizeLines": 41,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+          "language": "typescript",
+          "sizeLines": 271,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+          "language": "typescript",
+          "sizeLines": 203,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/ui/panels.tsx",
+          "language": "typescript",
+          "sizeLines": 297,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/tests/determinism.test.ts",
+          "language": "typescript",
+          "sizeLines": 73,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/tools/headless.ts",
+          "language": "typescript",
+          "sizeLines": 36,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "awesome-fantasy-town-simulator/src/content/buildings.ts": [
+          "awesome-fantasy-town-simulator/src/content/goods.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/content/goods.ts": [],
+        "awesome-fantasy-town-simulator/src/content/magic.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/content/peoples.ts": [],
+        "awesome-fantasy-town-simulator/src/content/politics.ts": [],
+        "awesome-fantasy-town-simulator/src/content/units.ts": [],
+        "awesome-fantasy-town-simulator/src/game/client.ts": [
+          "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+          "awesome-fantasy-town-simulator/src/sim/commands.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/game/game.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/magic.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/game/client.ts",
+          "awesome-fantasy-town-simulator/src/game/saves.ts",
+          "awesome-fantasy-town-simulator/src/game/store.ts",
+          "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+          "awesome-fantasy-town-simulator/src/render/engine.ts",
+          "awesome-fantasy-town-simulator/src/render/realm.ts",
+          "awesome-fantasy-town-simulator/src/render/town.ts",
+          "awesome-fantasy-town-simulator/src/shared/names.ts",
+          "awesome-fantasy-town-simulator/src/shared/rng.ts",
+          "awesome-fantasy-town-simulator/src/sim/commands.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/game/saves.ts": [
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/game/store.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/main.tsx": [
+          "awesome-fantasy-town-simulator/src/game/game.ts",
+          "awesome-fantasy-town-simulator/src/ui/App.tsx"
+        ],
+        "awesome-fantasy-town-simulator/src/protocol/messages.ts": [
+          "awesome-fantasy-town-simulator/src/content/goods.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/politics.ts",
+          "awesome-fantasy-town-simulator/src/sim/commands.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/autoplay.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/citizens.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/combat.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/units.ts",
+          "awesome-fantasy-town-simulator/src/sim/economy.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/commands.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/magic.ts",
+          "awesome-fantasy-town-simulator/src/sim/heroes.ts",
+          "awesome-fantasy-town-simulator/src/sim/magic.ts",
+          "awesome-fantasy-town-simulator/src/sim/politics.ts",
+          "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/economy.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/goods.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/events.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/politics.ts",
+          "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+          "awesome-fantasy-town-simulator/src/sim/combat.ts",
+          "awesome-fantasy-town-simulator/src/sim/economy.ts",
+          "awesome-fantasy-town-simulator/src/sim/heroes.ts",
+          "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/heroes.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/units.ts",
+          "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+          "awesome-fantasy-town-simulator/src/sim/economy.ts",
+          "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/magic.ts": [
+          "awesome-fantasy-town-simulator/src/content/magic.ts",
+          "awesome-fantasy-town-simulator/src/content/units.ts",
+          "awesome-fantasy-town-simulator/src/sim/combat.ts",
+          "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/pathfind.ts": [
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/politics.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/politics.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/realmsim.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/units.ts",
+          "awesome-fantasy-town-simulator/src/shared/hex.ts",
+          "awesome-fantasy-town-simulator/src/sim/combat.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/sim.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/goods.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/politics.ts",
+          "awesome-fantasy-town-simulator/src/shared/names.ts",
+          "awesome-fantasy-town-simulator/src/shared/rng.ts",
+          "awesome-fantasy-town-simulator/src/sim/citizens.ts",
+          "awesome-fantasy-town-simulator/src/sim/combat.ts",
+          "awesome-fantasy-town-simulator/src/sim/commands.ts",
+          "awesome-fantasy-town-simulator/src/sim/economy.ts",
+          "awesome-fantasy-town-simulator/src/sim/events.ts",
+          "awesome-fantasy-town-simulator/src/sim/heroes.ts",
+          "awesome-fantasy-town-simulator/src/sim/magic.ts",
+          "awesome-fantasy-town-simulator/src/sim/pathfind.ts",
+          "awesome-fantasy-town-simulator/src/sim/politics.ts",
+          "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts",
+          "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+          "awesome-fantasy-town-simulator/src/worldgen/town.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/snapshot.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/goods.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/units.ts",
+          "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+          "awesome-fantasy-town-simulator/src/sim/economy.ts",
+          "awesome-fantasy-town-simulator/src/sim/politics.ts",
+          "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/types.ts": [
+          "awesome-fantasy-town-simulator/src/content/goods.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/politics.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/sim/worker.ts": [
+          "awesome-fantasy-town-simulator/src/content/goods.ts",
+          "awesome-fantasy-town-simulator/src/content/magic.ts",
+          "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+          "awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+          "awesome-fantasy-town-simulator/src/sim/combat.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/ui/App.tsx": [
+          "awesome-fantasy-town-simulator/src/game/store.ts",
+          "awesome-fantasy-town-simulator/src/ui/hud.tsx",
+          "awesome-fantasy-town-simulator/src/ui/menus.tsx",
+          "awesome-fantasy-town-simulator/src/ui/panels.tsx"
+        ],
+        "awesome-fantasy-town-simulator/src/ui/hud.tsx": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/goods.ts",
+          "awesome-fantasy-town-simulator/src/content/magic.ts",
+          "awesome-fantasy-town-simulator/src/game/game.ts",
+          "awesome-fantasy-town-simulator/src/game/store.ts",
+          "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+          "awesome-fantasy-town-simulator/src/ui/menus.tsx"
+        ],
+        "awesome-fantasy-town-simulator/src/ui/menus.tsx": [
+          "awesome-fantasy-town-simulator/src/content/magic.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/game/game.ts",
+          "awesome-fantasy-town-simulator/src/game/saves.ts",
+          "awesome-fantasy-town-simulator/src/game/store.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/ui/panels.tsx": [
+          "awesome-fantasy-town-simulator/src/content/goods.ts",
+          "awesome-fantasy-town-simulator/src/content/magic.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/politics.ts",
+          "awesome-fantasy-town-simulator/src/content/units.ts",
+          "awesome-fantasy-town-simulator/src/game/game.ts",
+          "awesome-fantasy-town-simulator/src/game/store.ts",
+          "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts",
+          "awesome-fantasy-town-simulator/src/ui/menus.tsx"
+        ],
+        "awesome-fantasy-town-simulator/tests/determinism.test.ts": [
+          "awesome-fantasy-town-simulator/src/shared/rng.ts",
+          "awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/tools/headless.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+          "awesome-fantasy-town-simulator/src/sim/sim.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ]
+      },
+      "neighborMap": {
+        "awesome-fantasy-town-simulator/src/content/buildings.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/models.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "buildingGeometry",
+              "scaffoldGeometry",
+              "conifer",
+              "broadleaf",
+              "palm",
+              "feyTree",
+              "rock",
+              "crystal",
+              "personGeometry",
+              "unitGeometry",
+              "siteGeometry"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "TownView"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/content/peoples.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/models.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "buildingGeometry",
+              "scaffoldGeometry",
+              "conifer",
+              "broadleaf",
+              "palm",
+              "feyTree",
+              "rock",
+              "crystal",
+              "personGeometry",
+              "unitGeometry",
+              "siteGeometry"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/palette.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "BIOME_COLOR",
+              "GROUND",
+              "SAND",
+              "ROCK",
+              "MARSH",
+              "SILT",
+              "SNOW",
+              "CRATER",
+              "CLAY",
+              "SOIL",
+              "ROAD",
+              "ROAD_STONE",
+              "OWNER_COLORS",
+              "CROP"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "RealmView"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/terrain.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "VS",
+              "Heightfield",
+              "TerrainLayer"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "TownView"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/shared/names.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "personName",
+              "placeName",
+              "legendName"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "REALM_W",
+              "REALM_H",
+              "SEA_LEVEL",
+              "generateRealm"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/worldgen/town.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "generateTown"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/content/units.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "TownView"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "REALM_W",
+              "REALM_H",
+              "SEA_LEVEL",
+              "generateRealm"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/game/game.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/engine.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "Engine"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "RealmView"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "TownView"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/shared/names.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "personName",
+              "placeName",
+              "legendName"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/shared/rng.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "hashString",
+              "Rng"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/protocol/messages.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "TownView"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/sim/realmsim.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/shared/hex.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "HEX_SIZE",
+              "hexToWorld",
+              "hexNeighbors",
+              "hexDistance"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/sim/sim.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/shared/names.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "personName",
+              "placeName",
+              "legendName"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/shared/rng.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "hashString",
+              "Rng"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "REALM_W",
+              "REALM_H",
+              "SEA_LEVEL",
+              "generateRealm"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/worldgen/town.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "generateTown"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/sim/types.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/engine.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "Engine"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/fx.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "FxSystem"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "RealmView"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/terrain.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "VS",
+              "Heightfield",
+              "TerrainLayer"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "TownView"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "REALM_W",
+              "REALM_H",
+              "SEA_LEVEL",
+              "generateRealm"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/worldgen/town.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "generateTown"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/tests/determinism.test.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/shared/rng.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "hashString",
+              "Rng"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "awesome-fighter/scripts/combo-fuzz.js",
+          "language": "javascript",
+          "sizeLines": 135,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/scripts/sync-test.js",
+          "language": "javascript",
+          "sizeLines": 55,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/FightController.js",
+          "language": "javascript",
+          "sizeLines": 342,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/ai/cpu.js",
+          "language": "javascript",
+          "sizeLines": 293,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/fighters/brannoch.js",
+          "language": "javascript",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/fighters/curator.js",
+          "language": "javascript",
+          "sizeLines": 34,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/fighters/grimsby.js",
+          "language": "javascript",
+          "sizeLines": 39,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/fighters/hollis.js",
+          "language": "javascript",
+          "sizeLines": 36,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/fighters/juno.js",
+          "language": "javascript",
+          "sizeLines": 42,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/fighters/kit.js",
+          "language": "javascript",
+          "sizeLines": 42,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/fighters/ozza.js",
+          "language": "javascript",
+          "sizeLines": 42,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/fighters/tali.js",
+          "language": "javascript",
+          "sizeLines": 53,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/fighters/vesper.js",
+          "language": "javascript",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/lessons.js",
+          "language": "javascript",
+          "sizeLines": 75,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/moves.js",
+          "language": "javascript",
+          "sizeLines": 104,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/roster.js",
+          "language": "javascript",
+          "sizeLines": 30,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/trials.js",
+          "language": "javascript",
+          "sizeLines": 54,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/net/rollback.js",
+          "language": "javascript",
+          "sizeLines": 214,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/replay.js",
+          "language": "javascript",
+          "sizeLines": 102,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/sim/constants.js",
+          "language": "javascript",
+          "sizeLines": 63,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/sim/input.js",
+          "language": "javascript",
+          "sizeLines": 90,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/sim/mechanics.js",
+          "language": "javascript",
+          "sizeLines": 259,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/sim/sim.js",
+          "language": "javascript",
+          "sizeLines": 1258,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/sim/world.js",
+          "language": "javascript",
+          "sizeLines": 107,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/render/FightRenderer.js",
+          "language": "javascript",
+          "sizeLines": 413,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/render/Hud.js",
+          "language": "javascript",
+          "sizeLines": 473,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/render/models.js",
+          "language": "javascript",
+          "sizeLines": 599,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/render/toon.js",
+          "language": "javascript",
+          "sizeLines": 51,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/MoveLab.jsx",
+          "language": "javascript",
+          "sizeLines": 123,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/tests/content.test.js",
+          "language": "javascript",
+          "sizeLines": 53,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/tests/determinism.test.js",
+          "language": "javascript",
+          "sizeLines": 63,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/tests/replay.test.js",
+          "language": "javascript",
+          "sizeLines": 32,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/tests/rollback.test.js",
+          "language": "javascript",
+          "sizeLines": 14,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "awesome-fighter/scripts/combo-fuzz.js": [
+          "awesome-fighter/src/game/ai/cpu.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/sim/constants.js",
+          "awesome-fighter/src/game/sim/sim.js"
+        ],
+        "awesome-fighter/scripts/sync-test.js": [
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/net/rollback.js",
+          "awesome-fighter/src/game/sim/sim.js"
+        ],
+        "awesome-fighter/src/game/FightController.js": [
+          "awesome-fighter/src/audio/audio.js",
+          "awesome-fighter/src/game/ai/cpu.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/input/devices.js",
+          "awesome-fighter/src/game/net/rollback.js",
+          "awesome-fighter/src/game/replay.js",
+          "awesome-fighter/src/game/sim/constants.js",
+          "awesome-fighter/src/game/sim/sim.js",
+          "awesome-fighter/src/render/FightRenderer.js",
+          "awesome-fighter/src/render/Hud.js",
+          "awesome-fighter/src/render/stages.js"
+        ],
+        "awesome-fighter/src/game/ai/cpu.js": [
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/sim/constants.js",
+          "awesome-fighter/src/game/sim/mechanics.js"
+        ],
+        "awesome-fighter/src/game/content/fighters/brannoch.js": [
+          "awesome-fighter/src/game/content/moves.js"
+        ],
+        "awesome-fighter/src/game/content/fighters/curator.js": [
+          "awesome-fighter/src/game/content/moves.js"
+        ],
+        "awesome-fighter/src/game/content/fighters/grimsby.js": [
+          "awesome-fighter/src/game/content/moves.js"
+        ],
+        "awesome-fighter/src/game/content/fighters/hollis.js": [
+          "awesome-fighter/src/game/content/moves.js"
+        ],
+        "awesome-fighter/src/game/content/fighters/juno.js": [
+          "awesome-fighter/src/game/content/moves.js"
+        ],
+        "awesome-fighter/src/game/content/fighters/kit.js": [
+          "awesome-fighter/src/game/content/moves.js"
+        ],
+        "awesome-fighter/src/game/content/fighters/ozza.js": [
+          "awesome-fighter/src/game/content/moves.js"
+        ],
+        "awesome-fighter/src/game/content/fighters/tali.js": [
+          "awesome-fighter/src/game/content/moves.js"
+        ],
+        "awesome-fighter/src/game/content/fighters/vesper.js": [
+          "awesome-fighter/src/game/content/moves.js"
+        ],
+        "awesome-fighter/src/game/content/lessons.js": [],
+        "awesome-fighter/src/game/content/moves.js": [],
+        "awesome-fighter/src/game/content/roster.js": [
+          "awesome-fighter/src/game/content/fighters/brannoch.js",
+          "awesome-fighter/src/game/content/fighters/curator.js",
+          "awesome-fighter/src/game/content/fighters/grimsby.js",
+          "awesome-fighter/src/game/content/fighters/hollis.js",
+          "awesome-fighter/src/game/content/fighters/juno.js",
+          "awesome-fighter/src/game/content/fighters/kit.js",
+          "awesome-fighter/src/game/content/fighters/ozza.js",
+          "awesome-fighter/src/game/content/fighters/tali.js",
+          "awesome-fighter/src/game/content/fighters/vesper.js"
+        ],
+        "awesome-fighter/src/game/content/trials.js": [
+          "awesome-fighter/src/game/content/roster.js"
+        ],
+        "awesome-fighter/src/game/net/rollback.js": [
+          "awesome-fighter/src/game/sim/sim.js"
+        ],
+        "awesome-fighter/src/game/replay.js": [
+          "awesome-fighter/src/game/sim/sim.js"
+        ],
+        "awesome-fighter/src/game/sim/constants.js": [],
+        "awesome-fighter/src/game/sim/input.js": [
+          "awesome-fighter/src/game/sim/constants.js"
+        ],
+        "awesome-fighter/src/game/sim/mechanics.js": [
+          "awesome-fighter/src/game/content/moves.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/sim/constants.js",
+          "awesome-fighter/src/game/sim/world.js"
+        ],
+        "awesome-fighter/src/game/sim/sim.js": [
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/sim/constants.js",
+          "awesome-fighter/src/game/sim/input.js",
+          "awesome-fighter/src/game/sim/mechanics.js",
+          "awesome-fighter/src/game/sim/world.js"
+        ],
+        "awesome-fighter/src/game/sim/world.js": [
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/sim/constants.js"
+        ],
+        "awesome-fighter/src/render/FightRenderer.js": [
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/sim/mechanics.js",
+          "awesome-fighter/src/render/models.js",
+          "awesome-fighter/src/render/stages.js",
+          "awesome-fighter/src/render/toon.js"
+        ],
+        "awesome-fighter/src/render/Hud.js": [
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/sim/constants.js",
+          "awesome-fighter/src/game/sim/input.js",
+          "awesome-fighter/src/game/sim/mechanics.js",
+          "awesome-fighter/src/game/sim/sim.js",
+          "awesome-fighter/src/game/sim/world.js"
+        ],
+        "awesome-fighter/src/render/models.js": [
+          "awesome-fighter/src/render/toon.js"
+        ],
+        "awesome-fighter/src/render/toon.js": [],
+        "awesome-fighter/src/ui/MoveLab.jsx": [
+          "awesome-fighter/src/game/content/moves.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/render/models.js"
+        ],
+        "awesome-fighter/tests/content.test.js": [
+          "awesome-fighter/scripts/combo-fuzz.js",
+          "awesome-fighter/src/game/content/lessons.js",
+          "awesome-fighter/src/game/content/moves.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/content/story.js",
+          "awesome-fighter/src/game/content/trials.js"
+        ],
+        "awesome-fighter/tests/determinism.test.js": [
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/sim/sim.js"
+        ],
+        "awesome-fighter/tests/replay.test.js": [
+          "awesome-fighter/src/game/replay.js",
+          "awesome-fighter/src/game/sim/sim.js"
+        ],
+        "awesome-fighter/tests/rollback.test.js": [
+          "awesome-fighter/scripts/sync-test.js"
+        ]
+      },
+      "neighborMap": {
+        "awesome-fighter/src/game/FightController.js": [
+          {
+            "path": "awesome-fighter/src/audio/audio.js",
+            "batchIndex": 5,
+            "symbols": [
+              "settings",
+              "audioCtx",
+              "applyVolumes",
+              "playSfx",
+              "say",
+              "Music",
+              "music",
+              "EventAudio"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/game/input/devices.js",
+            "batchIndex": 5,
+            "symbols": [
+              "ACTIONS",
+              "ACTION_LABEL",
+              "DEFAULT_KEYS",
+              "DEFAULT_PAD",
+              "loadControls",
+              "saveControls",
+              "input",
+              "MenuNav"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/render/stages.js",
+            "batchIndex": 5,
+            "symbols": [
+              "STAGES",
+              "STAGE_IDS",
+              "homeStage",
+              "buildStage"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/ui/FightScreen.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "FightScreen",
+              "MoveList"
+            ]
+          }
+        ],
+        "awesome-fighter/src/game/content/lessons.js": [
+          {
+            "path": "awesome-fighter/src/ui/App.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "GAME_NAME",
+              "App"
+            ]
+          }
+        ],
+        "awesome-fighter/src/game/content/moves.js": [
+          {
+            "path": "awesome-fighter/src/ui/FightScreen.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "FightScreen",
+              "MoveList"
+            ]
+          }
+        ],
+        "awesome-fighter/src/game/content/roster.js": [
+          {
+            "path": "awesome-fighter/src/ui/App.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "GAME_NAME",
+              "App"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/ui/Arcade.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "StoryPanels",
+              "VersusSplash",
+              "Arcade"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/ui/CharSelect.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "CharSelect"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/ui/Couch.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "KingOfTheCouch",
+              "VoltParty",
+              "TeamGauntlet",
+              "Survival"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/ui/FightScreen.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "FightScreen",
+              "MoveList"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/ui/FighterPreview.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "FighterPreview"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/ui/Online.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "Online"
+            ]
+          }
+        ],
+        "awesome-fighter/src/game/content/trials.js": [
+          {
+            "path": "awesome-fighter/src/ui/FightScreen.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "FightScreen",
+              "MoveList"
+            ]
+          }
+        ],
+        "awesome-fighter/src/game/replay.js": [
+          {
+            "path": "awesome-fighter/src/ui/App.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "GAME_NAME",
+              "App"
+            ]
+          }
+        ],
+        "awesome-fighter/src/game/sim/constants.js": [
+          {
+            "path": "awesome-fighter/src/game/input/devices.js",
+            "batchIndex": 5,
+            "symbols": [
+              "ACTIONS",
+              "ACTION_LABEL",
+              "DEFAULT_KEYS",
+              "DEFAULT_PAD",
+              "loadControls",
+              "saveControls",
+              "input",
+              "MenuNav"
+            ]
+          }
+        ],
+        "awesome-fighter/src/game/sim/sim.js": [
+          {
+            "path": "awesome-fighter/src/ui/App.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "GAME_NAME",
+              "App"
+            ]
+          }
+        ],
+        "awesome-fighter/src/render/FightRenderer.js": [
+          {
+            "path": "awesome-fighter/src/render/stages.js",
+            "batchIndex": 5,
+            "symbols": [
+              "STAGES",
+              "STAGE_IDS",
+              "homeStage",
+              "buildStage"
+            ]
+          }
+        ],
+        "awesome-fighter/src/render/models.js": [
+          {
+            "path": "awesome-fighter/src/ui/FighterPreview.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "FighterPreview"
+            ]
+          }
+        ],
+        "awesome-fighter/src/render/toon.js": [
+          {
+            "path": "awesome-fighter/src/render/stages.js",
+            "batchIndex": 5,
+            "symbols": [
+              "STAGES",
+              "STAGE_IDS",
+              "homeStage",
+              "buildStage"
+            ]
+          }
+        ],
+        "awesome-fighter/src/ui/MoveLab.jsx": [
+          {
+            "path": "awesome-fighter/src/ui/App.jsx",
+            "batchIndex": 5,
+            "symbols": [
+              "GAME_NAME",
+              "App"
+            ]
+          }
+        ],
+        "awesome-fighter/tests/content.test.js": [
+          {
+            "path": "awesome-fighter/src/game/content/story.js",
+            "batchIndex": 5,
+            "symbols": [
+              "STORY",
+              "VS_LINES"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": "awesome-shooter/scripts/validate-levels.js",
+          "language": "javascript",
+          "sizeLines": 13,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/audio/audio.js",
+          "language": "javascript",
+          "sizeLines": 326,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/Game.js",
+          "language": "javascript",
+          "sizeLines": 1265,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/augments.js",
+          "language": "javascript",
+          "sizeLines": 11,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/bosses.js",
+          "language": "javascript",
+          "sizeLines": 261,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/collision.js",
+          "language": "javascript",
+          "sizeLines": 276,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/constants.js",
+          "language": "javascript",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/enemies.js",
+          "language": "javascript",
+          "sizeLines": 665,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/input.js",
+          "language": "javascript",
+          "sizeLines": 87,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/levelRuntime.js",
+          "language": "javascript",
+          "sizeLines": 615,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/navgrid.js",
+          "language": "javascript",
+          "sizeLines": 155,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/player.js",
+          "language": "javascript",
+          "sizeLines": 381,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/projectiles.js",
+          "language": "javascript",
+          "sizeLines": 217,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/game/weapons.js",
+          "language": "javascript",
+          "sizeLines": 365,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/levels/builder.js",
+          "language": "javascript",
+          "sizeLines": 99,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/levels/index.js",
+          "language": "javascript",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/levels/l1_intake.js",
+          "language": "javascript",
+          "sizeLines": 146,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/levels/l2_smelt.js",
+          "language": "javascript",
+          "sizeLines": 120,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/levels/l3_coolant.js",
+          "language": "javascript",
+          "sizeLines": 118,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "awesome-shooter/scripts/validate-levels.js": [
+          "awesome-shooter/src/levels/index.js",
+          "awesome-shooter/src/levels/validate.js"
+        ],
+        "awesome-shooter/src/audio/audio.js": [],
+        "awesome-shooter/src/game/Game.js": [
+          "awesome-shooter/src/audio/audio.js",
+          "awesome-shooter/src/game/augments.js",
+          "awesome-shooter/src/game/bosses.js",
+          "awesome-shooter/src/game/collision.js",
+          "awesome-shooter/src/game/constants.js",
+          "awesome-shooter/src/game/enemies.js",
+          "awesome-shooter/src/game/input.js",
+          "awesome-shooter/src/game/levelRuntime.js",
+          "awesome-shooter/src/game/navgrid.js",
+          "awesome-shooter/src/game/player.js",
+          "awesome-shooter/src/game/projectiles.js",
+          "awesome-shooter/src/game/weapons.js",
+          "awesome-shooter/src/levels/builder.js",
+          "awesome-shooter/src/render/effects.js",
+          "awesome-shooter/src/render/hud.js",
+          "awesome-shooter/src/render/levelMesh.js",
+          "awesome-shooter/src/render/post.js",
+          "awesome-shooter/src/render/toon.js",
+          "awesome-shooter/src/render/viewmodel.js"
+        ],
+        "awesome-shooter/src/game/augments.js": [],
+        "awesome-shooter/src/game/bosses.js": [
+          "awesome-shooter/src/game/enemies.js"
+        ],
+        "awesome-shooter/src/game/collision.js": [],
+        "awesome-shooter/src/game/constants.js": [],
+        "awesome-shooter/src/game/enemies.js": [
+          "awesome-shooter/src/render/enemyModels.js"
+        ],
+        "awesome-shooter/src/game/input.js": [],
+        "awesome-shooter/src/game/levelRuntime.js": [
+          "awesome-shooter/src/game/collision.js",
+          "awesome-shooter/src/game/constants.js",
+          "awesome-shooter/src/game/weapons.js",
+          "awesome-shooter/src/render/levelMesh.js",
+          "awesome-shooter/src/render/toon.js"
+        ],
+        "awesome-shooter/src/game/navgrid.js": [
+          "awesome-shooter/src/game/collision.js"
+        ],
+        "awesome-shooter/src/game/player.js": [
+          "awesome-shooter/src/game/constants.js"
+        ],
+        "awesome-shooter/src/game/projectiles.js": [
+          "awesome-shooter/src/game/constants.js",
+          "awesome-shooter/src/render/toon.js"
+        ],
+        "awesome-shooter/src/game/weapons.js": [],
+        "awesome-shooter/src/levels/builder.js": [],
+        "awesome-shooter/src/levels/index.js": [
+          "awesome-shooter/src/levels/l1_intake.js",
+          "awesome-shooter/src/levels/l2_smelt.js",
+          "awesome-shooter/src/levels/l3_coolant.js",
+          "awesome-shooter/src/levels/l4_spindle.js",
+          "awesome-shooter/src/levels/l5_heart.js"
+        ],
+        "awesome-shooter/src/levels/l1_intake.js": [
+          "awesome-shooter/src/levels/builder.js"
+        ],
+        "awesome-shooter/src/levels/l2_smelt.js": [
+          "awesome-shooter/src/levels/builder.js"
+        ],
+        "awesome-shooter/src/levels/l3_coolant.js": [
+          "awesome-shooter/src/levels/builder.js"
+        ]
+      },
+      "neighborMap": {
+        "awesome-shooter/scripts/validate-levels.js": [
+          {
+            "path": "awesome-shooter/src/levels/validate.js",
+            "batchIndex": 4,
+            "symbols": [
+              "buildWorld",
+              "validateLevel"
+            ]
+          }
+        ],
+        "awesome-shooter/src/audio/audio.js": [
+          {
+            "path": "awesome-shooter/src/ui/App.jsx",
+            "batchIndex": 4,
+            "symbols": [
+              "App"
+            ]
+          }
+        ],
+        "awesome-shooter/src/game/Game.js": [
+          {
+            "path": "awesome-shooter/src/render/effects.js",
+            "batchIndex": 4,
+            "symbols": [
+              "Effects"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/render/hud.js",
+            "batchIndex": 4,
+            "symbols": [
+              "Hud",
+              "fmtTime"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/render/levelMesh.js",
+            "batchIndex": 4,
+            "symbols": [
+              "MATS",
+              "materialFor",
+              "brushGeometry",
+              "buildGeometry",
+              "buildLevelMeshes",
+              "brushMesh"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/render/post.js",
+            "batchIndex": 4,
+            "symbols": [
+              "RetroPass"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/render/toon.js",
+            "batchIndex": 4,
+            "symbols": [
+              "gradientMap",
+              "toon",
+              "OUTLINE",
+              "glow",
+              "additive",
+              "outlined"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/render/viewmodel.js",
+            "batchIndex": 4,
+            "symbols": [
+              "ViewModel"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/ui/App.jsx",
+            "batchIndex": 4,
+            "symbols": [
+              "App"
+            ]
+          }
+        ],
+        "awesome-shooter/src/game/collision.js": [
+          {
+            "path": "awesome-shooter/src/levels/validate.js",
+            "batchIndex": 4,
+            "symbols": [
+              "buildWorld",
+              "validateLevel"
+            ]
+          },
+          {
+            "path": "awesome-shooter/tests/collision.test.js",
+            "batchIndex": 4,
+            "symbols": []
+          },
+          {
+            "path": "awesome-shooter/tests/movement.test.js",
+            "batchIndex": 4,
+            "symbols": []
+          },
+          {
+            "path": "awesome-shooter/tests/nav.test.js",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "awesome-shooter/src/game/constants.js": [
+          {
+            "path": "awesome-shooter/src/render/hud.js",
+            "batchIndex": 4,
+            "symbols": [
+              "Hud",
+              "fmtTime"
+            ]
+          },
+          {
+            "path": "awesome-shooter/tests/movement.test.js",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "awesome-shooter/src/game/enemies.js": [
+          {
+            "path": "awesome-shooter/src/render/enemyModels.js",
+            "batchIndex": 4,
+            "symbols": [
+              "MODELS",
+              "buildModel"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/validate.js",
+            "batchIndex": 4,
+            "symbols": [
+              "buildWorld",
+              "validateLevel"
+            ]
+          }
+        ],
+        "awesome-shooter/src/game/levelRuntime.js": [
+          {
+            "path": "awesome-shooter/src/render/levelMesh.js",
+            "batchIndex": 4,
+            "symbols": [
+              "MATS",
+              "materialFor",
+              "brushGeometry",
+              "buildGeometry",
+              "buildLevelMeshes",
+              "brushMesh"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/render/toon.js",
+            "batchIndex": 4,
+            "symbols": [
+              "gradientMap",
+              "toon",
+              "OUTLINE",
+              "glow",
+              "additive",
+              "outlined"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/validate.js",
+            "batchIndex": 4,
+            "symbols": [
+              "buildWorld",
+              "validateLevel"
+            ]
+          }
+        ],
+        "awesome-shooter/src/game/navgrid.js": [
+          {
+            "path": "awesome-shooter/tests/nav.test.js",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "awesome-shooter/src/game/player.js": [
+          {
+            "path": "awesome-shooter/tests/movement.test.js",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "awesome-shooter/src/game/projectiles.js": [
+          {
+            "path": "awesome-shooter/src/render/toon.js",
+            "batchIndex": 4,
+            "symbols": [
+              "gradientMap",
+              "toon",
+              "OUTLINE",
+              "glow",
+              "additive",
+              "outlined"
+            ]
+          }
+        ],
+        "awesome-shooter/src/game/weapons.js": [
+          {
+            "path": "awesome-shooter/src/levels/validate.js",
+            "batchIndex": 4,
+            "symbols": [
+              "buildWorld",
+              "validateLevel"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/render/hud.js",
+            "batchIndex": 4,
+            "symbols": [
+              "Hud",
+              "fmtTime"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/ui/App.jsx",
+            "batchIndex": 4,
+            "symbols": [
+              "App"
+            ]
+          }
+        ],
+        "awesome-shooter/src/levels/builder.js": [
+          {
+            "path": "awesome-shooter/src/levels/l4_spindle.js",
+            "batchIndex": 4,
+            "symbols": [
+              "default"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/l5_heart.js",
+            "batchIndex": 4,
+            "symbols": [
+              "default"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/validate.js",
+            "batchIndex": 4,
+            "symbols": [
+              "buildWorld",
+              "validateLevel"
+            ]
+          },
+          {
+            "path": "awesome-shooter/tests/nav.test.js",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "awesome-shooter/src/levels/index.js": [
+          {
+            "path": "awesome-shooter/src/levels/l4_spindle.js",
+            "batchIndex": 4,
+            "symbols": [
+              "default"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/l5_heart.js",
+            "batchIndex": 4,
+            "symbols": [
+              "default"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/ui/App.jsx",
+            "batchIndex": 4,
+            "symbols": [
+              "App"
+            ]
+          },
+          {
+            "path": "awesome-shooter/tests/levels.test.js",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 4,
+      "files": [
+        {
+          "path": "awesome-shooter/src/levels/l4_spindle.js",
+          "language": "javascript",
+          "sizeLines": 180,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/levels/l5_heart.js",
+          "language": "javascript",
+          "sizeLines": 177,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/levels/validate.js",
+          "language": "javascript",
+          "sizeLines": 144,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/main.jsx",
+          "language": "javascript",
+          "sizeLines": 5,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/render/effects.js",
+          "language": "javascript",
+          "sizeLines": 249,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/render/enemyModels.js",
+          "language": "javascript",
+          "sizeLines": 219,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/render/hud.js",
+          "language": "javascript",
+          "sizeLines": 316,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/render/levelMesh.js",
+          "language": "javascript",
+          "sizeLines": 125,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/render/post.js",
+          "language": "javascript",
+          "sizeLines": 36,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/render/textures.js",
+          "language": "javascript",
+          "sizeLines": 78,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/render/toon.js",
+          "language": "javascript",
+          "sizeLines": 44,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/render/viewmodel.js",
+          "language": "javascript",
+          "sizeLines": 161,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/ui/App.jsx",
+          "language": "javascript",
+          "sizeLines": 282,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/ui/save.js",
+          "language": "javascript",
+          "sizeLines": 9,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/tests/collision.test.js",
+          "language": "javascript",
+          "sizeLines": 62,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/tests/levels.test.js",
+          "language": "javascript",
+          "sizeLines": 34,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/tests/movement.test.js",
+          "language": "javascript",
+          "sizeLines": 65,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/tests/nav.test.js",
+          "language": "javascript",
+          "sizeLines": 51,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "awesome-shooter/src/levels/l4_spindle.js": [
+          "awesome-shooter/src/levels/builder.js"
+        ],
+        "awesome-shooter/src/levels/l5_heart.js": [
+          "awesome-shooter/src/levels/builder.js"
+        ],
+        "awesome-shooter/src/levels/validate.js": [
+          "awesome-shooter/src/game/collision.js",
+          "awesome-shooter/src/game/enemies.js",
+          "awesome-shooter/src/game/levelRuntime.js",
+          "awesome-shooter/src/game/weapons.js",
+          "awesome-shooter/src/levels/builder.js"
+        ],
+        "awesome-shooter/src/main.jsx": [
+          "awesome-shooter/src/index.css",
+          "awesome-shooter/src/ui/App.jsx"
+        ],
+        "awesome-shooter/src/render/effects.js": [
+          "awesome-shooter/src/render/toon.js"
+        ],
+        "awesome-shooter/src/render/enemyModels.js": [
+          "awesome-shooter/src/render/toon.js"
+        ],
+        "awesome-shooter/src/render/hud.js": [
+          "awesome-shooter/src/game/constants.js",
+          "awesome-shooter/src/game/weapons.js"
+        ],
+        "awesome-shooter/src/render/levelMesh.js": [
+          "awesome-shooter/src/render/textures.js",
+          "awesome-shooter/src/render/toon.js"
+        ],
+        "awesome-shooter/src/render/post.js": [],
+        "awesome-shooter/src/render/textures.js": [],
+        "awesome-shooter/src/render/toon.js": [],
+        "awesome-shooter/src/render/viewmodel.js": [
+          "awesome-shooter/src/render/toon.js"
+        ],
+        "awesome-shooter/src/ui/App.jsx": [
+          "awesome-shooter/src/audio/audio.js",
+          "awesome-shooter/src/game/Game.js",
+          "awesome-shooter/src/game/weapons.js",
+          "awesome-shooter/src/levels/index.js",
+          "awesome-shooter/src/render/hud.js",
+          "awesome-shooter/src/ui/save.js"
+        ],
+        "awesome-shooter/src/ui/save.js": [],
+        "awesome-shooter/tests/collision.test.js": [
+          "awesome-shooter/src/game/collision.js"
+        ],
+        "awesome-shooter/tests/levels.test.js": [
+          "awesome-shooter/src/levels/index.js",
+          "awesome-shooter/src/levels/validate.js"
+        ],
+        "awesome-shooter/tests/movement.test.js": [
+          "awesome-shooter/src/game/collision.js",
+          "awesome-shooter/src/game/constants.js",
+          "awesome-shooter/src/game/player.js"
+        ],
+        "awesome-shooter/tests/nav.test.js": [
+          "awesome-shooter/src/game/collision.js",
+          "awesome-shooter/src/game/navgrid.js",
+          "awesome-shooter/src/levels/builder.js"
+        ]
+      },
+      "neighborMap": {
+        "awesome-shooter/src/levels/l4_spindle.js": [
+          {
+            "path": "awesome-shooter/src/levels/builder.js",
+            "batchIndex": 3,
+            "symbols": [
+              "createBuilder",
+              "orbit",
+              "ring",
+              "line"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/index.js",
+            "batchIndex": 3,
+            "symbols": [
+              "LEVELS",
+              "startLoadout"
+            ]
+          }
+        ],
+        "awesome-shooter/src/levels/l5_heart.js": [
+          {
+            "path": "awesome-shooter/src/levels/builder.js",
+            "batchIndex": 3,
+            "symbols": [
+              "createBuilder",
+              "orbit",
+              "ring",
+              "line"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/index.js",
+            "batchIndex": 3,
+            "symbols": [
+              "LEVELS",
+              "startLoadout"
+            ]
+          }
+        ],
+        "awesome-shooter/src/levels/validate.js": [
+          {
+            "path": "awesome-shooter/src/game/collision.js",
+            "batchIndex": 3,
+            "symbols": [
+              "makeSolid",
+              "surfaceTop",
+              "CollisionWorld"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/enemies.js",
+            "batchIndex": 3,
+            "symbols": [
+              "DEFS",
+              "Enemy",
+              "BRAINS",
+              "ANIMS"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/levelRuntime.js",
+            "batchIndex": 3,
+            "symbols": [
+              "LevelRuntime",
+              "PICKUPS"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/weapons.js",
+            "batchIndex": 3,
+            "symbols": [
+              "WEAPONS",
+              "WEAPON_ORDER",
+              "Arsenal"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/builder.js",
+            "batchIndex": 3,
+            "symbols": [
+              "createBuilder",
+              "orbit",
+              "ring",
+              "line"
+            ]
+          },
+          {
+            "path": "awesome-shooter/scripts/validate-levels.js",
+            "batchIndex": 3,
+            "symbols": []
+          }
+        ],
+        "awesome-shooter/src/main.jsx": [
+          {
+            "path": "awesome-shooter/src/index.css",
+            "batchIndex": 14,
+            "symbols": []
+          }
+        ],
+        "awesome-shooter/src/render/effects.js": [
+          {
+            "path": "awesome-shooter/src/game/Game.js",
+            "batchIndex": 3,
+            "symbols": [
+              "Game"
+            ]
+          }
+        ],
+        "awesome-shooter/src/render/enemyModels.js": [
+          {
+            "path": "awesome-shooter/src/game/enemies.js",
+            "batchIndex": 3,
+            "symbols": [
+              "DEFS",
+              "Enemy",
+              "BRAINS",
+              "ANIMS"
+            ]
+          }
+        ],
+        "awesome-shooter/src/render/hud.js": [
+          {
+            "path": "awesome-shooter/src/game/constants.js",
+            "batchIndex": 3,
+            "symbols": [
+              "TICK",
+              "MOVE",
+              "PLAYER",
+              "AMMO_MAX",
+              "KEY_COLORS",
+              "COLORS"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/weapons.js",
+            "batchIndex": 3,
+            "symbols": [
+              "WEAPONS",
+              "WEAPON_ORDER",
+              "Arsenal"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/Game.js",
+            "batchIndex": 3,
+            "symbols": [
+              "Game"
+            ]
+          }
+        ],
+        "awesome-shooter/src/render/levelMesh.js": [
+          {
+            "path": "awesome-shooter/src/game/Game.js",
+            "batchIndex": 3,
+            "symbols": [
+              "Game"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/levelRuntime.js",
+            "batchIndex": 3,
+            "symbols": [
+              "LevelRuntime",
+              "PICKUPS"
+            ]
+          }
+        ],
+        "awesome-shooter/src/render/post.js": [
+          {
+            "path": "awesome-shooter/src/game/Game.js",
+            "batchIndex": 3,
+            "symbols": [
+              "Game"
+            ]
+          }
+        ],
+        "awesome-shooter/src/render/toon.js": [
+          {
+            "path": "awesome-shooter/src/game/Game.js",
+            "batchIndex": 3,
+            "symbols": [
+              "Game"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/levelRuntime.js",
+            "batchIndex": 3,
+            "symbols": [
+              "LevelRuntime",
+              "PICKUPS"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/projectiles.js",
+            "batchIndex": 3,
+            "symbols": [
+              "Projectiles",
+              "segCapsule"
+            ]
+          }
+        ],
+        "awesome-shooter/src/render/viewmodel.js": [
+          {
+            "path": "awesome-shooter/src/game/Game.js",
+            "batchIndex": 3,
+            "symbols": [
+              "Game"
+            ]
+          }
+        ],
+        "awesome-shooter/src/ui/App.jsx": [
+          {
+            "path": "awesome-shooter/src/audio/audio.js",
+            "batchIndex": 3,
+            "symbols": [
+              "settings",
+              "resume",
+              "applyVolumes",
+              "setListener",
+              "audio",
+              "music$"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/Game.js",
+            "batchIndex": 3,
+            "symbols": [
+              "Game"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/weapons.js",
+            "batchIndex": 3,
+            "symbols": [
+              "WEAPONS",
+              "WEAPON_ORDER",
+              "Arsenal"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/index.js",
+            "batchIndex": 3,
+            "symbols": [
+              "LEVELS",
+              "startLoadout"
+            ]
+          }
+        ],
+        "awesome-shooter/tests/collision.test.js": [
+          {
+            "path": "awesome-shooter/src/game/collision.js",
+            "batchIndex": 3,
+            "symbols": [
+              "makeSolid",
+              "surfaceTop",
+              "CollisionWorld"
+            ]
+          }
+        ],
+        "awesome-shooter/tests/levels.test.js": [
+          {
+            "path": "awesome-shooter/src/levels/index.js",
+            "batchIndex": 3,
+            "symbols": [
+              "LEVELS",
+              "startLoadout"
+            ]
+          }
+        ],
+        "awesome-shooter/tests/movement.test.js": [
+          {
+            "path": "awesome-shooter/src/game/collision.js",
+            "batchIndex": 3,
+            "symbols": [
+              "makeSolid",
+              "surfaceTop",
+              "CollisionWorld"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/constants.js",
+            "batchIndex": 3,
+            "symbols": [
+              "TICK",
+              "MOVE",
+              "PLAYER",
+              "AMMO_MAX",
+              "KEY_COLORS",
+              "COLORS"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/player.js",
+            "batchIndex": 3,
+            "symbols": [
+              "Player"
+            ]
+          }
+        ],
+        "awesome-shooter/tests/nav.test.js": [
+          {
+            "path": "awesome-shooter/src/game/collision.js",
+            "batchIndex": 3,
+            "symbols": [
+              "makeSolid",
+              "surfaceTop",
+              "CollisionWorld"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/game/navgrid.js",
+            "batchIndex": 3,
+            "symbols": [
+              "NavGrid"
+            ]
+          },
+          {
+            "path": "awesome-shooter/src/levels/builder.js",
+            "batchIndex": 3,
+            "symbols": [
+              "createBuilder",
+              "orbit",
+              "ring",
+              "line"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 5,
+      "files": [
+        {
+          "path": "awesome-fighter/src/App.jsx",
+          "language": "javascript",
+          "sizeLines": 2,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/audio/audio.js",
+          "language": "javascript",
+          "sizeLines": 382,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/content/story.js",
+          "language": "javascript",
+          "sizeLines": 58,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/input/devices.js",
+          "language": "javascript",
+          "sizeLines": 115,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/game/net/transport.js",
+          "language": "javascript",
+          "sizeLines": 98,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/main.jsx",
+          "language": "javascript",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/render/stages.js",
+          "language": "javascript",
+          "sizeLines": 360,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/App.jsx",
+          "language": "javascript",
+          "sizeLines": 255,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/Arcade.jsx",
+          "language": "javascript",
+          "sizeLines": 162,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/CharSelect.jsx",
+          "language": "javascript",
+          "sizeLines": 108,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/Couch.jsx",
+          "language": "javascript",
+          "sizeLines": 225,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/FightScreen.jsx",
+          "language": "javascript",
+          "sizeLines": 350,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/FighterPreview.jsx",
+          "language": "javascript",
+          "sizeLines": 54,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/Online.jsx",
+          "language": "javascript",
+          "sizeLines": 184,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/Options.jsx",
+          "language": "javascript",
+          "sizeLines": 99,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/ui/profile.js",
+          "language": "javascript",
+          "sizeLines": 64,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "awesome-fighter/src/App.jsx": [
+          "awesome-fighter/src/ui/App.jsx"
+        ],
+        "awesome-fighter/src/audio/audio.js": [],
+        "awesome-fighter/src/game/content/story.js": [],
+        "awesome-fighter/src/game/input/devices.js": [
+          "awesome-fighter/src/game/sim/constants.js"
+        ],
+        "awesome-fighter/src/game/net/transport.js": [],
+        "awesome-fighter/src/main.jsx": [
+          "awesome-fighter/src/index.css",
+          "awesome-fighter/src/ui/App.jsx"
+        ],
+        "awesome-fighter/src/render/stages.js": [
+          "awesome-fighter/src/render/toon.js"
+        ],
+        "awesome-fighter/src/ui/App.jsx": [
+          "awesome-fighter/src/audio/audio.js",
+          "awesome-fighter/src/game/content/lessons.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/content/story.js",
+          "awesome-fighter/src/game/input/devices.js",
+          "awesome-fighter/src/game/replay.js",
+          "awesome-fighter/src/game/sim/sim.js",
+          "awesome-fighter/src/ui/Arcade.jsx",
+          "awesome-fighter/src/ui/CharSelect.jsx",
+          "awesome-fighter/src/ui/Couch.jsx",
+          "awesome-fighter/src/ui/FightScreen.jsx",
+          "awesome-fighter/src/ui/FighterPreview.jsx",
+          "awesome-fighter/src/ui/MoveLab.jsx",
+          "awesome-fighter/src/ui/Online.jsx",
+          "awesome-fighter/src/ui/Options.jsx",
+          "awesome-fighter/src/ui/profile.js"
+        ],
+        "awesome-fighter/src/ui/Arcade.jsx": [
+          "awesome-fighter/src/audio/audio.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/content/story.js",
+          "awesome-fighter/src/render/stages.js",
+          "awesome-fighter/src/ui/CharSelect.jsx",
+          "awesome-fighter/src/ui/FightScreen.jsx",
+          "awesome-fighter/src/ui/FighterPreview.jsx",
+          "awesome-fighter/src/ui/profile.js"
+        ],
+        "awesome-fighter/src/ui/CharSelect.jsx": [
+          "awesome-fighter/src/audio/audio.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/render/stages.js",
+          "awesome-fighter/src/ui/FighterPreview.jsx",
+          "awesome-fighter/src/ui/profile.js"
+        ],
+        "awesome-fighter/src/ui/Couch.jsx": [
+          "awesome-fighter/src/audio/audio.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/render/stages.js",
+          "awesome-fighter/src/ui/Arcade.jsx",
+          "awesome-fighter/src/ui/CharSelect.jsx",
+          "awesome-fighter/src/ui/FightScreen.jsx",
+          "awesome-fighter/src/ui/profile.js"
+        ],
+        "awesome-fighter/src/ui/FightScreen.jsx": [
+          "awesome-fighter/src/audio/audio.js",
+          "awesome-fighter/src/game/FightController.js",
+          "awesome-fighter/src/game/content/moves.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/content/trials.js",
+          "awesome-fighter/src/game/input/devices.js",
+          "awesome-fighter/src/ui/profile.js"
+        ],
+        "awesome-fighter/src/ui/FighterPreview.jsx": [
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/render/models.js"
+        ],
+        "awesome-fighter/src/ui/Online.jsx": [
+          "awesome-fighter/src/audio/audio.js",
+          "awesome-fighter/src/game/content/roster.js",
+          "awesome-fighter/src/game/net/transport.js",
+          "awesome-fighter/src/render/stages.js",
+          "awesome-fighter/src/ui/FightScreen.jsx",
+          "awesome-fighter/src/ui/FighterPreview.jsx",
+          "awesome-fighter/src/ui/profile.js"
+        ],
+        "awesome-fighter/src/ui/Options.jsx": [
+          "awesome-fighter/src/audio/audio.js",
+          "awesome-fighter/src/game/input/devices.js",
+          "awesome-fighter/src/ui/profile.js"
+        ],
+        "awesome-fighter/src/ui/profile.js": [
+          "awesome-fighter/src/audio/audio.js"
+        ]
+      },
+      "neighborMap": {
+        "awesome-fighter/src/audio/audio.js": [
+          {
+            "path": "awesome-fighter/src/game/FightController.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FightController"
+            ]
+          }
+        ],
+        "awesome-fighter/src/game/content/story.js": [
+          {
+            "path": "awesome-fighter/tests/content.test.js",
+            "batchIndex": 2,
+            "symbols": []
+          }
+        ],
+        "awesome-fighter/src/game/input/devices.js": [
+          {
+            "path": "awesome-fighter/src/game/sim/constants.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FPS",
+              "SUB",
+              "px",
+              "STAGE_HALF",
+              "MAX_SEPARATION",
+              "GRAVITY",
+              "ROUND_FRAMES",
+              "INTRO_FRAMES",
+              "KO_FRAMES",
+              "DEFAULT_HEALTH",
+              "VOLT_BAR",
+              "VOLT_MAX",
+              "B",
+              "ATTACK_BTNS",
+              "ALL_BTNS",
+              "HITSTOP",
+              "COUNTER_HITSTOP_BONUS",
+              "PUNISH_HITSTOP_BONUS",
+              "SNAP",
+              "VOLT_CANCEL_COST",
+              "VOLT_CANCEL_SLOW",
+              "SHATTER_COST",
+              "EX_COST",
+              "REDLINE_PCT",
+              "SIMPLE_DAMAGE_PCT",
+              "THROW_TECH_WINDOW",
+              "SUPER_FREEZE",
+              "FINALE_CINE"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/game/FightController.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FightController"
+            ]
+          }
+        ],
+        "awesome-fighter/src/main.jsx": [
+          {
+            "path": "awesome-fighter/src/index.css",
+            "batchIndex": 14,
+            "symbols": []
+          }
+        ],
+        "awesome-fighter/src/render/stages.js": [
+          {
+            "path": "awesome-fighter/src/render/toon.js",
+            "batchIndex": 2,
+            "symbols": [
+              "gradientMap",
+              "toon",
+              "OUTLINE",
+              "withOutline",
+              "mesh",
+              "glow",
+              "additive"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/game/FightController.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FightController"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/render/FightRenderer.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FightRenderer",
+              "hitboxesForOverlay",
+              "glow"
+            ]
+          }
+        ],
+        "awesome-fighter/src/ui/App.jsx": [
+          {
+            "path": "awesome-fighter/src/game/content/lessons.js",
+            "batchIndex": 2,
+            "symbols": [
+              "LESSONS"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/game/content/roster.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FIGHTERS",
+              "PLAYABLE",
+              "MOVES",
+              "getFighter",
+              "getMove",
+              "SYSTEM"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/game/replay.js",
+            "batchIndex": 2,
+            "symbols": [
+              "Recorder",
+              "rle",
+              "unrle",
+              "loadReplays",
+              "saveReplay",
+              "deleteReplay",
+              "ReplayPlayer"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/game/sim/sim.js",
+            "batchIndex": 2,
+            "symbols": [
+              "SIM_VERSION",
+              "createMatch",
+              "step",
+              "cloneState",
+              "checksum",
+              "frameKind",
+              "isActionable",
+              "moveFor",
+              "SUB"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/ui/MoveLab.jsx",
+            "batchIndex": 2,
+            "symbols": [
+              "MoveLab"
+            ]
+          }
+        ],
+        "awesome-fighter/src/ui/Arcade.jsx": [
+          {
+            "path": "awesome-fighter/src/game/content/roster.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FIGHTERS",
+              "PLAYABLE",
+              "MOVES",
+              "getFighter",
+              "getMove",
+              "SYSTEM"
+            ]
+          }
+        ],
+        "awesome-fighter/src/ui/CharSelect.jsx": [
+          {
+            "path": "awesome-fighter/src/game/content/roster.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FIGHTERS",
+              "PLAYABLE",
+              "MOVES",
+              "getFighter",
+              "getMove",
+              "SYSTEM"
+            ]
+          }
+        ],
+        "awesome-fighter/src/ui/Couch.jsx": [
+          {
+            "path": "awesome-fighter/src/game/content/roster.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FIGHTERS",
+              "PLAYABLE",
+              "MOVES",
+              "getFighter",
+              "getMove",
+              "SYSTEM"
+            ]
+          }
+        ],
+        "awesome-fighter/src/ui/FightScreen.jsx": [
+          {
+            "path": "awesome-fighter/src/game/FightController.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FightController"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/game/content/moves.js",
+            "batchIndex": 2,
+            "symbols": [
+              "move",
+              "universalNormals",
+              "superMoves",
+              "frameData"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/game/content/roster.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FIGHTERS",
+              "PLAYABLE",
+              "MOVES",
+              "getFighter",
+              "getMove",
+              "SYSTEM"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/game/content/trials.js",
+            "batchIndex": 2,
+            "symbols": [
+              "trialsFor",
+              "TrialTracker"
+            ]
+          }
+        ],
+        "awesome-fighter/src/ui/FighterPreview.jsx": [
+          {
+            "path": "awesome-fighter/src/game/content/roster.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FIGHTERS",
+              "PLAYABLE",
+              "MOVES",
+              "getFighter",
+              "getMove",
+              "SYSTEM"
+            ]
+          },
+          {
+            "path": "awesome-fighter/src/render/models.js",
+            "batchIndex": 2,
+            "symbols": [
+              "buildFighter",
+              "POSES",
+              "applyPose",
+              "poseFor",
+              "buildProjectile",
+              "buildObject"
+            ]
+          }
+        ],
+        "awesome-fighter/src/ui/Online.jsx": [
+          {
+            "path": "awesome-fighter/src/game/content/roster.js",
+            "batchIndex": 2,
+            "symbols": [
+              "FIGHTERS",
+              "PLAYABLE",
+              "MOVES",
+              "getFighter",
+              "getMove",
+              "SYSTEM"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 6,
+      "files": [
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/camera.ts",
+          "language": "typescript",
+          "sizeLines": 150,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/engine.ts",
+          "language": "typescript",
+          "sizeLines": 254,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/env.ts",
+          "language": "typescript",
+          "sizeLines": 18,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/fx.ts",
+          "language": "typescript",
+          "sizeLines": 435,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/geo.ts",
+          "language": "typescript",
+          "sizeLines": 110,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/instances.ts",
+          "language": "typescript",
+          "sizeLines": 83,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/materials.ts",
+          "language": "typescript",
+          "sizeLines": 99,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/models.ts",
+          "language": "typescript",
+          "sizeLines": 589,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/palette.ts",
+          "language": "typescript",
+          "sizeLines": 49,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+          "language": "typescript",
+          "sizeLines": 388,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/sky.ts",
+          "language": "typescript",
+          "sizeLines": 174,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/terrain.ts",
+          "language": "typescript",
+          "sizeLines": 367,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/render/town.ts",
+          "language": "typescript",
+          "sizeLines": 553,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "awesome-fantasy-town-simulator/src/render/camera.ts": [],
+        "awesome-fantasy-town-simulator/src/render/engine.ts": [
+          "awesome-fantasy-town-simulator/src/render/camera.ts",
+          "awesome-fantasy-town-simulator/src/render/env.ts",
+          "awesome-fantasy-town-simulator/src/render/palette.ts",
+          "awesome-fantasy-town-simulator/src/render/realm.ts",
+          "awesome-fantasy-town-simulator/src/render/sky.ts",
+          "awesome-fantasy-town-simulator/src/render/town.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/render/env.ts": [],
+        "awesome-fantasy-town-simulator/src/render/fx.ts": [
+          "awesome-fantasy-town-simulator/src/render/env.ts",
+          "awesome-fantasy-town-simulator/src/render/terrain.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/render/geo.ts": [],
+        "awesome-fantasy-town-simulator/src/render/instances.ts": [],
+        "awesome-fantasy-town-simulator/src/render/materials.ts": [
+          "awesome-fantasy-town-simulator/src/render/env.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/render/models.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/render/geo.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/render/palette.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/render/realm.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/render/geo.ts",
+          "awesome-fantasy-town-simulator/src/render/instances.ts",
+          "awesome-fantasy-town-simulator/src/render/materials.ts",
+          "awesome-fantasy-town-simulator/src/render/models.ts",
+          "awesome-fantasy-town-simulator/src/render/palette.ts",
+          "awesome-fantasy-town-simulator/src/shared/hex.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts",
+          "awesome-fantasy-town-simulator/src/worldgen/realm.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/render/sky.ts": [
+          "awesome-fantasy-town-simulator/src/render/env.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/render/terrain.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/render/env.ts",
+          "awesome-fantasy-town-simulator/src/render/palette.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/render/town.ts": [
+          "awesome-fantasy-town-simulator/src/content/buildings.ts",
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/units.ts",
+          "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+          "awesome-fantasy-town-simulator/src/render/fx.ts",
+          "awesome-fantasy-town-simulator/src/render/geo.ts",
+          "awesome-fantasy-town-simulator/src/render/instances.ts",
+          "awesome-fantasy-town-simulator/src/render/materials.ts",
+          "awesome-fantasy-town-simulator/src/render/models.ts",
+          "awesome-fantasy-town-simulator/src/render/terrain.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ]
+      },
+      "neighborMap": {
+        "awesome-fantasy-town-simulator/src/render/engine.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "TICKS_PER_SECOND",
+              "TICKS_PER_DAY",
+              "DAYS_PER_SEASON",
+              "SEASONS",
+              "DAYS_PER_YEAR",
+              "TOWN_SIZE"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/game/game.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "randomSeed",
+              "game",
+              "PEOPLES"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/render/fx.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "TICKS_PER_SECOND",
+              "TICKS_PER_DAY",
+              "DAYS_PER_SEASON",
+              "SEASONS",
+              "DAYS_PER_YEAR",
+              "TOWN_SIZE"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/render/models.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/buildings.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "BUILDINGS",
+              "BUILDING_IDS",
+              "TOWN_TIERS",
+              "HOUSE_LEVELS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "PEOPLES",
+              "PEOPLE_IDS"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/render/palette.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "PEOPLES",
+              "PEOPLE_IDS"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/render/realm.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "PEOPLES",
+              "PEOPLE_IDS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/shared/hex.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "HEX_SIZE",
+              "hexToWorld",
+              "hexNeighbors",
+              "hexDistance"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "TICKS_PER_SECOND",
+              "TICKS_PER_DAY",
+              "DAYS_PER_SEASON",
+              "SEASONS",
+              "DAYS_PER_YEAR",
+              "TOWN_SIZE"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "REALM_W",
+              "REALM_H",
+              "SEA_LEVEL",
+              "generateRealm"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/game/game.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "randomSeed",
+              "game",
+              "PEOPLES"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/render/terrain.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "PEOPLES",
+              "PEOPLE_IDS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "TICKS_PER_SECOND",
+              "TICKS_PER_DAY",
+              "DAYS_PER_SEASON",
+              "SEASONS",
+              "DAYS_PER_YEAR",
+              "TOWN_SIZE"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/render/town.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/buildings.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "BUILDINGS",
+              "BUILDING_IDS",
+              "TOWN_TIERS",
+              "HOUSE_LEVELS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "PEOPLES",
+              "PEOPLE_IDS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/units.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "UNITS",
+              "HERO_CLASSES",
+              "BASE_HERO_CLASSES",
+              "LAIR_KINDS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/protocol/messages.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "AGENT_STRIDE",
+              "UNIT_STRIDE"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "TICKS_PER_SECOND",
+              "TICKS_PER_DAY",
+              "DAYS_PER_SEASON",
+              "SEASONS",
+              "DAYS_PER_YEAR",
+              "TOWN_SIZE"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/game/game.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "randomSeed",
+              "game",
+              "PEOPLES"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 7,
+      "files": [
+        {
+          "path": "awesome-fantasy-town-simulator/src/shared/hex.ts",
+          "language": "typescript",
+          "sizeLines": 34,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/shared/names.ts",
+          "language": "typescript",
+          "sizeLines": 74,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/shared/noise.ts",
+          "language": "typescript",
+          "sizeLines": 97,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/shared/rng.ts",
+          "language": "typescript",
+          "sizeLines": 110,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+          "language": "typescript",
+          "sizeLines": 410,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/src/worldgen/town.ts",
+          "language": "typescript",
+          "sizeLines": 241,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/tools/biomes.ts",
+          "language": "typescript",
+          "sizeLines": 8,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "awesome-fantasy-town-simulator/src/shared/hex.ts": [],
+        "awesome-fantasy-town-simulator/src/shared/names.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/shared/rng.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/shared/noise.ts": [
+          "awesome-fantasy-town-simulator/src/shared/rng.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/shared/rng.ts": [],
+        "awesome-fantasy-town-simulator/src/worldgen/realm.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/content/units.ts",
+          "awesome-fantasy-town-simulator/src/shared/hex.ts",
+          "awesome-fantasy-town-simulator/src/shared/names.ts",
+          "awesome-fantasy-town-simulator/src/shared/noise.ts",
+          "awesome-fantasy-town-simulator/src/shared/rng.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts"
+        ],
+        "awesome-fantasy-town-simulator/src/worldgen/town.ts": [
+          "awesome-fantasy-town-simulator/src/content/peoples.ts",
+          "awesome-fantasy-town-simulator/src/shared/hex.ts",
+          "awesome-fantasy-town-simulator/src/shared/noise.ts",
+          "awesome-fantasy-town-simulator/src/shared/rng.ts",
+          "awesome-fantasy-town-simulator/src/sim/types.ts",
+          "awesome-fantasy-town-simulator/src/worldgen/realm.ts"
+        ],
+        "awesome-fantasy-town-simulator/tools/biomes.ts": [
+          "awesome-fantasy-town-simulator/src/worldgen/realm.ts"
+        ]
+      },
+      "neighborMap": {
+        "awesome-fantasy-town-simulator/src/shared/hex.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "RealmView"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "hexDist",
+              "rivalSite",
+              "playerStrength",
+              "addOpinion",
+              "realmDaily",
+              "declareWar",
+              "makePeace",
+              "marchOn"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/shared/names.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "PEOPLES",
+              "PEOPLE_IDS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/game/game.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "randomSeed",
+              "game",
+              "PEOPLES"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "SAVE_VERSION",
+              "TRAITS",
+              "Sim"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/shared/rng.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/game/game.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "randomSeed",
+              "game",
+              "PEOPLES"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "SAVE_VERSION",
+              "TRAITS",
+              "Sim"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/tests/determinism.test.ts",
+            "batchIndex": 1,
+            "symbols": []
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/worldgen/realm.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "PEOPLES",
+              "PEOPLE_IDS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/units.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "UNITS",
+              "HERO_CLASSES",
+              "BASE_HERO_CLASSES",
+              "LAIR_KINDS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "TICKS_PER_SECOND",
+              "TICKS_PER_DAY",
+              "DAYS_PER_SEASON",
+              "SEASONS",
+              "DAYS_PER_YEAR",
+              "TOWN_SIZE"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/render/realm.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "RealmView"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "SAVE_VERSION",
+              "TRAITS",
+              "Sim"
+            ]
+          }
+        ],
+        "awesome-fantasy-town-simulator/src/worldgen/town.ts": [
+          {
+            "path": "awesome-fantasy-town-simulator/src/content/peoples.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "PEOPLES",
+              "PEOPLE_IDS"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/types.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "TICKS_PER_SECOND",
+              "TICKS_PER_DAY",
+              "DAYS_PER_SEASON",
+              "SEASONS",
+              "DAYS_PER_YEAR",
+              "TOWN_SIZE"
+            ]
+          },
+          {
+            "path": "awesome-fantasy-town-simulator/src/sim/sim.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "SAVE_VERSION",
+              "TRAITS",
+              "Sim"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 8,
+      "files": [
+        {
+          "path": "awesome-fantasy-town-simulator/README.md",
+          "language": "markdown",
+          "sizeLines": 118,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/index.html",
+          "language": "html",
+          "sizeLines": 19,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/package.json",
+          "language": "json",
+          "sizeLines": 32,
+          "fileCategory": "config"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/tsconfig.json",
+          "language": "json",
+          "sizeLines": 19,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "awesome-fantasy-town-simulator/README.md": [],
+        "awesome-fantasy-town-simulator/index.html": [],
+        "awesome-fantasy-town-simulator/package.json": [],
+        "awesome-fantasy-town-simulator/tsconfig.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 9,
+      "files": [
+        {
+          "path": "awesome-fighter/README.md",
+          "language": "markdown",
+          "sizeLines": 85,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-fighter/index.html",
+          "language": "html",
+          "sizeLines": 13,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-fighter/package.json",
+          "language": "json",
+          "sizeLines": 32,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "awesome-fighter/README.md": [],
+        "awesome-fighter/index.html": [],
+        "awesome-fighter/package.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 10,
+      "files": [
+        {
+          "path": "awesome-fighter/docs/01-vision-and-pillars.md",
+          "language": "markdown",
+          "sizeLines": 46,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-fighter/docs/02-core-combat.md",
+          "language": "markdown",
+          "sizeLines": 113,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-fighter/docs/03-roster.md",
+          "language": "markdown",
+          "sizeLines": 136,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-fighter/docs/04-tech-and-netcode.md",
+          "language": "markdown",
+          "sizeLines": 89,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-fighter/docs/05-training-and-learning.md",
+          "language": "markdown",
+          "sizeLines": 69,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-fighter/docs/06-presentation-and-modes.md",
+          "language": "markdown",
+          "sizeLines": 86,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-fighter/docs/07-roadmap.md",
+          "language": "markdown",
+          "sizeLines": 96,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "awesome-fighter/docs/01-vision-and-pillars.md": [],
+        "awesome-fighter/docs/02-core-combat.md": [],
+        "awesome-fighter/docs/03-roster.md": [],
+        "awesome-fighter/docs/04-tech-and-netcode.md": [],
+        "awesome-fighter/docs/05-training-and-learning.md": [],
+        "awesome-fighter/docs/06-presentation-and-modes.md": [],
+        "awesome-fighter/docs/07-roadmap.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 11,
+      "files": [
+        {
+          "path": "awesome-rts/README.md",
+          "language": "markdown",
+          "sizeLines": 16,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-rts/index.html",
+          "language": "html",
+          "sizeLines": 13,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-rts/package.json",
+          "language": "json",
+          "sizeLines": 27,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "awesome-rts/README.md": [],
+        "awesome-rts/index.html": [],
+        "awesome-rts/package.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 12,
+      "files": [
+        {
+          "path": "awesome-shooter/README.md",
+          "language": "markdown",
+          "sizeLines": 109,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-shooter/index.html",
+          "language": "html",
+          "sizeLines": 13,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-shooter/package.json",
+          "language": "json",
+          "sizeLines": 29,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "awesome-shooter/README.md": [],
+        "awesome-shooter/index.html": [],
+        "awesome-shooter/package.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 13,
+      "files": [
+        {
+          "path": "awesome-shooter/docs/00-plan-overview.md",
+          "language": "markdown",
+          "sizeLines": 42,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-shooter/docs/01-vision-and-pillars.md",
+          "language": "markdown",
+          "sizeLines": 40,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-shooter/docs/02-movement.md",
+          "language": "markdown",
+          "sizeLines": 47,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-shooter/docs/03-combat-and-arsenal.md",
+          "language": "markdown",
+          "sizeLines": 81,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-shooter/docs/04-enemies.md",
+          "language": "markdown",
+          "sizeLines": 49,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-shooter/docs/05-levels.md",
+          "language": "markdown",
+          "sizeLines": 84,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-shooter/docs/06-feedback-and-aesthetics.md",
+          "language": "markdown",
+          "sizeLines": 42,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-shooter/docs/07-tech.md",
+          "language": "markdown",
+          "sizeLines": 52,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "awesome-shooter/docs/08-roadmap.md",
+          "language": "markdown",
+          "sizeLines": 45,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "awesome-shooter/docs/00-plan-overview.md": [],
+        "awesome-shooter/docs/01-vision-and-pillars.md": [],
+        "awesome-shooter/docs/02-movement.md": [],
+        "awesome-shooter/docs/03-combat-and-arsenal.md": [],
+        "awesome-shooter/docs/04-enemies.md": [],
+        "awesome-shooter/docs/05-levels.md": [],
+        "awesome-shooter/docs/06-feedback-and-aesthetics.md": [],
+        "awesome-shooter/docs/07-tech.md": [],
+        "awesome-shooter/docs/08-roadmap.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 14,
+      "files": [
+        {
+          "path": "awesome-fantasy-town-simulator/src/ui/styles.css",
+          "language": "css",
+          "sizeLines": 215,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/tools/gputest.mjs",
+          "language": "javascript",
+          "sizeLines": 24,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/tools/scene.mjs",
+          "language": "javascript",
+          "sizeLines": 34,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/tools/shot.mjs",
+          "language": "javascript",
+          "sizeLines": 45,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fantasy-town-simulator/vite.config.ts",
+          "language": "typescript",
+          "sizeLines": 11,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/eslint.config.js",
+          "language": "javascript",
+          "sizeLines": 37,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-fighter/src/App.css",
+          "language": "css",
+          "sizeLines": 184,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-fighter/src/index.css",
+          "language": "css",
+          "sizeLines": 189,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-fighter/vite.config.js",
+          "language": "javascript",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-rts/eslint.config.js",
+          "language": "javascript",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-rts/src/App.css",
+          "language": "css",
+          "sizeLines": 184,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-rts/src/App.jsx",
+          "language": "javascript",
+          "sizeLines": 122,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-rts/src/index.css",
+          "language": "css",
+          "sizeLines": 111,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-rts/src/main.jsx",
+          "language": "javascript",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-rts/vite.config.js",
+          "language": "javascript",
+          "sizeLines": 7,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/eslint.config.js",
+          "language": "javascript",
+          "sizeLines": 37,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/App.css",
+          "language": "css",
+          "sizeLines": 184,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-shooter/src/App.jsx",
+          "language": "javascript",
+          "sizeLines": 122,
+          "fileCategory": "code"
+        },
+        {
+          "path": "awesome-shooter/src/index.css",
+          "language": "css",
+          "sizeLines": 47,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "awesome-shooter/vite.config.js",
+          "language": "javascript",
+          "sizeLines": 8,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "awesome-fantasy-town-simulator/src/ui/styles.css": [],
+        "awesome-fantasy-town-simulator/tools/gputest.mjs": [],
+        "awesome-fantasy-town-simulator/tools/scene.mjs": [],
+        "awesome-fantasy-town-simulator/tools/shot.mjs": [],
+        "awesome-fantasy-town-simulator/vite.config.ts": [],
+        "awesome-fighter/eslint.config.js": [],
+        "awesome-fighter/src/App.css": [],
+        "awesome-fighter/src/index.css": [],
+        "awesome-fighter/vite.config.js": [],
+        "awesome-rts/eslint.config.js": [],
+        "awesome-rts/src/App.css": [],
+        "awesome-rts/src/App.jsx": [
+          "awesome-rts/src/App.css"
+        ],
+        "awesome-rts/src/index.css": [],
+        "awesome-rts/src/main.jsx": [
+          "awesome-rts/src/App.jsx",
+          "awesome-rts/src/index.css"
+        ],
+        "awesome-rts/vite.config.js": [],
+        "awesome-shooter/eslint.config.js": [],
+        "awesome-shooter/src/App.css": [],
+        "awesome-shooter/src/App.jsx": [
+          "awesome-shooter/src/App.css"
+        ],
+        "awesome-shooter/src/index.css": [],
+        "awesome-shooter/vite.config.js": []
+      },
+      "neighborMap": {
+        "awesome-fighter/src/index.css": [
+          {
+            "path": "awesome-fighter/src/main.jsx",
+            "batchIndex": 5,
+            "symbols": []
+          }
+        ],
+        "awesome-shooter/src/index.css": [
+          {
+            "path": "awesome-shooter/src/main.jsx",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,779 @@
+{
+ "nodes": [
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/camera.ts",
+   "summary": "RTS-style orbit camera controller handling keyboard/mouse panning, rotation, zoom, drag, clamping to map limits, focus transitions and screen shake for the fantasy town simulator.",
+   "tags": [
+    "camera",
+    "input-handling",
+    "three-js",
+    "rendering"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/engine.ts",
+   "summary": "Core render engine that owns the WebGPU renderer (with WebGL2 fallback), scene, RTS camera, sky and TSL post-processing stack, and swaps between town and realm views each frame.",
+   "tags": [
+    "entry-point",
+    "rendering",
+    "webgpu",
+    "post-processing",
+    "three-js"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Uses three.js TSL (three/tsl) node graphs for post-processing, with bloom and gaussian blur addons."
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/env.ts",
+   "summary": "Declares the global shader uniforms (night, snow, autumn, wetness, wind, crop colour, camera basis, precipitation) shared by every TSL material.",
+   "tags": [
+    "shader-uniforms",
+    "configuration",
+    "rendering",
+    "singleton"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/fx.ts",
+   "summary": "GPU particle effects system providing pooled billboard particles, weather precipitation, and spell, explosion, fireworks, meteor, fire, chimney smoke and ward effects for the town view.",
+   "tags": [
+    "particles",
+    "visual-effects",
+    "weather",
+    "rendering",
+    "three-js"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Particles are rendered as instanced billboards whose positions are computed in TSL vertex nodes using camera-basis uniforms."
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/geo.ts",
+   "summary": "Low-poly geometry builder (GB) that merges vertex-coloured primitives such as boxes, cylinders, cones, gables and pyramids, plus colour shading and hashing helpers.",
+   "tags": [
+    "geometry",
+    "utility",
+    "factory",
+    "procedural-generation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/instances.ts",
+   "summary": "Generic keyed InstancePool that lazily creates and grows InstancedMesh batches per geometry key with optional custom instance attributes.",
+   "tags": [
+    "instancing",
+    "rendering",
+    "performance",
+    "utility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/materials.ts",
+   "summary": "Factory functions for shared, cached TSL node materials (objects, foliage, people, units, glow) that react to season, snow, wind and night uniforms.",
+   "tags": [
+    "materials",
+    "shaders",
+    "factory",
+    "rendering"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/models.ts",
+   "summary": "Procedural low-poly model library producing geometry for every building type and level, scaffolds, trees, rocks, crystals, people, military units and realm sites, styled per people.",
+   "tags": [
+    "procedural-generation",
+    "geometry",
+    "models",
+    "factory",
+    "content"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/palette.ts",
+   "summary": "Colour palette constants for biomes, terrain types, roads, owner colours and seasonal crop colours.",
+   "tags": [
+    "palette",
+    "constants",
+    "configuration",
+    "rendering"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/realm.ts",
+   "summary": "RealmView renders the hex-based world map: hex terrain tiles, decorations, rivers, ley lines, settlement sites, town-site candidates, rival markers, hover/pick and labels.",
+   "tags": [
+    "world-map",
+    "hex-grid",
+    "rendering",
+    "view",
+    "three-js"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/sky.ts",
+   "summary": "Procedural sky dome and lighting rig driving day/night cycle, seasons and weather, and publishing results to the shared env uniforms.",
+   "tags": [
+    "sky",
+    "lighting",
+    "day-night-cycle",
+    "weather",
+    "rendering"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Sky colour, stars and clouds are computed in a TSL fragment node using MaterialX noise functions."
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/terrain.ts",
+   "summary": "Town terrain rendering: a Heightfield with flattened building pads and a TerrainLayer mesh with TSL ground and water materials, tile recolouring, skirt geometry and paint overlays.",
+   "tags": [
+    "terrain",
+    "heightfield",
+    "rendering",
+    "shaders",
+    "three-js"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:awesome-fantasy-town-simulator/src/render/town.ts",
+   "summary": "TownView renders a settlement: terrain, buildings, props, trees, citizens, units and birds via instance pools, plus selection rings, build ghosts, radius display, effects and picking queries.",
+   "tags": [
+    "town-view",
+    "rendering",
+    "view",
+    "instancing",
+    "three-js"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/camera.ts:RTSCamera",
+   "summary": "Perspective RTS camera with smoothed target/yaw/distance, keyboard and mouse input, edge clamping, focusing and shake.",
+   "tags": [
+    "camera",
+    "input-handling",
+    "controller"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/engine.ts:Engine",
+   "summary": "Renderer owner that initialises WebGPU/WebGL, builds the post-processing pipeline by quality, switches between town and realm views, advances the clock and performs raycasts.",
+   "tags": [
+    "rendering",
+    "engine",
+    "webgpu",
+    "lifecycle"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/fx.ts:ParticlePool",
+   "summary": "Fixed-capacity instanced billboard particle pool with spawn and per-frame integration.",
+   "tags": [
+    "particles",
+    "pool",
+    "rendering"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/fx.ts:FxSystem",
+   "summary": "High-level effects manager composing particle pools and meshes into rings, beams, sparks, explosions, fireballs, fireworks, spells, meteors, wards, weather and ambient emitters.",
+   "tags": [
+    "visual-effects",
+    "particles",
+    "weather"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/geo.ts:GB",
+   "summary": "Geometry builder that accumulates transformed, vertex-coloured primitives and merges them into one BufferGeometry.",
+   "tags": [
+    "geometry",
+    "builder",
+    "procedural-generation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/instances.ts:InstancePool",
+   "summary": "Manages per-key InstancedMesh batches with begin/add/end frame protocol, automatic capacity growth and extra instance attributes.",
+   "tags": [
+    "instancing",
+    "pool",
+    "performance"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "summary": "Three.js view of the realm hex map handling hex meshes, decorations, rivers, ley lines, sites, candidates, rivals, picking, hover and labels.",
+   "tags": [
+    "world-map",
+    "hex-grid",
+    "view"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/sky.ts:Sky",
+   "summary": "Sky dome, sun/moon lights and fog controller that interpolates colours by time, season and weather and updates env uniforms.",
+   "tags": [
+    "sky",
+    "lighting",
+    "weather"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/terrain.ts:Heightfield",
+   "summary": "Town height grid supporting flattened building pads and bilinear height/surface sampling.",
+   "tags": [
+    "terrain",
+    "heightfield",
+    "data-model"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/terrain.ts:TerrainLayer",
+   "summary": "Terrain and water mesh with TSL materials, per-tile colouring, skirt construction and paint overlay support.",
+   "tags": [
+    "terrain",
+    "mesh",
+    "shaders"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "summary": "Town renderer orchestrating terrain, building/prop/tree/citizen/unit/bird instance pools, selection and ghost visuals, effects and world picking.",
+   "tags": [
+    "town-view",
+    "view",
+    "instancing"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/geo.ts:shade",
+   "summary": "Lightens or darkens a hex colour by a factor.",
+   "tags": [
+    "utility",
+    "color"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/geo.ts:mixHex",
+   "summary": "Linearly blends two hex colours.",
+   "tags": [
+    "utility",
+    "color"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/geo.ts:hashRand",
+   "summary": "Deterministic hash-based pseudo-random number generator from integer seeds.",
+   "tags": [
+    "utility",
+    "random",
+    "hashing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/materials.ts:objectMaterial",
+   "summary": "Cached TSL material for vertex-coloured objects with snow caps and night-glowing windows.",
+   "tags": [
+    "materials",
+    "shaders"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/materials.ts:foliageMaterial",
+   "summary": "Cached TSL foliage material with wind sway, autumn tint and snow cover.",
+   "tags": [
+    "materials",
+    "shaders",
+    "foliage"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/materials.ts:personMaterial",
+   "summary": "Cached material for citizens with per-instance cloth colour.",
+   "tags": [
+    "materials",
+    "shaders"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/materials.ts:unitMaterial",
+   "summary": "Cached material for military units with team tint and hit flash.",
+   "tags": [
+    "materials",
+    "shaders"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/materials.ts:glowMaterial",
+   "summary": "Cached unlit emissive material for glowing elements.",
+   "tags": [
+    "materials",
+    "shaders"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/materials.ts:resetMaterials",
+   "summary": "Clears cached materials so they are rebuilt for a new renderer.",
+   "tags": [
+    "materials",
+    "cache"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:roof",
+   "summary": "Adds a people-styled roof (gable, pyramid or cone) to a building geometry.",
+   "tags": [
+    "geometry",
+    "building"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:walls",
+   "summary": "Adds building walls styled by people and material.",
+   "tags": [
+    "geometry",
+    "building"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:buildingGeometry",
+   "summary": "Large switch producing procedural geometry for every building id and level, composed from walls, roofs, windows, doors, chimneys and banners.",
+   "tags": [
+    "geometry",
+    "building",
+    "procedural-generation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:scaffoldGeometry",
+   "summary": "Builds construction scaffolding geometry sized to a building footprint.",
+   "tags": [
+    "geometry",
+    "construction"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:conifer",
+   "summary": "Builds low-poly conifer tree geometry.",
+   "tags": [
+    "geometry",
+    "foliage",
+    "tree"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:broadleaf",
+   "summary": "Builds low-poly broadleaf tree geometry.",
+   "tags": [
+    "geometry",
+    "foliage",
+    "tree"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:palm",
+   "summary": "Builds low-poly palm tree geometry.",
+   "tags": [
+    "geometry",
+    "foliage",
+    "tree"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:feyTree",
+   "summary": "Builds low-poly feyTree tree geometry.",
+   "tags": [
+    "geometry",
+    "foliage",
+    "tree"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:rock",
+   "summary": "Builds low-poly rock geometry.",
+   "tags": [
+    "geometry",
+    "prop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:crystal",
+   "summary": "Builds low-poly crystal geometry.",
+   "tags": [
+    "geometry",
+    "prop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:personGeometry",
+   "summary": "Builds a simple citizen figure geometry.",
+   "tags": [
+    "geometry",
+    "character"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:unitGeometry",
+   "summary": "Builds military unit geometry per unit type and people, including weapons and mounts.",
+   "tags": [
+    "geometry",
+    "units",
+    "procedural-generation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/models.ts:siteGeometry",
+   "summary": "Builds realm map site markers (towns, ruins, lairs etc.) per kind and people.",
+   "tags": [
+    "geometry",
+    "world-map"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:awesome-fantasy-town-simulator/src/render/town.ts:treeKind",
+   "summary": "Chooses a tree species for a tile based on biome and hash.",
+   "tags": [
+    "utility",
+    "foliage"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/render/models.ts:roof",
+   "target": "function:awesome-fantasy-town-simulator/src/render/geo.ts:shade",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/render/models.ts:walls",
+   "target": "function:awesome-fantasy-town-simulator/src/render/geo.ts:shade",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/render/models.ts:buildingGeometry",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:roof",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/render/models.ts:buildingGeometry",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:walls",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/render/models.ts:buildingGeometry",
+   "target": "function:awesome-fantasy-town-simulator/src/render/geo.ts:mixHex",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/render/models.ts:buildingGeometry",
+   "target": "function:awesome-fantasy-town-simulator/src/render/geo.ts:shade",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:awesome-fantasy-town-simulator/src/render/models.ts:siteGeometry",
+   "target": "function:awesome-fantasy-town-simulator/src/render/geo.ts:hashRand",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:buildingGeometry",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:scaffoldGeometry",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:personGeometry",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:unitGeometry",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/town.ts:treeKind",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/materials.ts:objectMaterial",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/materials.ts:foliageMaterial",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/materials.ts:personMaterial",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/materials.ts:unitMaterial",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/materials.ts:glowMaterial",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/materials.ts:objectMaterial",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/materials.ts:foliageMaterial",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:siteGeometry",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:conifer",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:crystal",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "target": "function:awesome-fantasy-town-simulator/src/render/models.ts:rock",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "target": "function:awesome-fantasy-town-simulator/src/shared/hex.ts:hexToWorld",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/engine.ts:Engine",
+   "target": "class:awesome-fantasy-town-simulator/src/render/camera.ts:RTSCamera",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/engine.ts:Engine",
+   "target": "class:awesome-fantasy-town-simulator/src/render/sky.ts:Sky",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/engine.ts:Engine",
+   "target": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/engine.ts:Engine",
+   "target": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "class:awesome-fantasy-town-simulator/src/render/terrain.ts:Heightfield",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "class:awesome-fantasy-town-simulator/src/render/terrain.ts:TerrainLayer",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "class:awesome-fantasy-town-simulator/src/render/instances.ts:InstancePool",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/town.ts:TownView",
+   "target": "class:awesome-fantasy-town-simulator/src/render/fx.ts:FxSystem",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "target": "class:awesome-fantasy-town-simulator/src/render/instances.ts:InstancePool",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/realm.ts:RealmView",
+   "target": "class:awesome-fantasy-town-simulator/src/render/geo.ts:GB",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/fx.ts:FxSystem",
+   "target": "class:awesome-fantasy-town-simulator/src/render/fx.ts:ParticlePool",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/fx.ts:FxSystem",
+   "target": "class:awesome-fantasy-town-simulator/src/render/terrain.ts:Heightfield",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:awesome-fantasy-town-simulator/src/render/terrain.ts:TerrainLayer",
+   "target": "class:awesome-fantasy-town-simulator/src/render/terrain.ts:Heightfield",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/render/materials.ts",
+   "target": "file:awesome-fantasy-town-simulator/src/render/env.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/render/sky.ts",
+   "target": "file:awesome-fantasy-town-simulator/src/render/env.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/render/terrain.ts",
+   "target": "file:awesome-fantasy-town-simulator/src/render/env.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/render/fx.ts",
+   "target": "file:awesome-fantasy-town-simulator/src/render/env.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:awesome-fantasy-town-simulator/src/render/engine.ts",
+   "target": "file:awesome-fantasy-town-simulator/src/render/env.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

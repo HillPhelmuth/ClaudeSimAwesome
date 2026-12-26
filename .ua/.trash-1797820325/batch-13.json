@@ -1,0 +1,259 @@
+{
+  "nodes": [
+    {
+      "id": "document:awesome-shooter/docs/00-plan-overview.md",
+      "type": "document",
+      "name": "00-plan-overview.md",
+      "filePath": "awesome-shooter/docs/00-plan-overview.md",
+      "summary": "Index of the original shooter design plan (written as \"Breakneck\", built as Kilnbreaker), mapping the seven design pillars to their plan documents and recording the proposed stack and settled decisions.",
+      "tags": [
+        "documentation",
+        "design-plan",
+        "overview",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:awesome-shooter/docs/01-vision-and-pillars.md",
+      "type": "document",
+      "name": "01-vision-and-pillars.md",
+      "filePath": "awesome-shooter/docs/01-vision-and-pillars.md",
+      "summary": "Vision document covering the elevator pitch, target audience, the original orbital-foundry setting, pillars restated as design rules, out-of-scope items and difficulty modes.",
+      "tags": [
+        "documentation",
+        "design-plan",
+        "game-design",
+        "vision"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:awesome-shooter/docs/02-movement.md",
+      "type": "document",
+      "name": "02-movement.md",
+      "filePath": "awesome-shooter/docs/02-movement.md",
+      "summary": "Movement design spec listing base tuning numbers, movement verbs (dash, double jump, wall kicks, slide-hop, grapple), hazards and toys, a feel checklist and implementation notes.",
+      "tags": [
+        "documentation",
+        "design-plan",
+        "movement",
+        "player-controller"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:awesome-shooter/docs/03-combat-and-arsenal.md",
+      "type": "document",
+      "name": "03-combat-and-arsenal.md",
+      "filePath": "awesome-shooter/docs/03-combat-and-arsenal.md",
+      "summary": "Combat economy and arsenal design: the push-forward resource economy, the Heat aggression meter, zero-reload weapon rules, the eight-slot arsenal, pickup order with early-weapon secrets, and Augment upgrades.",
+      "tags": [
+        "documentation",
+        "design-plan",
+        "combat",
+        "weapons"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:awesome-shooter/docs/04-enemies.md",
+      "type": "document",
+      "name": "04-enemies.md",
+      "filePath": "awesome-shooter/docs/04-enemies.md",
+      "summary": "Enemy roster design covering readability rules, nine enemy types plus guardians and a boss, spawn budgets, grudge-based monster infighting and the AI architecture.",
+      "tags": [
+        "documentation",
+        "design-plan",
+        "enemies",
+        "ai"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:awesome-shooter/docs/05-levels.md",
+      "type": "document",
+      "name": "05-levels.md",
+      "filePath": "awesome-shooter/docs/05-levels.md",
+      "summary": "Level design rules and walkthroughs for the five Kiln levels (Intake, The Smelt, Coolant Labyrinth, The Spindle, Heart of the Kiln) plus the level-building process.",
+      "tags": [
+        "documentation",
+        "design-plan",
+        "level-design",
+        "levels"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:awesome-shooter/docs/06-feedback-and-aesthetics.md",
+      "type": "document",
+      "name": "06-feedback-and-aesthetics.md",
+      "filePath": "awesome-shooter/docs/06-feedback-and-aesthetics.md",
+      "summary": "Feedback, audio and art-direction plan: layered hit feedback, hitstop and screen shake, destructible anatomy and gibs, high-contrast toon-shaded visuals and synthesized audio.",
+      "tags": [
+        "documentation",
+        "design-plan",
+        "game-feel",
+        "art-direction",
+        "audio"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:awesome-shooter/docs/07-tech.md",
+      "type": "document",
+      "name": "07-tech.md",
+      "filePath": "awesome-shooter/docs/07-tech.md",
+      "summary": "Technical plan describing the stack, the proposed source architecture with a fixed 120 Hz deterministic sim tick and pooling, hit detection approach, level-authoring decision and device/performance notes.",
+      "tags": [
+        "documentation",
+        "design-plan",
+        "architecture",
+        "performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:awesome-shooter/docs/08-roadmap.md",
+      "type": "document",
+      "name": "08-roadmap.md",
+      "filePath": "awesome-shooter/docs/08-roadmap.md",
+      "summary": "Milestone roadmap from M0 movement greybox through combat slice, full arsenal and roster, levels and bosses to polish, with session estimates and a risks list.",
+      "tags": [
+        "documentation",
+        "design-plan",
+        "roadmap",
+        "planning"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:awesome-shooter/docs/00-plan-overview.md",
+      "target": "document:awesome-shooter/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/00-plan-overview.md",
+      "target": "document:awesome-shooter/docs/01-vision-and-pillars.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/00-plan-overview.md",
+      "target": "document:awesome-shooter/docs/02-movement.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/00-plan-overview.md",
+      "target": "document:awesome-shooter/docs/03-combat-and-arsenal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/00-plan-overview.md",
+      "target": "document:awesome-shooter/docs/04-enemies.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/00-plan-overview.md",
+      "target": "document:awesome-shooter/docs/05-levels.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/00-plan-overview.md",
+      "target": "document:awesome-shooter/docs/06-feedback-and-aesthetics.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/00-plan-overview.md",
+      "target": "document:awesome-shooter/docs/07-tech.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/00-plan-overview.md",
+      "target": "document:awesome-shooter/docs/08-roadmap.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/02-movement.md",
+      "target": "file:awesome-shooter/src/game/player.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/03-combat-and-arsenal.md",
+      "target": "file:awesome-shooter/src/game/weapons.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/03-combat-and-arsenal.md",
+      "target": "file:awesome-shooter/src/game/augments.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/04-enemies.md",
+      "target": "file:awesome-shooter/src/game/enemies.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/04-enemies.md",
+      "target": "file:awesome-shooter/src/game/bosses.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/05-levels.md",
+      "target": "file:awesome-shooter/src/levels/index.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/06-feedback-and-aesthetics.md",
+      "target": "file:awesome-shooter/src/render/effects.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/06-feedback-and-aesthetics.md",
+      "target": "file:awesome-shooter/src/audio/audio.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-shooter/docs/07-tech.md",
+      "target": "file:awesome-shooter/src/game/Game.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

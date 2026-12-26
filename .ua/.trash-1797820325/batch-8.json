@@ -1,0 +1,110 @@
+{
+  "nodes": [
+    {
+      "id": "document:awesome-fantasy-town-simulator/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "awesome-fantasy-town-simulator/README.md",
+      "summary": "Project guide for Sim Awesome, a procedurally generated fantasy town simulator, covering setup scripts, WebGPU/WebGL2 rendering fallback, gameplay loop (peoples, building, tiers, magic, realm diplomacy), controls, debug helpers, architecture and known gaps.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "game-design"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-fantasy-town-simulator/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "awesome-fantasy-town-simulator/index.html",
+      "summary": "Vite HTML shell for the town simulator, providing the #app container with a render canvas and UI overlay, loading Google fonts and global styles, and booting src/main.tsx as an ES module.",
+      "tags": [
+        "entry-point",
+        "html-shell",
+        "vite",
+        "markup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:awesome-fantasy-town-simulator/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "awesome-fantasy-town-simulator/package.json",
+      "summary": "npm manifest for sim-awesome declaring React 19 and three.js dependencies plus scripts for Vite dev/build, tsc type-checking, Vitest tests and a headless vite-node simulation runner.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "dependencies",
+        "npm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:awesome-fantasy-town-simulator/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "awesome-fantasy-town-simulator/tsconfig.json",
+      "summary": "TypeScript compiler configuration for the town simulator: strict ES2022 target with bundler module resolution, react-jsx, WebWorker libs and noEmit, covering src, tests and tools.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:awesome-fantasy-town-simulator/README.md",
+      "target": "file:awesome-fantasy-town-simulator/src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:awesome-fantasy-town-simulator/README.md",
+      "target": "file:awesome-fantasy-town-simulator/tools/headless.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/index.html",
+      "target": "file:awesome-fantasy-town-simulator/src/main.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:awesome-fantasy-town-simulator/index.html",
+      "target": "file:awesome-fantasy-town-simulator/src/ui/styles.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:awesome-fantasy-town-simulator/package.json",
+      "target": "file:awesome-fantasy-town-simulator/tools/headless.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:awesome-fantasy-town-simulator/package.json",
+      "target": "file:awesome-fantasy-town-simulator/vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:awesome-fantasy-town-simulator/tsconfig.json",
+      "target": "file:awesome-fantasy-town-simulator/src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

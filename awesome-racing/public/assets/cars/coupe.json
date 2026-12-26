@@ -1,0 +1,94 @@
+{
+ "bay": "hood",
+ "lamp": [
+  0.475,
+  0.615,
+  2.0
+ ],
+ "hubs": {
+  "FL": [
+   0.752,
+   0.318,
+   1.32
+  ],
+  "FR": [
+   -0.752,
+   0.318,
+   1.32
+  ],
+  "RL": [
+   0.742,
+   0.318,
+   -1.22
+  ],
+  "RR": [
+   -0.742,
+   0.318,
+   -1.22
+  ]
+ },
+ "steerAxis": [
+  0,
+  0.4232,
+  -0.906
+ ],
+ "size": [
+  1.776,
+  1.17,
+  4.494
+ ],
+ "min": [
+  -0.888,
+  0.17,
+  -2.339
+ ],
+ "max": [
+  0.888,
+  1.34,
+  2.1547
+ ],
+ "mats": [
+  "paint",
+  "paint2",
+  "plastic",
+  "glass",
+  "grain",
+  "mat",
+  "metal",
+  "leather",
+  "rib",
+  "display",
+  "plate",
+  "signal",
+  "brakelight",
+  "headlight",
+  "mirror",
+  "caliper",
+  "disc",
+  "tyreside",
+  "tread",
+  "rim",
+  "rimdark",
+  "mech",
+  "carbon",
+  "chrome",
+  "reverse",
+  "rubber",
+  "cage",
+  "cloth",
+  "lens"
+ ],
+ "radius": 0.318,
+ "tyreWidth": [
+  -0.1175,
+  0.1175
+ ],
+ "rim": {
+  "R": 0.215,
+  "w": [
+   0.1175,
+   0.1325
+  ],
+  "z": 0
+ }
+}

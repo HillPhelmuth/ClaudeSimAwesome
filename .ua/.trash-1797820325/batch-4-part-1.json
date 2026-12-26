@@ -1,0 +1,1729 @@
+{
+  "nodes": [
+    {
+      "id": "file:awesome-shooter/src/levels/l4_spindle.js",
+      "type": "file",
+      "name": "l4_spindle.js",
+      "filePath": "awesome-shooter/src/levels/l4_spindle.js",
+      "summary": "Level 4 \"The Spindle\" definition: a hollow centrifuge tower climbed floor by floor with low gravity above 40 m, orbiting platforms, keys, and the Foreman Krell boss fight.",
+      "tags": [
+        "level-data",
+        "game-content",
+        "fps",
+        "data-model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-shooter/src/levels/l4_spindle.js:ringFloor",
+      "type": "function",
+      "name": "ringFloor",
+      "filePath": "awesome-shooter/src/levels/l4_spindle.js",
+      "lineRange": [
+        10,
+        29
+      ],
+      "summary": "Builds one square ring floor of the tower: the tower footprint minus the central core hole and an open corner notch for climbing.",
+      "tags": [
+        "level-geometry",
+        "builder",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/levels/l4_spindle.js:default.build",
+      "type": "function",
+      "name": "default.build",
+      "filePath": "awesome-shooter/src/levels/l4_spindle.js",
+      "lineRange": [
+        36,
+        179
+      ],
+      "summary": "Builds the full Spindle level via the level builder: tower floors, jump pads, orbiting movers, blade rings, keys, doors, encounters, secrets and the boss arena.",
+      "tags": [
+        "level-builder",
+        "game-content",
+        "procedural-layout"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-shooter/src/levels/l5_heart.js",
+      "type": "file",
+      "name": "l5_heart.js",
+      "filePath": "awesome-shooter/src/levels/l5_heart.js",
+      "summary": "Level 5 \"Heart of the Kiln\" definition: a final reactor level with three themed veins remixing earlier levels and a multi-phase Heart boss with collapsing floor and slag flooding.",
+      "tags": [
+        "level-data",
+        "game-content",
+        "fps",
+        "boss-fight"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-shooter/src/levels/l5_heart.js:default.build",
+      "type": "function",
+      "name": "default.build",
+      "filePath": "awesome-shooter/src/levels/l5_heart.js",
+      "lineRange": [
+        12,
+        176
+      ],
+      "summary": "Builds the Heart of the Kiln level: antechamber, molten, shock-water and low-gravity veins, three keyed corridors and the phased Heart boss arena.",
+      "tags": [
+        "level-builder",
+        "game-content",
+        "procedural-layout"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-shooter/src/levels/validate.js",
+      "type": "file",
+      "name": "validate.js",
+      "filePath": "awesome-shooter/src/levels/validate.js",
+      "summary": "Static validator for level definitions used by `npm run validate` and the test suite; catches buried entities, missing keys, dangling action ids and unsafe jump pads.",
+      "tags": [
+        "validation",
+        "level-data",
+        "static-analysis",
+        "tooling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-shooter/src/levels/validate.js:buildWorld",
+      "type": "function",
+      "name": "buildWorld",
+      "filePath": "awesome-shooter/src/levels/validate.js",
+      "lineRange": [
+        13,
+        21
+      ],
+      "summary": "Runs a level definition through the builder and constructs a CollisionWorld from its brushes and starting movers.",
+      "tags": [
+        "collision",
+        "level-builder",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/levels/validate.js:actionLists",
+      "type": "function",
+      "name": "actionLists",
+      "filePath": "awesome-shooter/src/levels/validate.js",
+      "lineRange": [
+        24,
+        34
+      ],
+      "summary": "Collects every action list in a level (switches, undo lists, encounter hooks and boss phases) labelled with its origin.",
+      "tags": [
+        "validation",
+        "helper",
+        "level-data"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/levels/validate.js:validateLevel",
+      "type": "function",
+      "name": "validateLevel",
+      "filePath": "awesome-shooter/src/levels/validate.js",
+      "lineRange": [
+        36,
+        144
+      ],
+      "summary": "Validates a level definition, returning errors, warnings and stats: checks spawn placement, keys vs doors, action target ids, pickups, enemies, weapons and pad landings.",
+      "tags": [
+        "validation",
+        "level-data",
+        "static-analysis"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-shooter/src/main.jsx",
+      "type": "file",
+      "name": "main.jsx",
+      "filePath": "awesome-shooter/src/main.jsx",
+      "summary": "React entry point for the Kilnbreaker shooter: mounts the App component into the DOM and loads global styles.",
+      "tags": [
+        "entry-point",
+        "react",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/src/render/effects.js",
+      "type": "file",
+      "name": "effects.js",
+      "filePath": "awesome-shooter/src/render/effects.js",
+      "summary": "Pooled three.js visual-effects system for the shooter: sparks, gibs, decals, explosions, shock rings, flashes, beams and tracers with per-frame lifetime updates.",
+      "tags": [
+        "rendering",
+        "particles",
+        "three-js",
+        "vfx"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:awesome-shooter/src/render/effects.js:Effects",
+      "type": "class",
+      "name": "Effects",
+      "filePath": "awesome-shooter/src/render/effects.js",
+      "lineRange": [
+        12,
+        247
+      ],
+      "summary": "Manages short-lived three.js effect meshes and particles (sparks, bursts, gibs, decals, explosions, beams, tracers), updating and recycling them each frame.",
+      "tags": [
+        "rendering",
+        "vfx",
+        "particles",
+        "service"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:awesome-shooter/src/render/enemyModels.js",
+      "type": "file",
+      "name": "enemyModels.js",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "summary": "Procedural toon-shaded enemy model builders for every enemy type (husk, skitter, gunner, bosses Krell and Heart, etc.) composed from primitive geometries.",
+      "tags": [
+        "rendering",
+        "three-js",
+        "procedural-models",
+        "factory"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:awesome-shooter/src/render/enemyModels.js:ModelKit",
+      "type": "class",
+      "name": "ModelKit",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        17,
+        39
+      ],
+      "summary": "Helper kit for assembling enemy models from named outlined toon or glowing primitive parts attached to a group.",
+      "tags": [
+        "factory",
+        "rendering",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.husk",
+      "type": "function",
+      "name": "MODELS.husk",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        42,
+        57
+      ],
+      "summary": "Builds the procedural three.js model for the basic husk melee grunt from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.skitter",
+      "type": "function",
+      "name": "MODELS.skitter",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        58,
+        69
+      ],
+      "summary": "Builds the procedural three.js model for the fast skittering crawler from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.gunner",
+      "type": "function",
+      "name": "MODELS.gunner",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        70,
+        86
+      ],
+      "summary": "Builds the procedural three.js model for the ranged gunner from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.lobber",
+      "type": "function",
+      "name": "MODELS.lobber",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        87,
+        99
+      ],
+      "summary": "Builds the procedural three.js model for the grenade-lobbing enemy from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.spire",
+      "type": "function",
+      "name": "MODELS.spire",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        100,
+        113
+      ],
+      "summary": "Builds the procedural three.js model for the stationary spire turret from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.hornet",
+      "type": "function",
+      "name": "MODELS.hornet",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        114,
+        123
+      ],
+      "summary": "Builds the procedural three.js model for the flying hornet drone from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.bulwark",
+      "type": "function",
+      "name": "MODELS.bulwark",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        124,
+        137
+      ],
+      "summary": "Builds the procedural three.js model for the shielded bulwark from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.brute",
+      "type": "function",
+      "name": "MODELS.brute",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        138,
+        156
+      ],
+      "summary": "Builds the procedural three.js model for the heavy brute from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.warden",
+      "type": "function",
+      "name": "MODELS.warden",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        157,
+        167
+      ],
+      "summary": "Builds the procedural three.js model for the warden enemy from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.maw",
+      "type": "function",
+      "name": "MODELS.maw",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        168,
+        181
+      ],
+      "summary": "Builds the procedural three.js model for the maw enemy from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.krell",
+      "type": "function",
+      "name": "MODELS.krell",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        182,
+        198
+      ],
+      "summary": "Builds the procedural three.js model for the Foreman Krell boss from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:MODELS.heart",
+      "type": "function",
+      "name": "MODELS.heart",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        199,
+        212
+      ],
+      "summary": "Builds the procedural three.js model for the Heart of the Kiln boss from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/enemyModels.js:buildModel",
+      "type": "function",
+      "name": "buildModel",
+      "filePath": "awesome-shooter/src/render/enemyModels.js",
+      "lineRange": [
+        215,
+        219
+      ],
+      "summary": "Looks up and builds the procedural model for a given enemy type, falling back to a default model.",
+      "tags": [
+        "factory",
+        "rendering",
+        "enemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/src/render/hud.js",
+      "type": "file",
+      "name": "hud.js",
+      "filePath": "awesome-shooter/src/render/hud.js",
+      "summary": "Canvas 2D heads-up display for the shooter: crosshair, health/armor/ammo status, timer, messages, damage indicators, terminal text and automap.",
+      "tags": [
+        "ui",
+        "hud",
+        "canvas-2d",
+        "rendering"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:awesome-shooter/src/render/hud.js:Hud",
+      "type": "class",
+      "name": "Hud",
+      "filePath": "awesome-shooter/src/render/hud.js",
+      "lineRange": [
+        8,
+        295
+      ],
+      "summary": "Draws the HUD overlay each frame on a 2D canvas, including crosshair, status bars, top bar with level timer, hit markers, damage direction, terminals and the map.",
+      "tags": [
+        "hud",
+        "ui",
+        "canvas-2d"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/hud.js:fmtTime",
+      "type": "function",
+      "name": "fmtTime",
+      "filePath": "awesome-shooter/src/render/hud.js",
+      "lineRange": [
+        303,
+        303
+      ],
+      "summary": "Formats seconds as an m:ss time string, used by the HUD and menu screens.",
+      "tags": [
+        "utility",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/src/render/levelMesh.js",
+      "type": "file",
+      "name": "levelMesh.js",
+      "filePath": "awesome-shooter/src/render/levelMesh.js",
+      "summary": "Converts level builder brushes (boxes and ramps) into merged, textured toon-shaded three.js meshes grouped by material.",
+      "tags": [
+        "rendering",
+        "three-js",
+        "level-geometry",
+        "mesh-building"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/levelMesh.js:materialFor",
+      "type": "function",
+      "name": "materialFor",
+      "filePath": "awesome-shooter/src/render/levelMesh.js",
+      "lineRange": [
+        22,
+        27
+      ],
+      "summary": "Returns a cached textured toon material for a level material key, tinted from the level palette.",
+      "tags": [
+        "rendering",
+        "materials",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/levelMesh.js:brushGeometry",
+      "type": "function",
+      "name": "brushGeometry",
+      "filePath": "awesome-shooter/src/render/levelMesh.js",
+      "lineRange": [
+        30,
+        86
+      ],
+      "summary": "Generates BufferGeometry for a single brush (box or ramp) with world-scaled UVs.",
+      "tags": [
+        "geometry",
+        "rendering",
+        "level-geometry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/levelMesh.js:buildGeometry",
+      "type": "function",
+      "name": "buildGeometry",
+      "filePath": "awesome-shooter/src/render/levelMesh.js",
+      "lineRange": [
+        88,
+        97
+      ],
+      "summary": "Merges geometry for a list of brushes into one buffer geometry.",
+      "tags": [
+        "geometry",
+        "rendering",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/levelMesh.js:buildLevelMeshes",
+      "type": "function",
+      "name": "buildLevelMeshes",
+      "filePath": "awesome-shooter/src/render/levelMesh.js",
+      "lineRange": [
+        100,
+        117
+      ],
+      "summary": "Groups static level brushes by material and builds merged meshes for the whole level.",
+      "tags": [
+        "rendering",
+        "level-geometry",
+        "mesh-building"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/levelMesh.js:brushMesh",
+      "type": "function",
+      "name": "brushMesh",
+      "filePath": "awesome-shooter/src/render/levelMesh.js",
+      "lineRange": [
+        119,
+        125
+      ],
+      "summary": "Builds a standalone mesh for a single brush, used for movers and dynamic geometry.",
+      "tags": [
+        "rendering",
+        "level-geometry",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/src/render/post.js",
+      "type": "file",
+      "name": "post.js",
+      "filePath": "awesome-shooter/src/render/post.js",
+      "summary": "Optional retro post-processing pass that renders at low resolution and upscales with nearest filtering, Bayer dithering and a reduced palette.",
+      "tags": [
+        "rendering",
+        "post-processing",
+        "shader",
+        "three-js"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Embeds GLSL vertex and fragment shaders as strings in a three.js ShaderMaterial."
+    },
+    {
+      "id": "class:awesome-shooter/src/render/post.js:RetroPass",
+      "type": "class",
+      "name": "RetroPass",
+      "filePath": "awesome-shooter/src/render/post.js",
+      "lineRange": [
+        5,
+        36
+      ],
+      "summary": "Low-res render target plus full-screen dithering shader quad; setSize matches internal resolution to the screen aspect ratio.",
+      "tags": [
+        "post-processing",
+        "shader",
+        "rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/src/render/textures.js",
+      "type": "file",
+      "name": "textures.js",
+      "filePath": "awesome-shooter/src/render/textures.js",
+      "summary": "Procedurally generates and caches canvas-based tileable textures (noise, grates, hazard stripes, etc.) for level materials.",
+      "tags": [
+        "rendering",
+        "procedural-textures",
+        "canvas",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/textures.js:make",
+      "type": "function",
+      "name": "make",
+      "filePath": "awesome-shooter/src/render/textures.js",
+      "lineRange": [
+        5,
+        17
+      ],
+      "summary": "Creates a canvas, runs a draw callback and wraps the result as a repeating three.js texture.",
+      "tags": [
+        "canvas",
+        "texture",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/textures.js:texture",
+      "type": "function",
+      "name": "texture",
+      "filePath": "awesome-shooter/src/render/textures.js",
+      "lineRange": [
+        28,
+        78
+      ],
+      "summary": "Returns a cached procedural texture by name, generating it on first request.",
+      "tags": [
+        "procedural-textures",
+        "caching",
+        "rendering"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-shooter/src/render/toon.js",
+      "type": "file",
+      "name": "toon.js",
+      "filePath": "awesome-shooter/src/render/toon.js",
+      "summary": "Shared toon-shading material helpers: stepped gradient map, toon materials, glow/additive materials and inverted-hull outlined meshes.",
+      "tags": [
+        "rendering",
+        "materials",
+        "three-js",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/toon.js:gradientMap",
+      "type": "function",
+      "name": "gradientMap",
+      "filePath": "awesome-shooter/src/render/toon.js",
+      "lineRange": [
+        4,
+        13
+      ],
+      "summary": "Creates and caches the stepped gradient texture used for cel shading.",
+      "tags": [
+        "materials",
+        "rendering",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/toon.js:toon",
+      "type": "function",
+      "name": "toon",
+      "filePath": "awesome-shooter/src/render/toon.js",
+      "lineRange": [
+        16,
+        23
+      ],
+      "summary": "Creates a MeshToonMaterial with the shared gradient map and optional emissive or texture map.",
+      "tags": [
+        "materials",
+        "rendering",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/toon.js:glow",
+      "type": "function",
+      "name": "glow",
+      "filePath": "awesome-shooter/src/render/toon.js",
+      "lineRange": [
+        27,
+        29
+      ],
+      "summary": "Creates an unlit glowing basic material for emissive parts.",
+      "tags": [
+        "materials",
+        "rendering",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/toon.js:additive",
+      "type": "function",
+      "name": "additive",
+      "filePath": "awesome-shooter/src/render/toon.js",
+      "lineRange": [
+        30,
+        32
+      ],
+      "summary": "Creates a transparent additive-blended material for effects.",
+      "tags": [
+        "materials",
+        "rendering",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/toon.js:outlined",
+      "type": "function",
+      "name": "outlined",
+      "filePath": "awesome-shooter/src/render/toon.js",
+      "lineRange": [
+        35,
+        44
+      ],
+      "summary": "Wraps a mesh with a back-face inverted-hull outline to produce cartoon edges.",
+      "tags": [
+        "materials",
+        "rendering",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/src/render/viewmodel.js",
+      "type": "file",
+      "name": "viewmodel.js",
+      "filePath": "awesome-shooter/src/render/viewmodel.js",
+      "summary": "First-person weapon viewmodel: procedurally built toon models for each weapon with bob, sway, recoil and switch animations.",
+      "tags": [
+        "rendering",
+        "viewmodel",
+        "three-js",
+        "weapons"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/viewmodel.js:BUILD.hammer",
+      "type": "function",
+      "name": "BUILD.hammer",
+      "filePath": "awesome-shooter/src/render/viewmodel.js",
+      "lineRange": [
+        23,
+        32
+      ],
+      "summary": "Builds the hammer weapon viewmodel from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "weapons",
+        "rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/render/viewmodel.js:BUILD.buzz",
+      "type": "function",
+      "name": "BUILD.buzz",
+      "filePath": "awesome-shooter/src/render/viewmodel.js",
+      "lineRange": [
+        48,
+        59
+      ],
+      "summary": "Builds the buzz-saw weapon viewmodel from primitive parts.",
+      "tags": [
+        "procedural-models",
+        "weapons",
+        "rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:awesome-shooter/src/render/viewmodel.js:ViewModel",
+      "type": "class",
+      "name": "ViewModel",
+      "filePath": "awesome-shooter/src/render/viewmodel.js",
+      "lineRange": [
+        87,
+        161
+      ],
+      "summary": "Owns the viewmodel scene and camera, swaps weapon models and animates bob, sway, recoil and weapon switching each frame.",
+      "tags": [
+        "viewmodel",
+        "rendering",
+        "animation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:awesome-shooter/src/ui/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "awesome-shooter/src/ui/App.jsx",
+      "summary": "Root React component for the shooter: owns the Game instance and canvases, and renders menu screens (title, level select, options, controls, pause, death, results, augments, victory) backed by persistent save data.",
+      "tags": [
+        "component",
+        "react",
+        "ui",
+        "entry-point",
+        "state-management"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-shooter/src/ui/App.jsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "awesome-shooter/src/ui/App.jsx",
+      "lineRange": [
+        9,
+        195
+      ],
+      "summary": "Main React component that creates the Game, wires its callbacks to screen state, and renders all menu and overlay screens.",
+      "tags": [
+        "component",
+        "react",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:awesome-shooter/src/ui/App.jsx:Options",
+      "type": "function",
+      "name": "Options",
+      "filePath": "awesome-shooter/src/ui/App.jsx",
+      "lineRange": [
+        222,
+        247
+      ],
+      "summary": "Options menu component with sliders and toggles for sensitivity, FOV, volume, retro mode, gore and difficulty.",
+      "tags": [
+        "component",
+        "react",
+        "settings"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:awesome-shooter/src/ui/App.jsx:Controls",
+      "type": "function",
+      "name": "Controls",
+      "filePath": "awesome-shooter/src/ui/App.jsx",
+      "lineRange": [
+        249,
+        263
+      ],
+      "summary": "Controls reference screen listing key bindings.",
+      "tags": [
+        "component",
+        "react",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/ui/App.jsx:FieldManual",
+      "type": "function",
+      "name": "FieldManual",
+      "filePath": "awesome-shooter/src/ui/App.jsx",
+      "lineRange": [
+        265,
+        280
+      ],
+      "summary": "Field manual screen describing weapons and gameplay mechanics.",
+      "tags": [
+        "component",
+        "react",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/src/ui/save.js",
+      "type": "file",
+      "name": "save.js",
+      "filePath": "awesome-shooter/src/ui/save.js",
+      "summary": "Persists shooter progress and options in localStorage with defaults and safe fallback on parse or storage errors.",
+      "tags": [
+        "persistence",
+        "local-storage",
+        "settings",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/ui/save.js:loadSave",
+      "type": "function",
+      "name": "loadSave",
+      "filePath": "awesome-shooter/src/ui/save.js",
+      "lineRange": [
+        3,
+        8
+      ],
+      "summary": "Loads save data from localStorage, merging with default progress and options.",
+      "tags": [
+        "persistence",
+        "local-storage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:awesome-shooter/src/ui/save.js:writeSave",
+      "type": "function",
+      "name": "writeSave",
+      "filePath": "awesome-shooter/src/ui/save.js",
+      "lineRange": [
+        9,
+        9
+      ],
+      "summary": "Writes save data to localStorage, ignoring quota or access errors.",
+      "tags": [
+        "persistence",
+        "local-storage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:awesome-shooter/tests/collision.test.js",
+      "type": "file",
+      "name": "collision.test.js",
+      "filePath": "awesome-shooter/tests/collision.test.js",
+      "summary": "Vitest suite for the collision world: landing, wall sliding, step-up, ramp surfaces, raycasts/line-of-sight and inactive dynamic solids.",
+      "tags": [
+        "test",
+        "collision",
+        "physics",
+        "vitest"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:awesome-shooter/src/levels/validate.js",
+      "target": "function:awesome-shooter/src/levels/validate.js:buildWorld",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/validate.js",
+      "target": "function:awesome-shooter/src/levels/validate.js:validateLevel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/effects.js",
+      "target": "class:awesome-shooter/src/render/effects.js:Effects",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:buildModel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/hud.js",
+      "target": "class:awesome-shooter/src/render/hud.js:Hud",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/hud.js",
+      "target": "function:awesome-shooter/src/render/hud.js:fmtTime",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:materialFor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:brushGeometry",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:buildGeometry",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:buildLevelMeshes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:brushMesh",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/post.js",
+      "target": "class:awesome-shooter/src/render/post.js:RetroPass",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/textures.js",
+      "target": "function:awesome-shooter/src/render/textures.js:texture",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:gradientMap",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:toon",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:glow",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:additive",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:outlined",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/render/viewmodel.js",
+      "target": "class:awesome-shooter/src/render/viewmodel.js:ViewModel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/ui/App.jsx",
+      "target": "function:awesome-shooter/src/ui/App.jsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/ui/save.js",
+      "target": "function:awesome-shooter/src/ui/save.js:loadSave",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:awesome-shooter/src/ui/save.js",
+      "target": "function:awesome-shooter/src/ui/save.js:writeSave",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/l4_spindle.js:default.build",
+      "target": "function:awesome-shooter/src/levels/l4_spindle.js:ringFloor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/l4_spindle.js:default.build",
+      "target": "function:awesome-shooter/src/levels/builder.js:orbit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/l4_spindle.js:default.build",
+      "target": "function:awesome-shooter/src/levels/builder.js:ring",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/l4_spindle.js:default.build",
+      "target": "function:awesome-shooter/src/levels/builder.js:line",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/l5_heart.js:default.build",
+      "target": "function:awesome-shooter/src/levels/builder.js:ring",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/l5_heart.js:default.build",
+      "target": "function:awesome-shooter/src/levels/builder.js:line",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/validate.js:buildWorld",
+      "target": "function:awesome-shooter/src/levels/builder.js:createBuilder",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/validate.js:buildWorld",
+      "target": "function:awesome-shooter/src/game/collision.js:makeSolid",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/validate.js:validateLevel",
+      "target": "function:awesome-shooter/src/levels/validate.js:buildWorld",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/validate.js:validateLevel",
+      "target": "function:awesome-shooter/src/levels/validate.js:actionLists",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/levels/validate.js:buildWorld",
+      "target": "class:awesome-shooter/src/game/collision.js:CollisionWorld",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "class:awesome-shooter/src/render/effects.js:Effects",
+      "target": "function:awesome-shooter/src/render/toon.js:additive",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:awesome-shooter/src/render/effects.js:Effects",
+      "target": "function:awesome-shooter/src/render/toon.js:gradientMap",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:awesome-shooter/src/render/enemyModels.js:ModelKit",
+      "target": "function:awesome-shooter/src/render/toon.js:toon",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:awesome-shooter/src/render/enemyModels.js:ModelKit",
+      "target": "function:awesome-shooter/src/render/toon.js:glow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:awesome-shooter/src/render/enemyModels.js:ModelKit",
+      "target": "function:awesome-shooter/src/render/toon.js:outlined",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/render/levelMesh.js:materialFor",
+      "target": "function:awesome-shooter/src/render/toon.js:toon",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/render/levelMesh.js:materialFor",
+      "target": "function:awesome-shooter/src/render/textures.js:texture",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/render/levelMesh.js:buildLevelMeshes",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:materialFor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/render/levelMesh.js:buildLevelMeshes",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:buildGeometry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/render/levelMesh.js:buildGeometry",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:brushGeometry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/render/levelMesh.js:brushMesh",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:materialFor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/render/levelMesh.js:brushMesh",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:brushGeometry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/render/textures.js:texture",
+      "target": "function:awesome-shooter/src/render/textures.js:make",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:awesome-shooter/src/render/hud.js:Hud",
+      "target": "function:awesome-shooter/src/render/hud.js:fmtTime",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/ui/App.jsx:App",
+      "target": "function:awesome-shooter/src/ui/save.js:loadSave",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/ui/App.jsx:App",
+      "target": "function:awesome-shooter/src/ui/save.js:writeSave",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/ui/App.jsx:App",
+      "target": "function:awesome-shooter/src/render/hud.js:fmtTime",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/ui/App.jsx:App",
+      "target": "function:awesome-shooter/src/ui/App.jsx:Options",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/ui/App.jsx:App",
+      "target": "function:awesome-shooter/src/ui/App.jsx:Controls",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/ui/App.jsx:App",
+      "target": "function:awesome-shooter/src/ui/App.jsx:FieldManual",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:awesome-shooter/src/ui/App.jsx:App",
+      "target": "class:awesome-shooter/src/game/Game.js:Game",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:awesome-shooter/src/main.jsx",
+      "target": "file:awesome-shooter/src/ui/App.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/validate.js",
+      "target": "file:awesome-shooter/tests/levels.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/index.js",
+      "target": "file:awesome-shooter/tests/levels.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/l4_spindle.js",
+      "target": "file:awesome-shooter/tests/levels.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/l5_heart.js",
+      "target": "file:awesome-shooter/tests/levels.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-shooter/src/game/collision.js",
+      "target": "file:awesome-shooter/tests/collision.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-shooter/src/game/player.js",
+      "target": "file:awesome-shooter/tests/movement.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-shooter/src/game/navgrid.js",
+      "target": "file:awesome-shooter/tests/nav.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/l4_spindle.js",
+      "target": "function:awesome-shooter/src/levels/l4_spindle.js:ringFloor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/l4_spindle.js",
+      "target": "function:awesome-shooter/src/levels/l4_spindle.js:default.build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/l5_heart.js",
+      "target": "function:awesome-shooter/src/levels/l5_heart.js:default.build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/validate.js",
+      "target": "function:awesome-shooter/src/levels/validate.js:buildWorld",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/validate.js",
+      "target": "function:awesome-shooter/src/levels/validate.js:actionLists",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/levels/validate.js",
+      "target": "function:awesome-shooter/src/levels/validate.js:validateLevel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/effects.js",
+      "target": "class:awesome-shooter/src/render/effects.js:Effects",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "class:awesome-shooter/src/render/enemyModels.js:ModelKit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.husk",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.skitter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.gunner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.lobber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.spire",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.hornet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.bulwark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.brute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.warden",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.maw",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.krell",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:MODELS.heart",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/enemyModels.js",
+      "target": "function:awesome-shooter/src/render/enemyModels.js:buildModel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/hud.js",
+      "target": "class:awesome-shooter/src/render/hud.js:Hud",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/hud.js",
+      "target": "function:awesome-shooter/src/render/hud.js:fmtTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:materialFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:brushGeometry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:buildGeometry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:buildLevelMeshes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/levelMesh.js",
+      "target": "function:awesome-shooter/src/render/levelMesh.js:brushMesh",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/post.js",
+      "target": "class:awesome-shooter/src/render/post.js:RetroPass",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/textures.js",
+      "target": "function:awesome-shooter/src/render/textures.js:make",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/textures.js",
+      "target": "function:awesome-shooter/src/render/textures.js:texture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:gradientMap",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:toon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:glow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:additive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/toon.js",
+      "target": "function:awesome-shooter/src/render/toon.js:outlined",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/viewmodel.js",
+      "target": "function:awesome-shooter/src/render/viewmodel.js:BUILD.hammer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/viewmodel.js",
+      "target": "function:awesome-shooter/src/render/viewmodel.js:BUILD.buzz",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/render/viewmodel.js",
+      "target": "class:awesome-shooter/src/render/viewmodel.js:ViewModel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/ui/App.jsx",
+      "target": "function:awesome-shooter/src/ui/App.jsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/ui/App.jsx",
+      "target": "function:awesome-shooter/src/ui/App.jsx:Options",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/ui/App.jsx",
+      "target": "function:awesome-shooter/src/ui/App.jsx:Controls",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/ui/App.jsx",
+      "target": "function:awesome-shooter/src/ui/App.jsx:FieldManual",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/ui/save.js",
+      "target": "function:awesome-shooter/src/ui/save.js:loadSave",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:awesome-shooter/src/ui/save.js",
+      "target": "function:awesome-shooter/src/ui/save.js:writeSave",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,1455 @@
+{
+ "scriptCompleted": true,
+ "directoryGroups": {
+  "awesome-fantasy-town-simulator/content": [
+   "file:awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "file:awesome-fantasy-town-simulator/src/content/goods.ts",
+   "file:awesome-fantasy-town-simulator/src/content/magic.ts",
+   "file:awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "file:awesome-fantasy-town-simulator/src/content/politics.ts",
+   "file:awesome-fantasy-town-simulator/src/content/units.ts"
+  ],
+  "awesome-fantasy-town-simulator/game": [
+   "file:awesome-fantasy-town-simulator/src/game/client.ts",
+   "file:awesome-fantasy-town-simulator/src/game/game.ts",
+   "file:awesome-fantasy-town-simulator/src/game/saves.ts",
+   "file:awesome-fantasy-town-simulator/src/game/store.ts"
+  ],
+  "awesome-fantasy-town-simulator/src": [
+   "file:awesome-fantasy-town-simulator/src/main.tsx"
+  ],
+  "awesome-fantasy-town-simulator/protocol": [
+   "file:awesome-fantasy-town-simulator/src/protocol/messages.ts"
+  ],
+  "awesome-fantasy-town-simulator/sim": [
+   "file:awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/commands.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/pathfind.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/types.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/worker.ts"
+  ],
+  "awesome-fantasy-town-simulator/ui": [
+   "file:awesome-fantasy-town-simulator/src/ui/App.tsx",
+   "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+   "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "file:awesome-fantasy-town-simulator/src/ui/styles.css"
+  ],
+  "awesome-fantasy-town-simulator/tests": [
+   "file:awesome-fantasy-town-simulator/tests/determinism.test.ts"
+  ],
+  "awesome-fantasy-town-simulator/tools": [
+   "file:awesome-fantasy-town-simulator/tools/headless.ts",
+   "file:awesome-fantasy-town-simulator/tools/biomes.ts",
+   "file:awesome-fantasy-town-simulator/tools/gputest.mjs",
+   "file:awesome-fantasy-town-simulator/tools/scene.mjs",
+   "file:awesome-fantasy-town-simulator/tools/shot.mjs"
+  ],
+  "awesome-fighter/scripts": [
+   "file:awesome-fighter/scripts/combo-fuzz.js",
+   "file:awesome-fighter/scripts/sync-test.js"
+  ],
+  "awesome-fighter/game": [
+   "file:awesome-fighter/src/game/FightController.js",
+   "file:awesome-fighter/src/game/ai/cpu.js",
+   "file:awesome-fighter/src/game/content/fighters/brannoch.js",
+   "file:awesome-fighter/src/game/content/fighters/curator.js",
+   "file:awesome-fighter/src/game/content/fighters/grimsby.js",
+   "file:awesome-fighter/src/game/content/fighters/hollis.js",
+   "file:awesome-fighter/src/game/content/fighters/juno.js",
+   "file:awesome-fighter/src/game/content/fighters/kit.js",
+   "file:awesome-fighter/src/game/content/fighters/ozza.js",
+   "file:awesome-fighter/src/game/content/fighters/tali.js",
+   "file:awesome-fighter/src/game/content/fighters/vesper.js",
+   "file:awesome-fighter/src/game/content/lessons.js",
+   "file:awesome-fighter/src/game/content/moves.js",
+   "file:awesome-fighter/src/game/content/roster.js",
+   "file:awesome-fighter/src/game/content/trials.js",
+   "file:awesome-fighter/src/game/net/rollback.js",
+   "file:awesome-fighter/src/game/replay.js",
+   "file:awesome-fighter/src/game/sim/constants.js",
+   "file:awesome-fighter/src/game/sim/input.js",
+   "file:awesome-fighter/src/game/sim/mechanics.js",
+   "file:awesome-fighter/src/game/sim/sim.js",
+   "file:awesome-fighter/src/game/sim/world.js",
+   "file:awesome-fighter/src/game/content/story.js",
+   "file:awesome-fighter/src/game/input/devices.js",
+   "file:awesome-fighter/src/game/net/transport.js"
+  ],
+  "awesome-fighter/render": [
+   "file:awesome-fighter/src/render/FightRenderer.js",
+   "file:awesome-fighter/src/render/Hud.js",
+   "file:awesome-fighter/src/render/models.js",
+   "file:awesome-fighter/src/render/toon.js",
+   "file:awesome-fighter/src/render/stages.js"
+  ],
+  "awesome-fighter/ui": [
+   "file:awesome-fighter/src/ui/MoveLab.jsx",
+   "file:awesome-fighter/src/ui/App.jsx",
+   "file:awesome-fighter/src/ui/Arcade.jsx",
+   "file:awesome-fighter/src/ui/CharSelect.jsx",
+   "file:awesome-fighter/src/ui/Couch.jsx",
+   "file:awesome-fighter/src/ui/FightScreen.jsx",
+   "file:awesome-fighter/src/ui/FighterPreview.jsx",
+   "file:awesome-fighter/src/ui/Online.jsx",
+   "file:awesome-fighter/src/ui/Options.jsx",
+   "file:awesome-fighter/src/ui/profile.js"
+  ],
+  "awesome-fighter/tests": [
+   "file:awesome-fighter/tests/content.test.js",
+   "file:awesome-fighter/tests/determinism.test.js",
+   "file:awesome-fighter/tests/replay.test.js",
+   "file:awesome-fighter/tests/rollback.test.js"
+  ],
+  "awesome-shooter/scripts": [
+   "file:awesome-shooter/scripts/validate-levels.js"
+  ],
+  "awesome-shooter/audio": [
+   "file:awesome-shooter/src/audio/audio.js"
+  ],
+  "awesome-shooter/game": [
+   "file:awesome-shooter/src/game/Game.js",
+   "file:awesome-shooter/src/game/augments.js",
+   "file:awesome-shooter/src/game/bosses.js",
+   "file:awesome-shooter/src/game/collision.js",
+   "file:awesome-shooter/src/game/constants.js",
+   "file:awesome-shooter/src/game/enemies.js",
+   "file:awesome-shooter/src/game/input.js",
+   "file:awesome-shooter/src/game/levelRuntime.js",
+   "file:awesome-shooter/src/game/navgrid.js",
+   "file:awesome-shooter/src/game/player.js",
+   "file:awesome-shooter/src/game/projectiles.js",
+   "file:awesome-shooter/src/game/weapons.js"
+  ],
+  "awesome-shooter/levels": [
+   "file:awesome-shooter/src/levels/builder.js",
+   "file:awesome-shooter/src/levels/index.js",
+   "file:awesome-shooter/src/levels/l1_intake.js",
+   "file:awesome-shooter/src/levels/l2_smelt.js",
+   "file:awesome-shooter/src/levels/l3_coolant.js",
+   "file:awesome-shooter/src/levels/l4_spindle.js",
+   "file:awesome-shooter/src/levels/l5_heart.js",
+   "file:awesome-shooter/src/levels/validate.js"
+  ],
+  "awesome-shooter/src": [
+   "file:awesome-shooter/src/main.jsx",
+   "file:awesome-shooter/src/App.css",
+   "file:awesome-shooter/src/App.jsx",
+   "file:awesome-shooter/src/index.css"
+  ],
+  "awesome-shooter/render": [
+   "file:awesome-shooter/src/render/effects.js",
+   "file:awesome-shooter/src/render/enemyModels.js",
+   "file:awesome-shooter/src/render/hud.js",
+   "file:awesome-shooter/src/render/levelMesh.js",
+   "file:awesome-shooter/src/render/post.js",
+   "file:awesome-shooter/src/render/textures.js",
+   "file:awesome-shooter/src/render/toon.js",
+   "file:awesome-shooter/src/render/viewmodel.js"
+  ],
+  "awesome-shooter/ui": [
+   "file:awesome-shooter/src/ui/App.jsx",
+   "file:awesome-shooter/src/ui/save.js"
+  ],
+  "awesome-shooter/tests": [
+   "file:awesome-shooter/tests/collision.test.js",
+   "file:awesome-shooter/tests/levels.test.js",
+   "file:awesome-shooter/tests/movement.test.js",
+   "file:awesome-shooter/tests/nav.test.js"
+  ],
+  "awesome-fighter/src": [
+   "file:awesome-fighter/src/App.jsx",
+   "file:awesome-fighter/src/main.jsx",
+   "file:awesome-fighter/src/App.css",
+   "file:awesome-fighter/src/index.css"
+  ],
+  "awesome-fighter/audio": [
+   "file:awesome-fighter/src/audio/audio.js"
+  ],
+  "awesome-fantasy-town-simulator/render": [
+   "file:awesome-fantasy-town-simulator/src/render/camera.ts",
+   "file:awesome-fantasy-town-simulator/src/render/engine.ts",
+   "file:awesome-fantasy-town-simulator/src/render/env.ts",
+   "file:awesome-fantasy-town-simulator/src/render/fx.ts",
+   "file:awesome-fantasy-town-simulator/src/render/geo.ts",
+   "file:awesome-fantasy-town-simulator/src/render/instances.ts",
+   "file:awesome-fantasy-town-simulator/src/render/materials.ts",
+   "file:awesome-fantasy-town-simulator/src/render/models.ts",
+   "file:awesome-fantasy-town-simulator/src/render/palette.ts",
+   "file:awesome-fantasy-town-simulator/src/render/realm.ts",
+   "file:awesome-fantasy-town-simulator/src/render/sky.ts",
+   "file:awesome-fantasy-town-simulator/src/render/terrain.ts",
+   "file:awesome-fantasy-town-simulator/src/render/town.ts"
+  ],
+  "awesome-fantasy-town-simulator/shared": [
+   "file:awesome-fantasy-town-simulator/src/shared/hex.ts",
+   "file:awesome-fantasy-town-simulator/src/shared/names.ts",
+   "file:awesome-fantasy-town-simulator/src/shared/noise.ts",
+   "file:awesome-fantasy-town-simulator/src/shared/rng.ts"
+  ],
+  "awesome-fantasy-town-simulator/worldgen": [
+   "file:awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+   "file:awesome-fantasy-town-simulator/src/worldgen/town.ts"
+  ],
+  "awesome-fantasy-town-simulator/(root)": [
+   "document:awesome-fantasy-town-simulator/README.md",
+   "file:awesome-fantasy-town-simulator/index.html",
+   "config:awesome-fantasy-town-simulator/package.json",
+   "config:awesome-fantasy-town-simulator/tsconfig.json",
+   "file:awesome-fantasy-town-simulator/vite.config.ts"
+  ],
+  "awesome-fighter/(root)": [
+   "document:awesome-fighter/README.md",
+   "file:awesome-fighter/index.html",
+   "config:awesome-fighter/package.json",
+   "file:awesome-fighter/eslint.config.js",
+   "file:awesome-fighter/vite.config.js"
+  ],
+  "awesome-fighter/docs": [
+   "document:awesome-fighter/docs/01-vision-and-pillars.md",
+   "document:awesome-fighter/docs/02-core-combat.md",
+   "document:awesome-fighter/docs/03-roster.md",
+   "document:awesome-fighter/docs/04-tech-and-netcode.md",
+   "document:awesome-fighter/docs/05-training-and-learning.md",
+   "document:awesome-fighter/docs/06-presentation-and-modes.md",
+   "document:awesome-fighter/docs/07-roadmap.md"
+  ],
+  "awesome-rts/(root)": [
+   "document:awesome-rts/README.md",
+   "file:awesome-rts/index.html",
+   "config:awesome-rts/package.json",
+   "file:awesome-rts/eslint.config.js",
+   "file:awesome-rts/vite.config.js"
+  ],
+  "awesome-shooter/(root)": [
+   "document:awesome-shooter/README.md",
+   "file:awesome-shooter/index.html",
+   "config:awesome-shooter/package.json",
+   "file:awesome-shooter/eslint.config.js",
+   "file:awesome-shooter/vite.config.js"
+  ],
+  "awesome-shooter/docs": [
+   "document:awesome-shooter/docs/00-plan-overview.md",
+   "document:awesome-shooter/docs/01-vision-and-pillars.md",
+   "document:awesome-shooter/docs/02-movement.md",
+   "document:awesome-shooter/docs/03-combat-and-arsenal.md",
+   "document:awesome-shooter/docs/04-enemies.md",
+   "document:awesome-shooter/docs/05-levels.md",
+   "document:awesome-shooter/docs/06-feedback-and-aesthetics.md",
+   "document:awesome-shooter/docs/07-tech.md",
+   "document:awesome-shooter/docs/08-roadmap.md"
+  ],
+  "awesome-rts/src": [
+   "file:awesome-rts/src/App.css",
+   "file:awesome-rts/src/App.jsx",
+   "file:awesome-rts/src/index.css",
+   "file:awesome-rts/src/main.jsx"
+  ]
+ },
+ "nodeTypeGroups": {
+  "file": [
+   "file:awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "file:awesome-fantasy-town-simulator/src/content/goods.ts",
+   "file:awesome-fantasy-town-simulator/src/content/magic.ts",
+   "file:awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "file:awesome-fantasy-town-simulator/src/content/politics.ts",
+   "file:awesome-fantasy-town-simulator/src/content/units.ts",
+   "file:awesome-fantasy-town-simulator/src/game/client.ts",
+   "file:awesome-fantasy-town-simulator/src/game/game.ts",
+   "file:awesome-fantasy-town-simulator/src/game/saves.ts",
+   "file:awesome-fantasy-town-simulator/src/game/store.ts",
+   "file:awesome-fantasy-town-simulator/src/main.tsx",
+   "file:awesome-fantasy-town-simulator/src/protocol/messages.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/autoplay.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/citizens.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/combat.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/commands.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/economy.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/events.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/heroes.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/magic.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/pathfind.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/politics.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/sim.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/types.ts",
+   "file:awesome-fantasy-town-simulator/src/sim/worker.ts",
+   "file:awesome-fantasy-town-simulator/src/ui/App.tsx",
+   "file:awesome-fantasy-town-simulator/src/ui/hud.tsx",
+   "file:awesome-fantasy-town-simulator/src/ui/menus.tsx",
+   "file:awesome-fantasy-town-simulator/src/ui/panels.tsx",
+   "file:awesome-fantasy-town-simulator/tests/determinism.test.ts",
+   "file:awesome-fantasy-town-simulator/tools/headless.ts",
+   "file:awesome-fighter/scripts/combo-fuzz.js",
+   "file:awesome-fighter/scripts/sync-test.js",
+   "file:awesome-fighter/src/game/FightController.js",
+   "file:awesome-fighter/src/game/ai/cpu.js",
+   "file:awesome-fighter/src/game/content/fighters/brannoch.js",
+   "file:awesome-fighter/src/game/content/fighters/curator.js",
+   "file:awesome-fighter/src/game/content/fighters/grimsby.js",
+   "file:awesome-fighter/src/game/content/fighters/hollis.js",
+   "file:awesome-fighter/src/game/content/fighters/juno.js",
+   "file:awesome-fighter/src/game/content/fighters/kit.js",
+   "file:awesome-fighter/src/game/content/fighters/ozza.js",
+   "file:awesome-fighter/src/game/content/fighters/tali.js",
+   "file:awesome-fighter/src/game/content/fighters/vesper.js",
+   "file:awesome-fighter/src/game/content/lessons.js",
+   "file:awesome-fighter/src/game/content/moves.js",
+   "file:awesome-fighter/src/game/content/roster.js",
+   "file:awesome-fighter/src/game/content/trials.js",
+   "file:awesome-fighter/src/game/net/rollback.js",
+   "file:awesome-fighter/src/game/replay.js",
+   "file:awesome-fighter/src/game/sim/constants.js",
+   "file:awesome-fighter/src/game/sim/input.js",
+   "file:awesome-fighter/src/game/sim/mechanics.js",
+   "file:awesome-fighter/src/game/sim/sim.js",
+   "file:awesome-fighter/src/game/sim/world.js",
+   "file:awesome-fighter/src/render/FightRenderer.js",
+   "file:awesome-fighter/src/render/Hud.js",
+   "file:awesome-fighter/src/render/models.js",
+   "file:awesome-fighter/src/render/toon.js",
+   "file:awesome-fighter/src/ui/MoveLab.jsx",
+   "file:awesome-fighter/tests/content.test.js",
+   "file:awesome-fighter/tests/determinism.test.js",
+   "file:awesome-fighter/tests/replay.test.js",
+   "file:awesome-fighter/tests/rollback.test.js",
+   "file:awesome-shooter/scripts/validate-levels.js",
+   "file:awesome-shooter/src/audio/audio.js",
+   "file:awesome-shooter/src/game/Game.js",
+   "file:awesome-shooter/src/game/augments.js",
+   "file:awesome-shooter/src/game/bosses.js",
+   "file:awesome-shooter/src/game/collision.js",
+   "file:awesome-shooter/src/game/constants.js",
+   "file:awesome-shooter/src/game/enemies.js",
+   "file:awesome-shooter/src/game/input.js",
+   "file:awesome-shooter/src/game/levelRuntime.js",
+   "file:awesome-shooter/src/game/navgrid.js",
+   "file:awesome-shooter/src/game/player.js",
+   "file:awesome-shooter/src/game/projectiles.js",
+   "file:awesome-shooter/src/game/weapons.js",
+   "file:awesome-shooter/src/levels/builder.js",
+   "file:awesome-shooter/src/levels/index.js",
+   "file:awesome-shooter/src/levels/l1_intake.js",
+   "file:awesome-shooter/src/levels/l2_smelt.js",
+   "file:awesome-shooter/src/levels/l3_coolant.js",
+   "file:awesome-shooter/src/levels/l4_spindle.js",
+   "file:awesome-shooter/src/levels/l5_heart.js",
+   "file:awesome-shooter/src/levels/validate.js",
+   "file:awesome-shooter/src/main.jsx",
+   "file:awesome-shooter/src/render/effects.js",
+   "file:awesome-shooter/src/render/enemyModels.js",
+   "file:awesome-shooter/src/render/hud.js",
+   "file:awesome-shooter/src/render/levelMesh.js",
+   "file:awesome-shooter/src/render/post.js",
+   "file:awesome-shooter/src/render/textures.js",
+   "file:awesome-shooter/src/render/toon.js",
+   "file:awesome-shooter/src/render/viewmodel.js",
+   "file:awesome-shooter/src/ui/App.jsx",
+   "file:awesome-shooter/src/ui/save.js",
+   "file:awesome-shooter/tests/collision.test.js",
+   "file:awesome-shooter/tests/levels.test.js",
+   "file:awesome-shooter/tests/movement.test.js",
+   "file:awesome-shooter/tests/nav.test.js",
+   "file:awesome-fighter/src/App.jsx",
+   "file:awesome-fighter/src/main.jsx",
+   "file:awesome-fighter/src/audio/audio.js",
+   "file:awesome-fighter/src/game/content/story.js",
+   "file:awesome-fighter/src/game/input/devices.js",
+   "file:awesome-fighter/src/game/net/transport.js",
+   "file:awesome-fighter/src/render/stages.js",
+   "file:awesome-fighter/src/ui/App.jsx",
+   "file:awesome-fighter/src/ui/Arcade.jsx",
+   "file:awesome-fighter/src/ui/CharSelect.jsx",
+   "file:awesome-fighter/src/ui/Couch.jsx",
+   "file:awesome-fighter/src/ui/FightScreen.jsx",
+   "file:awesome-fighter/src/ui/FighterPreview.jsx",
+   "file:awesome-fighter/src/ui/Online.jsx",
+   "file:awesome-fighter/src/ui/Options.jsx",
+   "file:awesome-fighter/src/ui/profile.js",
+   "file:awesome-fantasy-town-simulator/src/render/camera.ts",
+   "file:awesome-fantasy-town-simulator/src/render/engine.ts",
+   "file:awesome-fantasy-town-simulator/src/render/env.ts",
+   "file:awesome-fantasy-town-simulator/src/render/fx.ts",
+   "file:awesome-fantasy-town-simulator/src/render/geo.ts",
+   "file:awesome-fantasy-town-simulator/src/render/instances.ts",
+   "file:awesome-fantasy-town-simulator/src/render/materials.ts",
+   "file:awesome-fantasy-town-simulator/src/render/models.ts",
+   "file:awesome-fantasy-town-simulator/src/render/palette.ts",
+   "file:awesome-fantasy-town-simulator/src/render/realm.ts",
+   "file:awesome-fantasy-town-simulator/src/render/sky.ts",
+   "file:awesome-fantasy-town-simulator/src/render/terrain.ts",
+   "file:awesome-fantasy-town-simulator/src/render/town.ts",
+   "file:awesome-fantasy-town-simulator/src/shared/hex.ts",
+   "file:awesome-fantasy-town-simulator/src/shared/names.ts",
+   "file:awesome-fantasy-town-simulator/src/shared/noise.ts",
+   "file:awesome-fantasy-town-simulator/src/shared/rng.ts",
+   "file:awesome-fantasy-town-simulator/src/worldgen/realm.ts",
+   "file:awesome-fantasy-town-simulator/src/worldgen/town.ts",
+   "file:awesome-fantasy-town-simulator/tools/biomes.ts",
+   "file:awesome-fantasy-town-simulator/index.html",
+   "file:awesome-fighter/index.html",
+   "file:awesome-rts/index.html",
+   "file:awesome-shooter/index.html",
+   "file:awesome-fantasy-town-simulator/src/ui/styles.css",
+   "file:awesome-fantasy-town-simulator/tools/gputest.mjs",
+   "file:awesome-fantasy-town-simulator/tools/scene.mjs",
+   "file:awesome-fantasy-town-simulator/tools/shot.mjs",
+   "file:awesome-fantasy-town-simulator/vite.config.ts",
+   "file:awesome-fighter/eslint.config.js",
+   "file:awesome-fighter/src/App.css",
+   "file:awesome-fighter/src/index.css",
+   "file:awesome-fighter/vite.config.js",
+   "file:awesome-rts/eslint.config.js",
+   "file:awesome-rts/src/App.css",
+   "file:awesome-rts/src/App.jsx",
+   "file:awesome-rts/src/index.css",
+   "file:awesome-rts/src/main.jsx",
+   "file:awesome-rts/vite.config.js",
+   "file:awesome-shooter/eslint.config.js",
+   "file:awesome-shooter/src/App.css",
+   "file:awesome-shooter/src/App.jsx",
+   "file:awesome-shooter/src/index.css",
+   "file:awesome-shooter/vite.config.js"
+  ],
+  "document": [
+   "document:awesome-fantasy-town-simulator/README.md",
+   "document:awesome-fighter/README.md",
+   "document:awesome-fighter/docs/01-vision-and-pillars.md",
+   "document:awesome-fighter/docs/02-core-combat.md",
+   "document:awesome-fighter/docs/03-roster.md",
+   "document:awesome-fighter/docs/04-tech-and-netcode.md",
+   "document:awesome-fighter/docs/05-training-and-learning.md",
+   "document:awesome-fighter/docs/06-presentation-and-modes.md",
+   "document:awesome-fighter/docs/07-roadmap.md",
+   "document:awesome-rts/README.md",
+   "document:awesome-shooter/README.md",
+   "document:awesome-shooter/docs/00-plan-overview.md",
+   "document:awesome-shooter/docs/01-vision-and-pillars.md",
+   "document:awesome-shooter/docs/02-movement.md",
+   "document:awesome-shooter/docs/03-combat-and-arsenal.md",
+   "document:awesome-shooter/docs/04-enemies.md",
+   "document:awesome-shooter/docs/05-levels.md",
+   "document:awesome-shooter/docs/06-feedback-and-aesthetics.md",
+   "document:awesome-shooter/docs/07-tech.md",
+   "document:awesome-shooter/docs/08-roadmap.md"
+  ],
+  "config": [
+   "config:awesome-fantasy-town-simulator/package.json",
+   "config:awesome-fantasy-town-simulator/tsconfig.json",
+   "config:awesome-fighter/package.json",
+   "config:awesome-rts/package.json",
+   "config:awesome-shooter/package.json"
+  ]
+ },
+ "crossCategoryEdges": [
+  {
+   "fromType": "document",
+   "toType": "file",
+   "edgeType": "documents",
+   "count": 24
+  },
+  {
+   "fromType": "config",
+   "toType": "file",
+   "edgeType": "configures",
+   "count": 7
+  },
+  {
+   "fromType": "document",
+   "toType": "document",
+   "edgeType": "related",
+   "count": 11
+  }
+ ],
+ "interGroupImports": [
+  {
+   "from": "awesome-fantasy-town-simulator/sim",
+   "to": "awesome-fantasy-town-simulator/content",
+   "count": 33
+  },
+  {
+   "from": "awesome-fighter/ui",
+   "to": "awesome-fighter/game",
+   "count": 21
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/ui",
+   "to": "awesome-fantasy-town-simulator/content",
+   "count": 10
+  },
+  {
+   "from": "awesome-shooter/game",
+   "to": "awesome-shooter/render",
+   "count": 10
+  },
+  {
+   "from": "awesome-fighter/tests",
+   "to": "awesome-fighter/game",
+   "count": 9
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/render",
+   "to": "awesome-fantasy-town-simulator/content",
+   "count": 8
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/ui",
+   "to": "awesome-fantasy-town-simulator/game",
+   "count": 8
+  },
+  {
+   "from": "awesome-fighter/render",
+   "to": "awesome-fighter/game",
+   "count": 8
+  },
+  {
+   "from": "awesome-fighter/ui",
+   "to": "awesome-fighter/audio",
+   "count": 8
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/worldgen",
+   "to": "awesome-fantasy-town-simulator/shared",
+   "count": 7
+  },
+  {
+   "from": "awesome-fighter/scripts",
+   "to": "awesome-fighter/game",
+   "count": 7
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/game",
+   "to": "awesome-fantasy-town-simulator/sim",
+   "count": 6
+  },
+  {
+   "from": "awesome-fighter/ui",
+   "to": "awesome-fighter/render",
+   "count": 6
+  },
+  {
+   "from": "awesome-shooter/tests",
+   "to": "awesome-shooter/game",
+   "count": 6
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/render",
+   "to": "awesome-fantasy-town-simulator/sim",
+   "count": 5
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/game",
+   "to": "awesome-fantasy-town-simulator/content",
+   "count": 4
+  },
+  {
+   "from": "awesome-shooter/levels",
+   "to": "awesome-shooter/game",
+   "count": 4
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/game",
+   "to": "awesome-fantasy-town-simulator/protocol",
+   "count": 3
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/game",
+   "to": "awesome-fantasy-town-simulator/render",
+   "count": 3
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/protocol",
+   "to": "awesome-fantasy-town-simulator/content",
+   "count": 3
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/sim",
+   "to": "awesome-fantasy-town-simulator/shared",
+   "count": 3
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/worldgen",
+   "to": "awesome-fantasy-town-simulator/content",
+   "count": 3
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/tests",
+   "to": "awesome-fantasy-town-simulator/sim",
+   "count": 3
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/tools",
+   "to": "awesome-fantasy-town-simulator/sim",
+   "count": 3
+  },
+  {
+   "from": "awesome-fighter/game",
+   "to": "awesome-fighter/render",
+   "count": 3
+  },
+  {
+   "from": "awesome-shooter/tests",
+   "to": "awesome-shooter/levels",
+   "count": 3
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/game",
+   "to": "awesome-fantasy-town-simulator/shared",
+   "count": 2
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/protocol",
+   "to": "awesome-fantasy-town-simulator/sim",
+   "count": 2
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/sim",
+   "to": "awesome-fantasy-town-simulator/worldgen",
+   "count": 2
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/sim",
+   "to": "awesome-fantasy-town-simulator/protocol",
+   "count": 2
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/ui",
+   "to": "awesome-fantasy-town-simulator/protocol",
+   "count": 2
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/ui",
+   "to": "awesome-fantasy-town-simulator/sim",
+   "count": 2
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/worldgen",
+   "to": "awesome-fantasy-town-simulator/sim",
+   "count": 2
+  },
+  {
+   "from": "awesome-fighter/src",
+   "to": "awesome-fighter/ui",
+   "count": 2
+  },
+  {
+   "from": "awesome-fighter/tests",
+   "to": "awesome-fighter/scripts",
+   "count": 2
+  },
+  {
+   "from": "awesome-shooter/scripts",
+   "to": "awesome-shooter/levels",
+   "count": 2
+  },
+  {
+   "from": "awesome-shooter/render",
+   "to": "awesome-shooter/game",
+   "count": 2
+  },
+  {
+   "from": "awesome-shooter/ui",
+   "to": "awesome-shooter/game",
+   "count": 2
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/src",
+   "to": "awesome-fantasy-town-simulator/game",
+   "count": 1
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/src",
+   "to": "awesome-fantasy-town-simulator/ui",
+   "count": 1
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/render",
+   "to": "awesome-fantasy-town-simulator/shared",
+   "count": 1
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/render",
+   "to": "awesome-fantasy-town-simulator/worldgen",
+   "count": 1
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/render",
+   "to": "awesome-fantasy-town-simulator/protocol",
+   "count": 1
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/shared",
+   "to": "awesome-fantasy-town-simulator/content",
+   "count": 1
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/tests",
+   "to": "awesome-fantasy-town-simulator/shared",
+   "count": 1
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/tools",
+   "to": "awesome-fantasy-town-simulator/worldgen",
+   "count": 1
+  },
+  {
+   "from": "awesome-fantasy-town-simulator/tools",
+   "to": "awesome-fantasy-town-simulator/content",
+   "count": 1
+  },
+  {
+   "from": "awesome-fighter/game",
+   "to": "awesome-fighter/audio",
+   "count": 1
+  },
+  {
+   "from": "awesome-shooter/game",
+   "to": "awesome-shooter/audio",
+   "count": 1
+  },
+  {
+   "from": "awesome-shooter/game",
+   "to": "awesome-shooter/levels",
+   "count": 1
+  },
+  {
+   "from": "awesome-shooter/src",
+   "to": "awesome-shooter/ui",
+   "count": 1
+  },
+  {
+   "from": "awesome-shooter/ui",
+   "to": "awesome-shooter/audio",
+   "count": 1
+  },
+  {
+   "from": "awesome-shooter/ui",
+   "to": "awesome-shooter/levels",
+   "count": 1
+  },
+  {
+   "from": "awesome-shooter/ui",
+   "to": "awesome-shooter/render",
+   "count": 1
+  }
+ ],
+ "intraGroupDensity": {
+  "awesome-fantasy-town-simulator/content": {
+   "internalEdges": 2,
+   "totalEdges": 65,
+   "density": 0.03
+  },
+  "awesome-fantasy-town-simulator/game": {
+   "internalEdges": 3,
+   "totalEdges": 30,
+   "density": 0.1
+  },
+  "awesome-fantasy-town-simulator/protocol": {
+   "internalEdges": 0,
+   "totalEdges": 13,
+   "density": 0
+  },
+  "awesome-fantasy-town-simulator/sim": {
+   "internalEdges": 56,
+   "totalEdges": 119,
+   "density": 0.47
+  },
+  "awesome-fantasy-town-simulator/render": {
+   "internalEdges": 24,
+   "totalEdges": 43,
+   "density": 0.56
+  },
+  "awesome-fantasy-town-simulator/shared": {
+   "internalEdges": 2,
+   "totalEdges": 17,
+   "density": 0.12
+  },
+  "awesome-fantasy-town-simulator/src": {
+   "internalEdges": 0,
+   "totalEdges": 2,
+   "density": 0
+  },
+  "awesome-fantasy-town-simulator/ui": {
+   "internalEdges": 5,
+   "totalEdges": 28,
+   "density": 0.18
+  },
+  "awesome-fantasy-town-simulator/worldgen": {
+   "internalEdges": 1,
+   "totalEdges": 17,
+   "density": 0.06
+  },
+  "awesome-fantasy-town-simulator/tests": {
+   "internalEdges": 0,
+   "totalEdges": 4,
+   "density": 0
+  },
+  "awesome-fantasy-town-simulator/tools": {
+   "internalEdges": 0,
+   "totalEdges": 5,
+   "density": 0
+  },
+  "awesome-fighter/scripts": {
+   "internalEdges": 0,
+   "totalEdges": 9,
+   "density": 0
+  },
+  "awesome-fighter/game": {
+   "internalEdges": 44,
+   "totalEdges": 93,
+   "density": 0.47
+  },
+  "awesome-fighter/src": {
+   "internalEdges": 1,
+   "totalEdges": 3,
+   "density": 0.33
+  },
+  "awesome-fighter/ui": {
+   "internalEdges": 24,
+   "totalEdges": 61,
+   "density": 0.39
+  },
+  "awesome-fighter/audio": {
+   "internalEdges": 0,
+   "totalEdges": 9,
+   "density": 0
+  },
+  "awesome-fighter/render": {
+   "internalEdges": 5,
+   "totalEdges": 22,
+   "density": 0.23
+  },
+  "awesome-fighter/tests": {
+   "internalEdges": 0,
+   "totalEdges": 11,
+   "density": 0
+  },
+  "awesome-rts/src": {
+   "internalEdges": 3,
+   "totalEdges": 3,
+   "density": 1
+  },
+  "awesome-shooter/scripts": {
+   "internalEdges": 0,
+   "totalEdges": 2,
+   "density": 0
+  },
+  "awesome-shooter/levels": {
+   "internalEdges": 11,
+   "totalEdges": 22,
+   "density": 0.5
+  },
+  "awesome-shooter/src": {
+   "internalEdges": 2,
+   "totalEdges": 3,
+   "density": 0.67
+  },
+  "awesome-shooter/game": {
+   "internalEdges": 18,
+   "totalEdges": 44,
+   "density": 0.41
+  },
+  "awesome-shooter/audio": {
+   "internalEdges": 0,
+   "totalEdges": 2,
+   "density": 0
+  },
+  "awesome-shooter/render": {
+   "internalEdges": 5,
+   "totalEdges": 18,
+   "density": 0.28
+  },
+  "awesome-shooter/ui": {
+   "internalEdges": 1,
+   "totalEdges": 7,
+   "density": 0.14
+  },
+  "awesome-shooter/tests": {
+   "internalEdges": 0,
+   "totalEdges": 9,
+   "density": 0
+  }
+ },
+ "patternMatches": {
+  "awesome-fantasy-town-simulator/content": "data",
+  "awesome-fantasy-town-simulator/game": "service",
+  "awesome-fantasy-town-simulator/src": null,
+  "awesome-fantasy-town-simulator/protocol": "types",
+  "awesome-fantasy-town-simulator/sim": "service",
+  "awesome-fantasy-town-simulator/ui": "ui",
+  "awesome-fantasy-town-simulator/tests": "test",
+  "awesome-fantasy-town-simulator/tools": "utility",
+  "awesome-fighter/scripts": "utility",
+  "awesome-fighter/game": "service",
+  "awesome-fighter/render": "ui",
+  "awesome-fighter/ui": "ui",
+  "awesome-fighter/tests": "test",
+  "awesome-shooter/scripts": "utility",
+  "awesome-shooter/audio": "ui",
+  "awesome-shooter/game": "service",
+  "awesome-shooter/levels": "data",
+  "awesome-shooter/src": null,
+  "awesome-shooter/render": "ui",
+  "awesome-shooter/ui": "ui",
+  "awesome-shooter/tests": "test",
+  "awesome-fighter/src": null,
+  "awesome-fighter/audio": "ui",
+  "awesome-fantasy-town-simulator/render": "ui",
+  "awesome-fantasy-town-simulator/shared": "utility",
+  "awesome-fantasy-town-simulator/worldgen": "service",
+  "awesome-fantasy-town-simulator/(root)": null,
+  "awesome-fighter/(root)": null,
+  "awesome-fighter/docs": "documentation",
+  "awesome-rts/(root)": null,
+  "awesome-shooter/(root)": null,
+  "awesome-shooter/docs": "documentation",
+  "awesome-rts/src": null
+ },
+ "deploymentTopology": {
+  "hasDockerfile": false,
+  "hasCompose": false,
+  "hasK8s": false,
+  "hasTerraform": false,
+  "hasCI": false,
+  "infraFiles": []
+ },
+ "dataPipeline": {
+  "schemaFiles": [],
+  "migrationFiles": [],
+  "dataModelFiles": [
+   "awesome-fantasy-town-simulator/src/content/buildings.ts",
+   "awesome-fantasy-town-simulator/src/content/goods.ts",
+   "awesome-fantasy-town-simulator/src/content/magic.ts",
+   "awesome-fantasy-town-simulator/src/content/peoples.ts",
+   "awesome-fantasy-town-simulator/src/content/politics.ts",
+   "awesome-fantasy-town-simulator/src/content/units.ts",
+   "awesome-fighter/src/game/content/fighters/brannoch.js",
+   "awesome-fighter/src/game/content/fighters/curator.js",
+   "awesome-fighter/src/game/content/fighters/grimsby.js",
+   "awesome-fighter/src/game/content/fighters/hollis.js",
+   "awesome-fighter/src/game/content/fighters/juno.js",
+   "awesome-fighter/src/game/content/fighters/kit.js",
+   "awesome-fighter/src/game/content/fighters/ozza.js",
+   "awesome-fighter/src/game/content/fighters/tali.js",
+   "awesome-fighter/src/game/content/fighters/vesper.js",
+   "awesome-fighter/src/game/content/lessons.js",
+   "awesome-fighter/src/game/content/moves.js",
+   "awesome-fighter/src/game/content/roster.js",
+   "awesome-fighter/src/game/content/trials.js",
+   "awesome-shooter/src/levels/builder.js",
+   "awesome-shooter/src/levels/index.js",
+   "awesome-shooter/src/levels/l1_intake.js",
+   "awesome-shooter/src/levels/l2_smelt.js",
+   "awesome-shooter/src/levels/l3_coolant.js",
+   "awesome-shooter/src/levels/l4_spindle.js",
+   "awesome-shooter/src/levels/l5_heart.js",
+   "awesome-shooter/src/levels/validate.js",
+   "awesome-fighter/src/game/content/story.js"
+  ],
+  "apiHandlerFiles": []
+ },
+ "docCoverage": {
+  "groupsWithDocs": 4,
+  "totalGroups": 4,
+  "coverageRatio": 1,
+  "undocumentedGroups": []
+ },
+ "dependencyDirection": [
+  {
+   "dependent": "awesome-fantasy-town-simulator/sim",
+   "dependsOn": "awesome-fantasy-town-simulator/content"
+  },
+  {
+   "dependent": "awesome-fighter/ui",
+   "dependsOn": "awesome-fighter/game"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/ui",
+   "dependsOn": "awesome-fantasy-town-simulator/content"
+  },
+  {
+   "dependent": "awesome-shooter/game",
+   "dependsOn": "awesome-shooter/render"
+  },
+  {
+   "dependent": "awesome-fighter/tests",
+   "dependsOn": "awesome-fighter/game"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/render",
+   "dependsOn": "awesome-fantasy-town-simulator/content"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/ui",
+   "dependsOn": "awesome-fantasy-town-simulator/game"
+  },
+  {
+   "dependent": "awesome-fighter/render",
+   "dependsOn": "awesome-fighter/game"
+  },
+  {
+   "dependent": "awesome-fighter/ui",
+   "dependsOn": "awesome-fighter/audio"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/worldgen",
+   "dependsOn": "awesome-fantasy-town-simulator/shared"
+  },
+  {
+   "dependent": "awesome-fighter/scripts",
+   "dependsOn": "awesome-fighter/game"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/game",
+   "dependsOn": "awesome-fantasy-town-simulator/sim"
+  },
+  {
+   "dependent": "awesome-fighter/ui",
+   "dependsOn": "awesome-fighter/render"
+  },
+  {
+   "dependent": "awesome-shooter/tests",
+   "dependsOn": "awesome-shooter/game"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/render",
+   "dependsOn": "awesome-fantasy-town-simulator/sim"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/game",
+   "dependsOn": "awesome-fantasy-town-simulator/content"
+  },
+  {
+   "dependent": "awesome-shooter/levels",
+   "dependsOn": "awesome-shooter/game"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/game",
+   "dependsOn": "awesome-fantasy-town-simulator/protocol"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/game",
+   "dependsOn": "awesome-fantasy-town-simulator/render"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/protocol",
+   "dependsOn": "awesome-fantasy-town-simulator/content"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/sim",
+   "dependsOn": "awesome-fantasy-town-simulator/shared"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/worldgen",
+   "dependsOn": "awesome-fantasy-town-simulator/content"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/tests",
+   "dependsOn": "awesome-fantasy-town-simulator/sim"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/tools",
+   "dependsOn": "awesome-fantasy-town-simulator/sim"
+  },
+  {
+   "dependent": "awesome-shooter/tests",
+   "dependsOn": "awesome-shooter/levels"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/game",
+   "dependsOn": "awesome-fantasy-town-simulator/shared"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/protocol",
+   "dependsOn": "awesome-fantasy-town-simulator/sim"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/sim",
+   "dependsOn": "awesome-fantasy-town-simulator/worldgen"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/ui",
+   "dependsOn": "awesome-fantasy-town-simulator/protocol"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/ui",
+   "dependsOn": "awesome-fantasy-town-simulator/sim"
+  },
+  {
+   "dependent": "awesome-fighter/src",
+   "dependsOn": "awesome-fighter/ui"
+  },
+  {
+   "dependent": "awesome-fighter/tests",
+   "dependsOn": "awesome-fighter/scripts"
+  },
+  {
+   "dependent": "awesome-shooter/scripts",
+   "dependsOn": "awesome-shooter/levels"
+  },
+  {
+   "dependent": "awesome-shooter/ui",
+   "dependsOn": "awesome-shooter/game"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/src",
+   "dependsOn": "awesome-fantasy-town-simulator/game"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/src",
+   "dependsOn": "awesome-fantasy-town-simulator/ui"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/render",
+   "dependsOn": "awesome-fantasy-town-simulator/shared"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/render",
+   "dependsOn": "awesome-fantasy-town-simulator/worldgen"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/render",
+   "dependsOn": "awesome-fantasy-town-simulator/protocol"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/shared",
+   "dependsOn": "awesome-fantasy-town-simulator/content"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/tests",
+   "dependsOn": "awesome-fantasy-town-simulator/shared"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/tools",
+   "dependsOn": "awesome-fantasy-town-simulator/worldgen"
+  },
+  {
+   "dependent": "awesome-fantasy-town-simulator/tools",
+   "dependsOn": "awesome-fantasy-town-simulator/content"
+  },
+  {
+   "dependent": "awesome-fighter/game",
+   "dependsOn": "awesome-fighter/audio"
+  },
+  {
+   "dependent": "awesome-shooter/game",
+   "dependsOn": "awesome-shooter/audio"
+  },
+  {
+   "dependent": "awesome-shooter/src",
+   "dependsOn": "awesome-shooter/ui"
+  },
+  {
+   "dependent": "awesome-shooter/ui",
+   "dependsOn": "awesome-shooter/audio"
+  },
+  {
+   "dependent": "awesome-shooter/ui",
+   "dependsOn": "awesome-shooter/levels"
+  },
+  {
+   "dependent": "awesome-shooter/ui",
+   "dependsOn": "awesome-shooter/render"
+  }
+ ],
+ "fileStats": {
+  "totalFileNodes": 188,
+  "filesPerGroup": {
+   "awesome-fantasy-town-simulator/content": 6,
+   "awesome-fantasy-town-simulator/game": 4,
+   "awesome-fantasy-town-simulator/src": 1,
+   "awesome-fantasy-town-simulator/protocol": 1,
+   "awesome-fantasy-town-simulator/sim": 15,
+   "awesome-fantasy-town-simulator/ui": 5,
+   "awesome-fantasy-town-simulator/tests": 1,
+   "awesome-fantasy-town-simulator/tools": 5,
+   "awesome-fighter/scripts": 2,
+   "awesome-fighter/game": 25,
+   "awesome-fighter/render": 5,
+   "awesome-fighter/ui": 10,
+   "awesome-fighter/tests": 4,
+   "awesome-shooter/scripts": 1,
+   "awesome-shooter/audio": 1,
+   "awesome-shooter/game": 12,
+   "awesome-shooter/levels": 8,
+   "awesome-shooter/src": 4,
+   "awesome-shooter/render": 8,
+   "awesome-shooter/ui": 2,
+   "awesome-shooter/tests": 4,
+   "awesome-fighter/src": 4,
+   "awesome-fighter/audio": 1,
+   "awesome-fantasy-town-simulator/render": 13,
+   "awesome-fantasy-town-simulator/shared": 4,
+   "awesome-fantasy-town-simulator/worldgen": 2,
+   "awesome-fantasy-town-simulator/(root)": 5,
+   "awesome-fighter/(root)": 5,
+   "awesome-fighter/docs": 7,
+   "awesome-rts/(root)": 5,
+   "awesome-shooter/(root)": 5,
+   "awesome-shooter/docs": 9,
+   "awesome-rts/src": 4
+  },
+  "nodeTypeCounts": {
+   "file": 163,
+   "document": 20,
+   "config": 5
+  }
+ },
+ "fileFanIn": {
+  "file:awesome-fantasy-town-simulator/src/content/goods.ts": 9,
+  "file:awesome-fantasy-town-simulator/src/content/peoples.ts": 22,
+  "file:awesome-fantasy-town-simulator/src/protocol/messages.ts": 8,
+  "file:awesome-fantasy-town-simulator/src/sim/commands.ts": 4,
+  "file:awesome-fantasy-town-simulator/src/sim/types.ts": 27,
+  "file:awesome-fantasy-town-simulator/src/content/buildings.ts": 13,
+  "file:awesome-fantasy-town-simulator/src/content/magic.ts": 7,
+  "file:awesome-fantasy-town-simulator/src/game/client.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/game/saves.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/game/store.ts": 5,
+  "file:awesome-fantasy-town-simulator/src/render/engine.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/render/realm.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/render/town.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/shared/names.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/shared/rng.ts": 7,
+  "file:awesome-fantasy-town-simulator/src/game/game.ts": 4,
+  "file:awesome-fantasy-town-simulator/src/ui/App.tsx": 1,
+  "file:awesome-fantasy-town-simulator/src/content/politics.ts": 6,
+  "file:awesome-fantasy-town-simulator/src/render/camera.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/render/env.ts": 5,
+  "file:awesome-fantasy-town-simulator/src/render/palette.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/render/sky.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/render/terrain.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/render/geo.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/render/instances.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/render/materials.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/render/models.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/shared/hex.ts": 4,
+  "file:awesome-fantasy-town-simulator/src/worldgen/realm.ts": 4,
+  "file:awesome-fantasy-town-simulator/src/content/units.ts": 8,
+  "file:awesome-fantasy-town-simulator/src/render/fx.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/sim/sim.ts": 14,
+  "file:awesome-fantasy-town-simulator/src/sim/economy.ts": 5,
+  "file:awesome-fantasy-town-simulator/src/sim/heroes.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/sim/magic.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/sim/politics.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts": 6,
+  "file:awesome-fantasy-town-simulator/src/sim/citizens.ts": 4,
+  "file:awesome-fantasy-town-simulator/src/sim/combat.ts": 5,
+  "file:awesome-fantasy-town-simulator/src/sim/events.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/sim/pathfind.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/worldgen/town.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/sim/autoplay.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/ui/hud.tsx": 1,
+  "file:awesome-fantasy-town-simulator/src/ui/menus.tsx": 3,
+  "file:awesome-fantasy-town-simulator/src/ui/panels.tsx": 1,
+  "file:awesome-fantasy-town-simulator/src/shared/noise.ts": 2,
+  "file:awesome-fighter/src/game/ai/cpu.js": 2,
+  "file:awesome-fighter/src/game/content/roster.js": 20,
+  "file:awesome-fighter/src/game/sim/constants.js": 9,
+  "file:awesome-fighter/src/game/sim/sim.js": 9,
+  "file:awesome-fighter/src/game/net/rollback.js": 2,
+  "file:awesome-fighter/src/ui/App.jsx": 2,
+  "file:awesome-fighter/src/audio/audio.js": 9,
+  "file:awesome-fighter/src/game/input/devices.js": 4,
+  "file:awesome-fighter/src/game/replay.js": 3,
+  "file:awesome-fighter/src/render/FightRenderer.js": 1,
+  "file:awesome-fighter/src/render/Hud.js": 1,
+  "file:awesome-fighter/src/render/stages.js": 6,
+  "file:awesome-fighter/src/game/sim/mechanics.js": 4,
+  "file:awesome-fighter/src/game/content/moves.js": 13,
+  "file:awesome-fighter/src/game/content/fighters/brannoch.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/curator.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/grimsby.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/hollis.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/juno.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/kit.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/ozza.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/tali.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/vesper.js": 1,
+  "file:awesome-fighter/src/game/sim/world.js": 3,
+  "file:awesome-fighter/src/game/sim/input.js": 2,
+  "file:awesome-fighter/src/index.css": 1,
+  "file:awesome-fighter/src/render/models.js": 3,
+  "file:awesome-fighter/src/render/toon.js": 3,
+  "file:awesome-fighter/src/game/content/lessons.js": 2,
+  "file:awesome-fighter/src/game/content/story.js": 3,
+  "file:awesome-fighter/src/ui/Arcade.jsx": 2,
+  "file:awesome-fighter/src/ui/CharSelect.jsx": 3,
+  "file:awesome-fighter/src/ui/Couch.jsx": 1,
+  "file:awesome-fighter/src/ui/FightScreen.jsx": 4,
+  "file:awesome-fighter/src/ui/FighterPreview.jsx": 4,
+  "file:awesome-fighter/src/ui/MoveLab.jsx": 1,
+  "file:awesome-fighter/src/ui/Online.jsx": 1,
+  "file:awesome-fighter/src/ui/Options.jsx": 1,
+  "file:awesome-fighter/src/ui/profile.js": 7,
+  "file:awesome-fighter/src/game/FightController.js": 1,
+  "file:awesome-fighter/src/game/content/trials.js": 2,
+  "file:awesome-fighter/src/game/net/transport.js": 1,
+  "file:awesome-fighter/scripts/combo-fuzz.js": 1,
+  "file:awesome-fighter/scripts/sync-test.js": 1,
+  "file:awesome-rts/src/App.css": 1,
+  "file:awesome-rts/src/App.jsx": 1,
+  "file:awesome-rts/src/index.css": 1,
+  "file:awesome-shooter/src/levels/index.js": 3,
+  "file:awesome-shooter/src/levels/validate.js": 2,
+  "file:awesome-shooter/src/App.css": 1,
+  "file:awesome-shooter/src/audio/audio.js": 2,
+  "file:awesome-shooter/src/game/augments.js": 1,
+  "file:awesome-shooter/src/game/bosses.js": 1,
+  "file:awesome-shooter/src/game/collision.js": 7,
+  "file:awesome-shooter/src/game/constants.js": 6,
+  "file:awesome-shooter/src/game/enemies.js": 3,
+  "file:awesome-shooter/src/game/input.js": 1,
+  "file:awesome-shooter/src/game/levelRuntime.js": 2,
+  "file:awesome-shooter/src/game/navgrid.js": 2,
+  "file:awesome-shooter/src/game/player.js": 2,
+  "file:awesome-shooter/src/game/projectiles.js": 1,
+  "file:awesome-shooter/src/game/weapons.js": 5,
+  "file:awesome-shooter/src/levels/builder.js": 8,
+  "file:awesome-shooter/src/render/effects.js": 1,
+  "file:awesome-shooter/src/render/hud.js": 2,
+  "file:awesome-shooter/src/render/levelMesh.js": 2,
+  "file:awesome-shooter/src/render/post.js": 1,
+  "file:awesome-shooter/src/render/toon.js": 7,
+  "file:awesome-shooter/src/render/viewmodel.js": 1,
+  "file:awesome-shooter/src/render/enemyModels.js": 1,
+  "file:awesome-shooter/src/levels/l1_intake.js": 1,
+  "file:awesome-shooter/src/levels/l2_smelt.js": 1,
+  "file:awesome-shooter/src/levels/l3_coolant.js": 1,
+  "file:awesome-shooter/src/levels/l4_spindle.js": 1,
+  "file:awesome-shooter/src/levels/l5_heart.js": 1,
+  "file:awesome-shooter/src/index.css": 1,
+  "file:awesome-shooter/src/ui/App.jsx": 1,
+  "file:awesome-shooter/src/render/textures.js": 1,
+  "file:awesome-shooter/src/game/Game.js": 1,
+  "file:awesome-shooter/src/ui/save.js": 1
+ },
+ "fileFanOut": {
+  "file:awesome-fantasy-town-simulator/src/content/buildings.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/content/magic.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/game/client.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/game/game.ts": 14,
+  "file:awesome-fantasy-town-simulator/src/game/saves.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/game/store.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/main.tsx": 2,
+  "file:awesome-fantasy-town-simulator/src/protocol/messages.ts": 5,
+  "file:awesome-fantasy-town-simulator/src/render/engine.ts": 7,
+  "file:awesome-fantasy-town-simulator/src/render/fx.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/render/materials.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/render/models.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/render/palette.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/render/realm.ts": 9,
+  "file:awesome-fantasy-town-simulator/src/render/sky.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/render/terrain.ts": 4,
+  "file:awesome-fantasy-town-simulator/src/render/town.ts": 11,
+  "file:awesome-fantasy-town-simulator/src/shared/names.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/shared/noise.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/sim/autoplay.ts": 2,
+  "file:awesome-fantasy-town-simulator/src/sim/citizens.ts": 4,
+  "file:awesome-fantasy-town-simulator/src/sim/combat.ts": 5,
+  "file:awesome-fantasy-town-simulator/src/sim/commands.ts": 7,
+  "file:awesome-fantasy-town-simulator/src/sim/economy.ts": 6,
+  "file:awesome-fantasy-town-simulator/src/sim/events.ts": 9,
+  "file:awesome-fantasy-town-simulator/src/sim/heroes.ts": 7,
+  "file:awesome-fantasy-town-simulator/src/sim/magic.ts": 6,
+  "file:awesome-fantasy-town-simulator/src/sim/pathfind.ts": 1,
+  "file:awesome-fantasy-town-simulator/src/sim/politics.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/sim/realmsim.ts": 6,
+  "file:awesome-fantasy-town-simulator/src/sim/sim.ts": 19,
+  "file:awesome-fantasy-town-simulator/src/sim/snapshot.ts": 10,
+  "file:awesome-fantasy-town-simulator/src/sim/types.ts": 3,
+  "file:awesome-fantasy-town-simulator/src/sim/worker.ts": 8,
+  "file:awesome-fantasy-town-simulator/src/ui/App.tsx": 4,
+  "file:awesome-fantasy-town-simulator/src/ui/hud.tsx": 7,
+  "file:awesome-fantasy-town-simulator/src/ui/menus.tsx": 6,
+  "file:awesome-fantasy-town-simulator/src/ui/panels.tsx": 10,
+  "file:awesome-fantasy-town-simulator/src/worldgen/realm.ts": 7,
+  "file:awesome-fantasy-town-simulator/src/worldgen/town.ts": 6,
+  "file:awesome-fantasy-town-simulator/tests/determinism.test.ts": 4,
+  "file:awesome-fantasy-town-simulator/tools/biomes.ts": 1,
+  "file:awesome-fantasy-town-simulator/tools/headless.ts": 4,
+  "file:awesome-fighter/scripts/combo-fuzz.js": 4,
+  "file:awesome-fighter/scripts/sync-test.js": 3,
+  "file:awesome-fighter/src/App.jsx": 1,
+  "file:awesome-fighter/src/game/FightController.js": 11,
+  "file:awesome-fighter/src/game/ai/cpu.js": 3,
+  "file:awesome-fighter/src/game/content/fighters/brannoch.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/curator.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/grimsby.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/hollis.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/juno.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/kit.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/ozza.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/tali.js": 1,
+  "file:awesome-fighter/src/game/content/fighters/vesper.js": 1,
+  "file:awesome-fighter/src/game/content/roster.js": 9,
+  "file:awesome-fighter/src/game/content/trials.js": 1,
+  "file:awesome-fighter/src/game/input/devices.js": 1,
+  "file:awesome-fighter/src/game/net/rollback.js": 1,
+  "file:awesome-fighter/src/game/replay.js": 1,
+  "file:awesome-fighter/src/game/sim/input.js": 1,
+  "file:awesome-fighter/src/game/sim/mechanics.js": 4,
+  "file:awesome-fighter/src/game/sim/sim.js": 5,
+  "file:awesome-fighter/src/game/sim/world.js": 2,
+  "file:awesome-fighter/src/main.jsx": 2,
+  "file:awesome-fighter/src/render/FightRenderer.js": 5,
+  "file:awesome-fighter/src/render/Hud.js": 6,
+  "file:awesome-fighter/src/render/models.js": 1,
+  "file:awesome-fighter/src/render/stages.js": 1,
+  "file:awesome-fighter/src/ui/App.jsx": 16,
+  "file:awesome-fighter/src/ui/Arcade.jsx": 8,
+  "file:awesome-fighter/src/ui/CharSelect.jsx": 5,
+  "file:awesome-fighter/src/ui/Couch.jsx": 7,
+  "file:awesome-fighter/src/ui/FightScreen.jsx": 7,
+  "file:awesome-fighter/src/ui/FighterPreview.jsx": 2,
+  "file:awesome-fighter/src/ui/MoveLab.jsx": 3,
+  "file:awesome-fighter/src/ui/Online.jsx": 7,
+  "file:awesome-fighter/src/ui/Options.jsx": 3,
+  "file:awesome-fighter/src/ui/profile.js": 1,
+  "file:awesome-fighter/tests/content.test.js": 6,
+  "file:awesome-fighter/tests/determinism.test.js": 2,
+  "file:awesome-fighter/tests/replay.test.js": 2,
+  "file:awesome-fighter/tests/rollback.test.js": 1,
+  "file:awesome-rts/src/App.jsx": 1,
+  "file:awesome-rts/src/main.jsx": 2,
+  "file:awesome-shooter/scripts/validate-levels.js": 2,
+  "file:awesome-shooter/src/App.jsx": 1,
+  "file:awesome-shooter/src/game/Game.js": 19,
+  "file:awesome-shooter/src/game/bosses.js": 1,
+  "file:awesome-shooter/src/game/enemies.js": 1,
+  "file:awesome-shooter/src/game/levelRuntime.js": 5,
+  "file:awesome-shooter/src/game/navgrid.js": 1,
+  "file:awesome-shooter/src/game/player.js": 1,
+  "file:awesome-shooter/src/game/projectiles.js": 2,
+  "file:awesome-shooter/src/levels/index.js": 5,
+  "file:awesome-shooter/src/levels/l1_intake.js": 1,
+  "file:awesome-shooter/src/levels/l2_smelt.js": 1,
+  "file:awesome-shooter/src/levels/l3_coolant.js": 1,
+  "file:awesome-shooter/src/levels/l4_spindle.js": 1,
+  "file:awesome-shooter/src/levels/l5_heart.js": 1,
+  "file:awesome-shooter/src/levels/validate.js": 5,
+  "file:awesome-shooter/src/main.jsx": 2,
+  "file:awesome-shooter/src/render/effects.js": 1,
+  "file:awesome-shooter/src/render/enemyModels.js": 1,
+  "file:awesome-shooter/src/render/hud.js": 2,
+  "file:awesome-shooter/src/render/levelMesh.js": 2,
+  "file:awesome-shooter/src/render/viewmodel.js": 1,
+  "file:awesome-shooter/src/ui/App.jsx": 6,
+  "file:awesome-shooter/tests/collision.test.js": 1,
+  "file:awesome-shooter/tests/levels.test.js": 2,
+  "file:awesome-shooter/tests/movement.test.js": 3,
+  "file:awesome-shooter/tests/nav.test.js": 3
+ }
+}
