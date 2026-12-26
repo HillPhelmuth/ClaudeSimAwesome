@@ -27,6 +27,7 @@ canvas.view { display: block; width: 100%; height: 100% }
 .h-map { left: 22px; bottom: 20px; width: 190px; height: 190px }
 .h-msg { left: 50%; top: 23%; transform: translate(-50%, 8px); font-size: 28px; font-weight: 600; opacity: 0; transition: opacity .25s, transform .25s; white-space: nowrap }
 .h-msg.on { opacity: 1; transform: translate(-50%, 0) } .h-msg.good { color: var(--good) } .h-msg.bad { color: #ff8d77 } .h-msg.big { font-size: 96px }
+.h-brake { left: 50%; top: 14%; transform: translateX(-50%); padding: 3px 26px 1px; border-radius: 6px; background: #d81f0c; color: #fff; font-size: 38px; font-weight: 700; line-height: 1.2; text-shadow: none; box-shadow: 0 2px 18px rgb(0 0 0 / .45); opacity: 0 } .h-brake.on { opacity: 1 } .h-brake.on.held { opacity: .45 }
 .h-lights { left: 50%; top: 15%; transform: translateX(-50%); display: flex; gap: 12px; padding: 12px 16px; background: #0b0d10; border-radius: 8px; opacity: 0; transition: opacity .3s } .h-lights.show { opacity: 1 }
 .h-lights i { width: 34px; height: 34px; border-radius: 50%; background: #2a1210 } .h-lights i.on { background: #ff2a17; box-shadow: 0 0 26px #ff2a17 }
 .h-near { inset: 38% 0 30%; } .h-near i { position: absolute; top: 0; bottom: 0; width: 7px; background: var(--hot); opacity: 0 } .h-near .l { left: 0; border-radius: 0 5px 5px 0 } .h-near .r { right: 0; border-radius: 5px 0 0 5px }

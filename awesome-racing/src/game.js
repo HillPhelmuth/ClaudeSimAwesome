@@ -11,7 +11,7 @@ import { CARS, DEFAULT, KITS, RIMS, buildSpec } from './cars/specs.js'
 import { DESIGNS, design, toHex, toLook } from './cars/livery.js'
 import { Sheet } from './render/sheet.js'
 import { Shop, saved } from './ui/shop.js'
-import { Input } from './input/input.js'
+import { Input, nice } from './input/input.js'
 import { Rig } from './camera/camera.js'
 import { Audio } from './audio/audio.js'
 import { Hud } from './ui/hud.js'
@@ -75,6 +75,7 @@ export class Game {
   // what Esc or B does on the current screen; returns its own undo
   onBack(f) { this.back = f; return () => { if (this.back === f) this.back = null } }
   set(p) { Object.assign(this.o, p); this.apply(); this.put({}) }
+  brakeHelp() { const slow = !this.o.assist.slow; this.set({ assist: { ...this.o.assist, slow } }); return slow }
   setEvent(p) { Object.assign(this.o.event, p); this.save(); if (p.track) this.place(p.track).catch((e) => { console.error(e); this.put({ mode: 'fail', why: String(e.message ?? e) }) }); else this.preview(this.o.event); this.put({}) }
   preview(e) { if (this.state.mode !== 'menu' || this.busy) return; const W = (this.race.weather = new Weather({ kind: e.weather, hour: e.hour, clock: 0, seed: 4 })); if (e.weather === 'showers') { W.storm = 0.8; W.rain = 0.6; W.at = () => [0.85, 0.6] } this.race.water.soak(...(e.weather === 'showers' ? [0.8, 0.3] : W.start)); this.race.step({ ...idleInput(), brake: 1, hand: 1 }); this.paintAll(); this.e.w.wetK = null; this.input.lights = e.hour > 18.5 || e.hour < 6.5 || ['storm', 'fog', 'showers'].includes(e.weather) ? 1 : 0 }
   idleCam(cam, dt) { const T = TRACKS[this.track.id].spot.cam, o = this.me.o, f = this.me.F; this.orbit += dt * 0.035; const a = Math.atan2(f[0], f[2]) + T[0] + Math.sin(this.orbit) * 0.55, r = T[1], x = Math.sin(a), z = Math.cos(a); cam.up.set(0, 1, 0); cam.position.set(o[0] + x * r, o[1] + T[2], o[2] + z * r); const g = this.track.height(cam.position.x, cam.position.z) + 0.35; if (cam.position.y < g) cam.position.y = g; cam.fov = 38; cam.near = 0.1; cam.lookAt(o[0] - z * 1.15, o[1] + 0.5, o[2] + x * 1.15) }
@@ -95,7 +96,7 @@ export class Game {
   pause() { if (this.state.mode !== 'race') return; this.put({ mode: 'pause' }); this.audio.hush(true) }
   resume() { this.put({ mode: 'race' }); this.audio.hush(false); this.input.clear() }
   actions() {
-    const I = this.input; if (I.take('pause')) { this.pause(); return } const photo = I.take('photo'), tape = I.take('replay'); if ((photo || tape) && !this.rec.empty) { this.pause(); this.studio.open(photo); return } /* closing it lands on the pause menu, not in the middle of a corner */ if (I.take('camera')) { this.rig.next(); this.o.view = this.rig.view; this.save() } if (I.take('lights')) I.lights = I.lights ? 0 : 1; if (I.take('recover') && this.race.time > 0) { this.race.recover(this.me); this.rig.fresh = true } if (I.take('hud')) { this.o.hud = this.o.hud === false; this.hud.show(this.o.hud) }
+    const I = this.input; if (I.take('pause')) { this.pause(); return } const photo = I.take('photo'), tape = I.take('replay'); if ((photo || tape) && !this.rec.empty) { this.pause(); this.studio.open(photo); return } /* closing it lands on the pause menu, not in the middle of a corner */ if (I.take('camera')) { this.rig.next(); this.o.view = this.rig.view; this.save() } if (I.take('lights')) I.lights = I.lights ? 0 : 1; if (I.take('aid')) this.hud.say(this.brakeHelp() ? 'Brake help on' : 'Brake help off: the BRAKE sign warns you', 2.6); if (I.take('recover') && this.race.time > 0) { this.race.recover(this.me); this.rig.fresh = true } if (I.take('hud')) { this.o.hud = this.o.hud === false; this.hud.show(this.o.hud) }
   }
   // run the simulation to now, then draw from slightly ahead of its last step so motion is even
   advance(dt) {
@@ -123,7 +124,7 @@ export class Game {
   }
   view(dt, real = dt) {
     const e = this.e, me = this.me, own = this.draw[0]; this.air(dt); this.show(this.acc, dt); this.flyBits(dt); if (dt) for (const c of this.draw) if (c.object.visible) { const r = c.object.position.distanceTo(e.cam.position); if (r < 160) e.fx.car(c.sim, dt, r < 45 ? 1 : 0.4) } this.paintSome()
-    this.rig.move = this.o.headMove; if (this.camera) this.camera(e.cam, dt, real); else this.rig.update(e.cam, own.state, me, Math.max(dt, 1e-4), this.input.look, this.input.lookBack); if (!this.line) { this.line = new Line(e.shared); e.scene.add(this.line.object) } this.line.update(me, this.state.mode === 'race' && !this.studio.on && this.o.line !== false && !me.auto && !me.finish); e.inside = !this.camera && this.rig.inside; this.focus.set(...own.state.p); const m = e.cam.matrixWorld.elements; this.right = [m[0], 0, m[2]]; this.lens(dt); e.render(real, this.focus); if (dt && this.script && this.state.mode === 'menu') this.audio.update(dt, this.race, me, e.cam.position.toArray(), this.right, false); if (dt && this.state.mode !== 'menu') { this.audio.update(dt, this.race, me, e.cam.position.toArray(), this.right, e.inside); this.input.rumble(me, dt); this.hud.update(dt, { lights: this.input.lights }) }
+    this.rig.move = this.o.headMove; if (this.camera) this.camera(e.cam, dt, real); else this.rig.update(e.cam, own.state, me, Math.max(dt, 1e-4), this.input.look, this.input.lookBack); if (!this.line) { this.line = new Line(e.shared); e.scene.add(this.line.object) } this.line.update(me, this.state.mode === 'race' && !this.studio.on && this.o.line !== false && !me.auto && !me.finish); e.inside = !this.camera && this.rig.inside; this.focus.set(...own.state.p); const m = e.cam.matrixWorld.elements; this.right = [m[0], 0, m[2]]; this.lens(dt); e.render(real, this.focus); if (dt && this.script && this.state.mode === 'menu') this.audio.update(dt, this.race, me, e.cam.position.toArray(), this.right, false); if (dt && this.state.mode !== 'menu') { this.audio.update(dt, this.race, me, e.cam.position.toArray(), this.right, e.inside); this.input.rumble(me, dt); this.hud.update(dt, { lights: this.input.lights, aid: this.input.pad ? 'D-pad left' : nice(this.o.keys.aid) }) }
   }
   lens(dt) { const v = this.e.post.view, r = this.race.weather.rain, out = !this.e.inside; v.wet = damp(v.wet, out ? r * 0.35 * smooth(0, 1, r + 0.2) : 0, 1.2, dt); this.e.post.flow.set(0, lerp(-0.12, 0.2, smooth(5, 50, this.me.speed))); v.blur = this.o.blur ?? 0.8
     // through a visor: its edge, breath that mists it when it is cold and wet, and drops that find their way in

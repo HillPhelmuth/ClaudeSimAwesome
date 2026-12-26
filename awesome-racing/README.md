@@ -29,6 +29,7 @@ npm run preview
 | Change camera | C | Y |
 | Look back | V | Right stick click |
 | Headlights | L | D-pad right |
+| Brake help on, off | F | D-pad left |
 | Back to the road | R | View |
 | Photo mode, replay | P, B | D-pad up, down |
 | Hide the display | H | |
@@ -41,9 +42,11 @@ Keys can be changed under Settings, Controls. The gearbox is automatic until you
 | Level | What it does |
 |---|---|
 | Full | Brakes early for corners and cars ahead, steers part of each bend, keeps you off the edge of the road, and shows the braking line. You can hold the throttle and just steer |
-| Light | The same help, later and weaker. It brakes only once the line is red, and later still if you lift or brake for corners yourself. On Big Sur it keeps more of the steering, because rock and rails leave no run-off |
-| Some | The braking line, anti-lock brakes, traction and stability control. Braking and steering are yours |
-| Off | Nothing |
+| Light | Brakes only when you are about to miss a corner or hit a car, and steers only to keep you off the edge. The bends are yours. On Big Sur it brakes sooner and still steers part of the bend, because rock and rails leave no run-off |
+| Some | The braking line, the BRAKE sign, anti-lock brakes, traction and stability control. Braking and steering are yours |
+| Off | Only the BRAKE sign |
+
+**Brake help** can be switched by itself at any level: press F while driving (D-pad left on a controller), or use the pause menu or Settings. With it off, a red **BRAKE** sign appears at the top of the screen when it is time to brake, for a corner or for a car ahead. It dims while you brake and goes out when your speed is right.
 
 **The braking line** on the road is pale while your speed is fine, amber when it is time to lift, and red where you would arrive too fast.
 

@@ -4,11 +4,11 @@ import { speedPlan } from '../sim/driver.js'
 
 // What each level does. follow: share of the bend it steers for you. align: how briskly the car lines up with the road, hands off. edge: metres from the edge
 // where it pushes back, soon: how many seconds ahead it looks, most: how hard it pushes. share: of the best possible cornering speed. gas: throttle left at that speed.
-// late: how much too fast (m/s) before it brakes. self: the last three again for a driver who lifts or brakes for corners without being told.
+// late: how much too fast (m/s) before it brakes. look, ahead: how far down the road it reads the speed. room: how early it brakes for a car ahead.
 export const HELP = {
-  full: { follow: 0.6, align: 1.4, edge: 1.7, soon: 0.75, most: 0.75, share: 0.93, gas: 0.3, late: 0.5, look: 6, ahead: 0.2 },
-  light: { follow: 0.15, align: 0.8, edge: 1.3, soon: 0.6, most: 0.7, share: 0.945, gas: 0.8, late: 0.8, look: 5, ahead: 0.17, self: { share: 0.975, gas: 1, late: 1.2 } },
-  open: { follow: 0.45, align: 1.4, edge: 1.7, soon: 0.75, most: 0.75, share: 0.93, gas: 0.4, late: 0.5, look: 6, ahead: 0.2, self: { share: 0.96, gas: 1, late: 1 } }, // light, on a road with rock and rails instead of run-off
+  full: { follow: 0.6, align: 1.4, edge: 1.7, soon: 0.75, most: 0.75, share: 0.93, gas: 0.3, late: 0.5, look: 6, ahead: 0.2, room: [13, 0.8] },
+  light: { follow: 0, align: 0.6, edge: 1.6, soon: 0.75, most: 0.75, share: 0.975, gas: 1.5, late: 1.2, look: 5, ahead: 0.17, room: [17, 3] },
+  open: { follow: 0.45, align: 1.4, edge: 1.7, soon: 0.75, most: 0.75, share: 0.96, gas: 1, late: 1, look: 6, ahead: 0.2, room: [17, 3] }, // light, on a road with rock and rails instead of run-off
 }
 export const levelOf = (name, track) => (name === 'full' ? HELP.full : track.loop ? HELP.light : HELP.open)
 const f = {}
@@ -30,13 +30,28 @@ export function pace(car, share = 0.93) {
   return (s) => P[Math.floor(T.wrap(T.loop ? s : clamp(s, 0, T.n - 1)))] * k
 }
 
-// Pedals: lifts and brakes for the next corner, and for a car close ahead in the same lane. The light level waits until the braking line is already red.
+// The speed at which a car close ahead in the same lane can still be avoided. decel: the braking it counts on, spare: m/s of contact it accepts, react: seconds before braking starts.
+function traffic(car, others, out, decel, spare, react = 0) {
+  const T = car.track, v = car.vz; let aim = Infinity
+  for (const o of others) {
+    if (o === car) continue; let ds = o.s - car.s; if (T.loop) { if (ds > T.n / 2) ds -= T.n; else if (ds < -T.n / 2) ds += T.n } const u = Math.max(0, o.vz); if (ds < 3 || ds > 90 || v - u < 1.5 || Math.abs(o.p[1] - car.p[1]) > 4) continue
+    const t = Math.min(1.2, ds / Math.max(3, v - u)); if (Math.abs(o.d - car.d - out * t * 0.6) < 1.95) aim = Math.min(aim, Math.sqrt(u * u + decel * Math.max(0, ds - 5.6 - (v - u) * react)) + spare)
+  }
+  return aim
+}
+const drift = (car) => { car.track.frame(car.s, f); return car.v[0] * f.nx + car.v[2] * f.nz } // sideways speed across the road
+
+// Pedals: lifts and brakes for the next corner, and for a car close ahead. The light level only acts when the corner would otherwise be missed.
 export function slow(car, I, others = [], H = HELP.full) {
   const T = car.track, v = car.vz; car.helpBrake = 0; if (!T.raceBend || v < 6) return
-  if (I.brake > 0.1 || I.throttle < 0.2) car.ownFeet = car.time; const own = H.self && car.time - (car.ownFeet ?? -99) < 9, { share, gas, late } = own ? H.self : H // whoever brakes for corners is left more room
-  const at = pace(car, share); T.frame(car.s, f); const out = car.v[0] * f.nx + car.v[2] * f.nz, off = car.d + out * 0.7, b = T.raceBend(T.wrap(car.s + v * 0.3)), side = b > 0 ? -1 : 1, wide = Math.abs(b) > 0.003 ? clamp((off * side - T.half(car.s, side) + 1.2) * 0.12, 0, 0.3) : 0 // running wide: slower still
-  let aim = Math.min(at(car.s + 2 + v * 0.05), at(car.s + H.look + v * H.ahead)) * (1 - wide)
-  for (const o of others) { if (o === car) continue; let ds = o.s - car.s; if (T.loop) { if (ds > T.n / 2) ds -= T.n; else if (ds < -T.n / 2) ds += T.n } const u = Math.max(0, o.vz); if (ds < 3 || ds > 90 || v - u < 1.5 || Math.abs(o.p[1] - car.p[1]) > 4) continue; const t = Math.min(1.2, ds / Math.max(3, v - u)); if (Math.abs(o.d - car.d - out * t * 0.6) < 1.95) aim = Math.min(aim, Math.sqrt(u * u + 13 * Math.max(0, ds - 5.6)) + 0.8) }
-  const err = aim - v; if (err > 2.5) return
-  I.throttle = Math.min(I.throttle, clamp(gas + err * 0.4)); if (err < -late) { const b2 = clamp((-err - late) * 0.3); if (b2 > I.brake) { I.brake = b2; car.helpBrake = b2 } }
+  const at = pace(car, H.share), out = drift(car), off = car.d + out * 0.7, b = T.raceBend(T.wrap(car.s + v * 0.3)), side = b > 0 ? -1 : 1, wide = Math.abs(b) > 0.003 ? clamp((off * side - T.half(car.s, side) + 1.2) * 0.12, 0, 0.3) : 0 // running wide: slower still
+  const aim = Math.min(Math.min(at(car.s + 2 + v * 0.05), at(car.s + H.look + v * H.ahead)) * (1 - wide), traffic(car, others, out, ...H.room)), err = aim - v; if (err > 2.5) return
+  I.throttle = Math.min(I.throttle, clamp(H.gas + err * 0.4)); if (err < -H.late) { const b2 = clamp((-err - H.late) * 0.3); if (b2 > I.brake) { I.brake = b2; car.helpBrake = b2 } }
+}
+
+// The warning shown when brake help is off. It comes early enough to read it and press the key, and goes out when the speed is right again. True or false.
+export function warn(car, I, others = []) {
+  const T = car.track, v = car.vz; if (!T.raceBend || v < 8) return false
+  const at = pace(car), on = car.brakeWarn, t = I.brake > 0.3 ? 0.25 : 0.6, aim = Math.min(at(car.s + 4 + v * t * 0.5), at(car.s + 4 + v * t), traffic(car, others, drift(car), 13, 0.8, I.brake > 0.3 ? 0 : 0.6))
+  return v - aim > (on ? -1 : 0.5)
 }
