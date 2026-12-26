@@ -1,7 +1,7 @@
 // Keyboard and Xbox-style controller. Keys ramp like hands on a wheel, and full lock shrinks with speed to what the front tyres can use.
 import { clamp, damp, lerp, smooth } from '../sim/noise.js'
 import { idleInput } from '../sim/car.js'
-import { lane, slow } from './help.js'
+import { lane, levelOf, slow } from './help.js'
 
 export const DEFAULTS = { throttle: 'ArrowUp', brake: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', throttle2: 'KeyW', brake2: 'KeyS', left2: 'KeyA', right2: 'KeyD', hand: 'Space', up: 'KeyE', down: 'KeyQ', camera: 'KeyC', back: 'KeyV', lights: 'KeyL', recover: 'KeyR', pause: 'Escape', photo: 'KeyP', replay: 'KeyB', hud: 'KeyH' }
 export const LABELS = { throttle: 'Throttle', brake: 'Brake / reverse', left: 'Steer left', right: 'Steer right', throttle2: 'Throttle (second key)', brake2: 'Brake (second key)', left2: 'Steer left (second key)', right2: 'Steer right (second key)', hand: 'Handbrake', up: 'Shift up', down: 'Shift down', camera: 'Change camera', back: 'Look back', lights: 'Headlights', recover: 'Back to the road', pause: 'Pause', photo: 'Photo mode', replay: 'Replay', hud: 'Hide display' }
@@ -36,8 +36,8 @@ export class Input {
       const fast = smooth(6, 45, Math.abs(car?.vz ?? 0)), back = !want || this.press * want < 0, rate = back ? 7 : lerp(2.2, 1.6, fast) * k; this.press += clamp((back && want ? 0 : want) - this.press, -rate * dt, rate * dt); this.steer = Math.sign(this.press) * Math.abs(this.press) ** 1.6
     }
     if (G && !want) this.press = this.steer
-    const A = this.o.assist ?? {}; I.steer = this.helm(clamp(this.steer + (car && A.lane ? lane(car, this.steer) : 0), -1, 1), car)
-    const ramp = (v, on, up, dn) => (on ? Math.min(1, v + up * dt) : Math.max(0, v - dn * dt)); this.thr = ramp(this.thr, this.is('throttle'), 5.5, 9); this.brk = ramp(this.brk, this.is('brake'), 4.6, 12); I.throttle = Math.max(this.thr, G?.rt ?? 0); I.brake = Math.max(this.brk, G?.lt ?? 0); I.hand = this.is('hand') || G?.a ? 1 : 0; I.up = this.take('up'); I.down = this.take('down'); I.lights = this.lights; if (car && A.slow) slow(car, I, this.others)
+    const A = this.o.assist ?? {}; I.steer = this.helm(clamp(this.steer + (car && A.lane ? lane(car, this.steer, levelOf(A.help, car.track)) : 0), -1, 1), car)
+    const ramp = (v, on, up, dn) => (on ? Math.min(1, v + up * dt) : Math.max(0, v - dn * dt)); this.thr = ramp(this.thr, this.is('throttle'), 5.5, 9); this.brk = ramp(this.brk, this.is('brake'), 4.6, 12); I.throttle = Math.max(this.thr, G?.rt ?? 0); I.brake = Math.max(this.brk, G?.lt ?? 0); I.hand = this.is('hand') || G?.a ? 1 : 0; I.up = this.take('up'); I.down = this.take('down'); I.lights = this.lights; if (car && A.slow) slow(car, I, this.others, levelOf(A.help, car.track))
     this.look[0] = damp(this.look[0], G ? -G.rx * 2.2 : 0, 8, dt); this.look[1] = damp(this.look[1], G ? -G.ry * 0.7 : 0, 8, dt); this.lookBack = this.is('back') || !!G?.rs; return I
   }
   gamepad() {

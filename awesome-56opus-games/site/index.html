@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Five 3D and 2D games that run in the browser: boxing, fighting, racing, snowboarding and tower defense." />
+    <title>56Opus Games</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="library">
+      <header>
+        <a class="brand" href="#library"><img src="/mark.svg" alt="" width="32" height="32" />56Opus Games</a>
+        <nav aria-label="Library">
+          <a id="nav-all" href="#library">All games</a>
+          <a id="nav-saved" href="#favorites">Favorites <span id="saved-count"></span></a>
+        </nav>
+        <button id="random" class="button">Random game</button>
+      </header>
+      <main>
+        <section id="hero" aria-roledescription="carousel" aria-label="Featured games">
+          <img id="art" alt="" fetchpriority="high" />
+          <svg id="rings" viewBox="-100 -100 200 200" aria-hidden="true">
+            <circle class="disc" r="60" />
+            <circle class="ring" r="66.5" stroke-width="7" pathLength="360" />
+            <circle class="ring" r="74" stroke-width="4" pathLength="360" />
+            <circle class="ring" r="79.5" stroke-width="2.4" pathLength="360" />
+            <circle class="ring" r="83.4" stroke-width="1.2" pathLength="360" />
+          </svg>
+          <div id="feature">
+            <div aria-live="polite" aria-atomic="true">
+              <h1 id="title"></h1>
+              <p id="description"></p>
+              <p id="facts" class="facts"></p>
+            </div>
+            <div class="actions">
+              <a id="play" class="button solid"></a>
+              <button id="like" class="button heart"></button>
+            </div>
+          </div>
+          <div id="turn">
+            <button id="prev" class="step" aria-label="Previous game"></button>
+            <div id="dots" role="group" aria-label="Choose the featured game"></div>
+            <button id="next" class="step" aria-label="Next game"></button>
+          </div>
+        </section>
+        <section id="shelf" aria-labelledby="shelf-title">
+          <div class="shelf-head">
+            <h2 id="shelf-title"></h2>
+            <div id="genres" role="group" aria-label="Filter by genre"></div>
+          </div>
+          <div id="grid"></div>
+          <p id="empty" role="status"></p>
+        </section>
+      </main>
+      <footer>
+        <p>
+          The games are made for a desktop browser with a keyboard, WebGL 2 and hardware acceleration. Progress and
+          settings are saved in this browser.
+        </p>
+        <p>
+          Credits:
+          <a href="/boxing/CREDITS.txt">The Long Count</a>, <a href="/racing/CREDITS.txt">Awesome Racing</a>,
+          <a href="/snowboard/CREDITS.txt">Awesome Snowboard</a>. Font licenses:
+          <a href="/fighter/anton-LICENSE.txt">Anton</a>, <a href="/archivo-LICENSE.txt">Archivo</a>,
+          <a href="/fighter/barlow-condensed-LICENSE.txt">Barlow Condensed</a>.
+        </p>
+      </footer>
+      <noscript><p class="noscript">The library and its games need JavaScript.</p></noscript>
+    </div>
+    <section id="player" aria-label="Game player" hidden>
+      <div id="bar">
+        <a id="exit" href="#library">Library</a>
+        <h2 id="playing"></h2>
+        <span id="note"></span>
+        <button id="full">Fullscreen</button>
+      </div>
+      <div id="stage"></div>
+    </section>
+  </body>
+</html>

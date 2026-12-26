@@ -40,5 +40,5 @@ describe('pedals and rumble', () => {
   })
 })
 it('switches stability control on once for settings saved before it was the default, then keeps the choice', () => {
-  store['awesome-racing'] = JSON.stringify({ volume: 0.3, assist: { abs: true, tc: false, esc: false, auto: true } }); const o = loadOptions(); expect([o.assist.esc, o.assist.tc, o.volume]).toEqual([true, false, 0.3]); o.assist.esc = false; saveOptions(o); expect(loadOptions().assist.esc).toBe(false)
+  store['awesome-racing'] = JSON.stringify({ volume: 0.3, assist: { abs: true, tc: false, esc: false, auto: true } }); const o = loadOptions(); expect([o.assist.esc, o.assist.tc, o.volume, o.assist.help]).toEqual([true, false, 0.3, 'light']); o.assist.esc = false; saveOptions(o); expect(loadOptions().assist.esc).toBe(false)
 })

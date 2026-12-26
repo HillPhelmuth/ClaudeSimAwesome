@@ -36,11 +36,12 @@ npm run preview
 
 Keys can be changed under Settings, Controls. The gearbox is automatic until you turn that off under Settings, Driving, where the driving aids are too.
 
-**Driving help.** Settings, Driving has three levels. **Full** is on from the start.
+**Driving help.** Settings, Driving has four levels. **Light** is on from the start.
 
 | Level | What it does |
 |---|---|
-| Full | Brakes in time for corners and cars ahead, follows part of each bend, keeps you off the edge of the road, and shows the braking line. You can hold the throttle and just steer |
+| Full | Brakes early for corners and cars ahead, steers part of each bend, keeps you off the edge of the road, and shows the braking line. You can hold the throttle and just steer |
+| Light | The same help, later and weaker. It brakes only once the line is red, and later still if you lift or brake for corners yourself. On Big Sur it keeps more of the steering, because rock and rails leave no run-off |
 | Some | The braking line, anti-lock brakes, traction and stability control. Braking and steering are yours |
 | Off | Nothing |
 
@@ -75,11 +76,11 @@ Measured on a Snapdragon X Elite laptop (Adreno X1-85) in a 1280 × 720 window a
 
 | Laguna Seca | ms | Big Sur | ms |
 |---|---|---|---|
-| Alone, dry | 7.7 | Start, 4 cars | 14.3 |
-| Pack of 8, dry | 10.6 | Bixby Bridge | 11.8 |
-| Pack, cockpit | 12.9 | Cockpit | 13.3 |
-| Pack, storm | 16.5 | Coast, storm | 14.2 |
-| Pack, storm at night | 14.8 | Coast, night | 14.6 |
+| Alone, dry | 8.1 | Start, 4 cars | 14.3 |
+| Pack of 8, dry | 11.4 | Bixby Bridge | 11.8 |
+| Pack, cockpit | 13.7 | Cockpit | 13.3 |
+| Pack, storm | 17.3 | Coast, storm | 14.2 |
+| Pack, storm at night | 15.7 | Coast, night | 14.6 |
 
 If frames take too long, the game lowers its internal resolution by itself.
 

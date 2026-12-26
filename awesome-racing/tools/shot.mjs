@@ -13,5 +13,5 @@ page.on('pageerror', (e) => { logs.push(`[pageerror] ${e.name} ${e.message} ${e.
 // stop at the first sign that the game did not start, instead of waiting out a timeout
 const ready = async () => { await page.waitForFunction(() => window.game?.ready || window.game?.state.mode === 'fail', null, { timeout: 25000 }); if (await page.evaluate(() => game.state.mode === 'fail')) throw new Error('the game did not start: ' + (await page.evaluate(() => game.state.why))) }
 const shot = (n) => page.screenshot({ path: `.shots/${n}.png` })
-try { await page.goto(url + (script.query ?? '')); await Promise.race([failed, script.default({ page, browser, shot, ready, wait: (ms) => page.waitForTimeout(ms) })]) } catch (e) { console.log('SCRIPT', String(e).slice(0, 1500)) }
-console.log([...new Set(logs)].slice(0, 12).join('\n') || 'no console errors'); await browser.close(); process.exit(logs.some((l) => /^.(error|pageerror)/.test(l)) ? 1 : 0)
+try { await page.goto(url + (script.query ?? '')); await Promise.race([failed, script.default({ page, browser, shot, ready, wait: (ms) => page.waitForTimeout(ms) })]) } catch (e) { process.exitCode = 1; console.log('SCRIPT', String(e).slice(0, 1500)) }
+console.log([...new Set(logs)].slice(0, 12).join('\n') || 'no console errors'); await browser.close(); process.exit(process.exitCode || (logs.some((l) => /^.(error|pageerror)/.test(l)) ? 1 : 0))
