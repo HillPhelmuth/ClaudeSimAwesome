@@ -376,7 +376,7 @@ article {
   column-gap: 8px;
 }
 
-.lead article:nth-child(-n + 2) {
+article.wide {
   grid-column: span 3;
 }
 

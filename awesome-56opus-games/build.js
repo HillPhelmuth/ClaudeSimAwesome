@@ -17,6 +17,8 @@ const games = [
     },
   },
   { id: 'racing', notices: { 'CREDITS.txt': 'CREDITS.md' } },
+  { id: 'rts' },
+  { id: 'shooter' },
   { id: 'snowboard', notices: { 'CREDITS.txt': 'CREDITS.md' } },
   { id: 'towers' },
 ]

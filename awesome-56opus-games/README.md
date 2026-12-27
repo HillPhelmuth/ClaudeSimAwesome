@@ -1,6 +1,6 @@
 # 56Opus Games
 
-One static website for browsing and playing the five games in this repository. It needs `awesome-boxing`, `awesome-fighter`, `awesome-racing`, `awesome-snowboard` and `awesome-towers` beside it.
+One static website for browsing and playing the seven games in this repository. It needs `awesome-boxing`, `awesome-fighter`, `awesome-racing`, `awesome-rts`, `awesome-shooter`, `awesome-snowboard` and `awesome-towers` beside it.
 
 ## Run it
 
@@ -8,7 +8,7 @@ Use Node.js 24 and npm, from this folder.
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Builds the site and all five games into `dist/` |
+| `npm run build` | Builds the site and all seven games into `dist/` |
 | `npm run preview` | Serves `dist/` at http://127.0.0.1:4173 |
 | `npm run dev` | Both of the above |
 | `npm test` | Checks the built site in a real browser, then plays into the first scene of every game |
@@ -27,9 +27,10 @@ Serve the site from the root of a domain. The Long Count and the library use add
 
 ## Online modes
 
-The published site has no server of its own, so two games are labelled **Local play**:
+The published site has no server of its own, so three games are labelled **Local play**:
 
 - **Awesome Fighter:** online matches need its Node server, with WebSockets at `/net`. The Online menu still appears and says it could not reach the server. See its [hosting guide](../awesome-fighter/HOSTING.md).
+- **Coldfront:** rooms for two to four players need its Node server, also at `/net`. The Online page still appears and says so when it cannot connect. Everything else is played against the computer.
 - **Awesome Snowboard:** sharing the mountain needs its Node server, also at `/net`. Without it you ride with computer riders. The browser console shows failed connections to `/net` while it looks for company.
 
 To play online, run the game from its own folder.
@@ -37,7 +38,7 @@ To play online, run the game from its own folder.
 ## How it fits together
 
 - `site/` is the library: plain HTML, CSS and JavaScript. The catalog is at the top of `site/app.js`.
-- `build.js` lists the games. Four are built with Vite's base set to `/<id>/` and live entirely in that folder. The Long Count asks for `/assets/...` while running, so its files stay at the site root and only its page moves to `/boxing/`. The build stops if two different files want the same address.
+- `build.js` lists the games. All but one are built with Vite's base set to `/<id>/` and live entirely in that folder. The exception, The Long Count, asks for `/assets/...` while running, so its files stay at the site root and only its page moves to `/boxing/`. The build stops if two different files want the same address.
 - `site/covers/` holds pictures taken from the games themselves. None of them ships a cover.
 - Credits and font licenses are copied next to each game and linked at the foot of the library.
 

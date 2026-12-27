@@ -34,6 +34,25 @@ const enter = {
     await frame.page().keyboard.press('KeyV')
     await frame.waitForFunction(() => window.game.snapshot().settings.camera === 'fp')
   },
+  async rts(frame) {
+    await frame.waitForFunction(() => window.game?.ready)
+    await frame.getByRole('navigation').getByRole('button', { name: /^Skirmish/ }).click()
+    await button(frame, 'Start the match').click()
+    await frame.waitForFunction(() => window.game.match?.kind !== 'demo' && window.game.w?.s.tick > 20)
+    await frame.page().keyboard.press('F1')
+    await frame.waitForFunction(() => window.game.sel.size > 0)
+  },
+  async shooter(frame) {
+    await frame.waitForFunction(() => window.game?.ready)
+    await button(frame, /^New game/).click()
+    await button(frame, /Normal/).click()
+    await frame.waitForFunction(() => window.game.state.mode === 'play' && !!document.pointerLockElement)
+    const depth = () => frame.evaluate(() => window.game.w.player.pos[2])
+    const from = await depth()
+    await frame.page().keyboard.down('KeyW')
+    await frame.waitForFunction((z) => Math.abs(window.game.w.player.pos[2] - z) > 2, from)
+    await frame.page().keyboard.up('KeyW')
+  },
   async snowboard(frame) {
     await button(frame, /^Drop in/).click()
     await frame.waitForFunction(() => window.game.ui.get().screen !== 'menu')

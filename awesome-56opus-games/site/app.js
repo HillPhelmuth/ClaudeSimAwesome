@@ -21,6 +21,27 @@ const games = [
     colors: ['#c4202c', '#ffffff'],
   },
   {
+    id: 'rts',
+    title: 'Coldfront',
+    genre: 'Strategy',
+    image: '/covers/rts.webp',
+    description:
+      'Lead one of three very different armies through a winter that picks no sides. Learn the ropes, fight skirmishes, raid bases or outlast the cold.',
+    controls: 'Keyboard and mouse',
+    local: 'You play against the computer. Online rooms need the game’s own server.',
+    colors: ['#bfe4f5', '#14161a'],
+  },
+  {
+    id: 'shooter',
+    title: 'Cinder Psalm',
+    genre: 'Shooter',
+    image: '/covers/shooter.webp',
+    description:
+      'Five levels of gothic machine-hell in ink and molten iron. Dash, hook and kick your way through, with no reloading and no cover.',
+    controls: 'Keyboard and mouse, or gamepad',
+    colors: ['#ff7a1a', '#14161a'],
+  },
+  {
     id: 'snowboard',
     title: 'Awesome Snowboard',
     genre: 'Sports',
@@ -166,7 +187,9 @@ function renderShelf() {
   $('shelf-title').textContent = savedOnly ? 'Favorites' : 'All games'
   for (const button of $('genres').children) button.setAttribute('aria-pressed', button.value === genre)
   $('grid').replaceChildren(...visible.map(card))
-  $('grid').classList.toggle('lead', visible.length % 3 === 2)
+  // Rows hold three. Wide cards at the start use up the remainder, so no row ends with a gap.
+  const wide = visible.length < 2 ? 0 : [0, 4, 2][visible.length % 3]
+  ;[...$('grid').children].forEach((item, i) => item.classList.toggle('wide', i < wide))
   $('empty').textContent = visible.length
     ? ''
     : favorites.size
