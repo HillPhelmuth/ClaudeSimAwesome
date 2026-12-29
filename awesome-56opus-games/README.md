@@ -1,6 +1,6 @@
 # 56Opus Games
 
-One static website for browsing and playing the seven games in this repository. It needs `awesome-boxing`, `awesome-fighter`, `awesome-racing`, `awesome-rts`, `awesome-shooter`, `awesome-snowboard` and `awesome-towers` beside it.
+One static website for browsing and playing the eight games in this repository. It needs `awesome-boxing`, `awesome-fighter`, `awesome-racing`, `awesome-rts`, `awesome-shooter`, `awesome-sniper`, `awesome-snowboard` and `awesome-towers` beside it.
 
 ## Run it
 
@@ -8,7 +8,7 @@ Use Node.js 24 and npm, from this folder.
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Builds the site and all seven games into `dist/` |
+| `npm run build` | Builds the site and all eight games into `dist/` |
 | `npm run preview` | Serves `dist/` at http://127.0.0.1:4173 |
 | `npm run dev` | Both of the above |
 | `npm test` | Checks the built site in a real browser, then plays into the first scene of every game |

@@ -42,6 +42,7 @@ Gamepads work too.
 
 - **4 classes** that can swap between waves, or at the core during one. Towers stay, so one defense can mix all four.
 - **12 towers and 10 fusions.** There are no upgrade levels: place two matching towers side by side and they become a new one.
+- **Room for a lot of them.** Maps start with space for 25 to 30 towers and the defense limit grows every wave. Set it per map with `m.du` and `m.duGrow`, and starting scrap with `m.scrap`.
 - **Hero and tower synergies.** Shoot through a Prism, slam a Shock Totem, perch on a Grapple Spire, light an Oil Sprayer.
 - **Elements** that react: oil and fire, water and cold, frozen and slam, water and lightning.
 - **3 maps, 30 waves, 3 bosses**, with layouts that change between waves and hazards to set off. Holding a map opens Endless on it.
@@ -65,7 +66,7 @@ scripts       Bots and map checks
 
 ### Adding things
 
-- **A tower:** an entry in `content/towers.js`, its behavior in `sim/towers.js`, a model in `render/towerModels.js`.
+- **A tower:** an entry in `content/towers.js` (damage, fire rate and range live there, for both the cards and the behavior; `tests/stats.test.js` checks they match), its behavior in `sim/towers.js`, a model in `render/towerModels.js`.
 - **A fusion:** the same, plus a line in `RECIPES`.
 - **A map:** build it with `maps/builder.js`, add it to `maps/index.js`, then run `npm run validate`.
 

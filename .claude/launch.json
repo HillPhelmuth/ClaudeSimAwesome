@@ -6,6 +6,7 @@
     { "name": "awesome-fighter", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "awesome-fighter", "run", "dev"], "port": 5220 },
     { "name": "awesome-racing", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "awesome-racing", "run", "dev", "--", "--port", "5210", "--strictPort"], "port": 5210 },
     { "name": "awesome-shooter", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "awesome-shooter", "run", "dev"], "port": 5230 },
-    { "name": "awesome-rts", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "awesome-rts", "run", "dev"], "port": 5240 }
+    { "name": "awesome-rts", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "awesome-rts", "run", "dev"], "port": 5240 },
+    { "name": "awesome-sniper", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "awesome-sniper", "run", "dev"], "port": 5250 }
   ]
 }

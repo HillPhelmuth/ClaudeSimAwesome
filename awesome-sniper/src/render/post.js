@@ -1,0 +1,65 @@
+// Camera pipeline: HDR picture, then the air between, then lens, then film. The scope has its own lens in scope.js.
+import * as THREE from 'three'
+import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js'
+import { NOISE, PASS_V, SKY_LOOKUP } from './glsl.js'
+
+export const mat = (u, fragmentShader) => new THREE.ShaderMaterial({ uniforms: Object.fromEntries(Object.entries(u).map(([k, v]) => [k, v && typeof v === 'object' && 'value' in v ? v : { value: v }])), vertexShader: PASS_V, fragmentShader, depthTest: false, depthWrite: false, toneMapped: false })
+export const hdr = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, ...o })
+export const QUALITY = {
+  low: { name: 'low', px: 0.52e6, min: 0.6, msaa: 0, glass: 2, shadow: 1024, wide: 70, lod: 17, trees: 34, treeMax: 90, far: 260, grass: 0.55, out: 1, scope: 0.72, steps: 6, fx: 0.5 },
+  medium: { name: 'medium', px: 0.86e6, min: 0.62, msaa: 2, glass: 4, shadow: 1536, wide: 90, lod: 17, trees: 42, treeMax: 120, far: 420, grass: 1, out: 1.25, scope: 0.94, steps: 9, fx: 1 },
+  high: { name: 'high', px: 2.1e6, min: 0.7, msaa: 4, glass: 4, shadow: 2048, wide: 130, lod: 32, trees: 78, treeMax: 300, far: 900, grass: 1.6, out: 2, scope: 1.3, steps: 14, fx: 1.4 },
+}
+export const FILM = `
+  vec3 agx(vec3 c){ c = mat3(0.842479062253094, 0.0423282422610123, 0.0423756549057051, 0.0784335999999992, 0.878468636469772, 0.0784336, 0.0792237451477643, 0.0791661274605434, 0.879142973793104) * c; c = clamp((log2(max(c, 1e-10)) + 12.47393) / 16.5, 0.0, 1.0); vec3 x2 = c * c, x4 = x2 * x2; c = 15.5 * x4 * x2 - 40.14 * x4 * c + 31.96 * x4 - 6.868 * x2 * c + 0.4298 * x2 + 0.1191 * c - 0.00232;
+    float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = pow(max(c, 0.0), vec3(1.22)); c = l + (c - l) * 1.16; c = mat3(1.19687900512017, -0.0528968517574562, -0.0529716355144438, -0.0980208811401368, 1.15190312990417, -0.0980434501171241, -0.0990297440797205, -0.0989611768448433, 1.15107367264116) * c; return pow(clamp(c, 0.0, 1.0), vec3(2.2)); }
+  uniform vec3 uWB; vec3 grade(vec3 c, float n){ c = agx(c * uWB); float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(c, c * mix(vec3(0.95, 0.99, 1.05), vec3(1.025, 1.0, 0.97), smoothstep(0.05, 0.7, l)), 0.7); c = pow(max(c, 0.0), vec3(1.0 / 2.2)); return c + (n - 0.5) * 0.016 * (1.0 - l * 0.6); }`
+// one size of picture: the scene with its depth, and the same after air was added
+export class Frame {
+  constructor(r, msaa) { const rev = r.capabilities.reversedDepthBuffer; this.scene = hdr({ depthBuffer: true, samples: msaa }); this.scene.depthTexture = new THREE.DepthTexture(4, 4, rev ? THREE.FloatType : THREE.UnsignedIntType); this.air = hdr(); this.w = this.h = 0 }
+  size(w, h) { if (w === this.w && h === this.h) return; this.w = w; this.h = h; this.scene.setSize(w, h); this.air.setSize(w, h) }
+}
+export class Post {
+  constructor(renderer, q, G) {
+    this.r = renderer; this.q = q; this.fsq = new FullScreenQuad(); this.scale = 1; const rev = (this.rev = renderer.capabilities.reversedDepthBuffer); this.main = new Frame(renderer, q.msaa); this.mips = Array.from({ length: 5 }, () => hdr()); this.ups = Array.from({ length: 4 }, () => hdr())
+    this.Z = `uniform float uNear, uFar; float viewZ(float d){ return ${rev ? 'uNear * uFar / (d * (uFar - uNear) + uNear)' : 'uNear * uFar / (uFar - d * (uFar - uNear))'}; } bool isSky(float d){ return ${rev ? 'd <= 1e-7' : 'd >= 0.9999999'}; }`; this.nf = { uNear: { value: 0.1 }, uFar: { value: 30000 } }; this.ray = { uRay: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] }, uFwd: { value: new THREE.Vector3() } }
+    this.mAir = mat({ ...this.nf, ...this.ray, tC: null, tD: null, tSky: G.tSky, tShade: G.tShade, uSunDir: G.uSunDir, uSunCol: G.uSunCol, uAmb: G.uAmb, uCamPos: G.uCamPos, uTime: G.uTime, uFlash: G.uFlash, uFog: new THREE.Vector4(), uAir: new THREE.Vector4(1, 0, 0, 0) }, `
+      varying vec2 vUv; uniform sampler2D tC, tD, tSky, tShade; ${this.Z} uniform vec3 uSunDir, uSunCol, uAmb, uCamPos, uRay[3], uFwd; uniform vec4 uFog, uAir; /* fog: thickness, top, softness, storm. air: haze */ uniform float uTime, uFlash; ${SKY_LOOKUP} ${NOISE}
+      float thick(vec3 p){ float n = 0.65 + 0.7 * vn(p.xz * 0.011 + uTime * 0.013) + 0.3 * vn(p.xz * 0.043 - uTime * 0.02); return uFog.x * exp(-max(p.y - uFog.y - 9.0 * (n - 1.0), 0.0) / uFog.z) * mix(1.0, n, 0.7) + uFog.w * 0.0006; }
+      void main(){
+        float d = texture2D(tD, vUv).x; vec3 ray = uRay[0] + uRay[1] * vUv.x + uRay[2] * vUv.y, dir = normalize(ray); bool sky = isSky(d); float t = sky ? 30000.0 : viewZ(d) / max(dot(dir, uFwd), 1e-3); vec3 c = texture2D(tC, vUv).rgb, p = uCamPos + dir * t; float mu = max(dot(dir, uSunDir), 0.0);
+        // clean mountain air: blue haze gathers with distance, thicker in the valley
+        vec3 hz = texture2D(tSky, skyUv(normalize(vec3(dir.x, max(dir.y, 0.03), dir.z)))).rgb; float H = 1300.0, a = exp(-uCamPos.y / H), b = exp(-p.y / H), dy = p.y - uCamPos.y, od = abs(dy) > 1.0 ? (a - b) / dy * H : a; if (!sky) { vec3 ex = exp(-vec3(1.9e-5, 3.2e-5, 6.2e-5) * uAir.x * od * t * 1.7); c = c * ex + hz * (1.0 - ex); }
+        // fog and rain, walked through step by step so hills and trees cut beams into it
+        if (uFog.x + uFog.w > 0.0) { float end = min(t, 5000.0), j = ign(gl_FragCoord.xy), T = 1.0, prev = 0.0; vec3 s = vec3(0.0), sc = uSunCol * (0.035 + 0.5 * pow(mu, 8.0) + 1.1 * pow(mu, 60.0)), am = uAmb * mix(0.5, 0.38, smoothstep(0.0, 0.5, uFog.w)) + vec3(0.9, 0.95, 1.1) * uFlash * 0.6; const int N = ${q.steps}; for (int i = 0; i < N; i++) { float k = (float(i) + j) / float(N), x = end * k * k; float st = end * (pow((float(i) + 1.0) / float(N), 2.0) - pow(float(i) / float(N), 2.0)); vec3 q = uCamPos + dir * x; float e = exp(-thick(q) * st); vec2 sh = max(abs(q.x), abs(q.z)) < 2040.0 ? textureLod(tShade, (q.xz + 2048.0) / 4096.0, 0.0).rg : vec2(1.0); s += T * (1.0 - e) * (am + sc * sh.r * sh.g); T *= e; } if (sky) T *= exp(-uFog.w * 0.0011 * 16000.0 * (1.0 - smoothstep(0.0, 0.5, dir.y))); c = c * T + s; }
+        gl_FragColor = vec4(min(c, vec3(80.0)), sky ? 1e5 : t); }`)
+    this.mDown = mat({ t: null, uPx: new THREE.Vector2(), uFirst: 0, uKnee: 1 }, `varying vec2 vUv; uniform sampler2D t; uniform vec2 uPx; uniform float uFirst, uKnee; vec3 S(vec2 o){ vec3 c = texture2D(t, vUv + o * uPx).rgb; if (uFirst > 0.5) { float l = max(c.r, max(c.g, c.b)) * uKnee; c *= smoothstep(0.9, 3.0, l); c /= 1.0 + l * 0.08; } return c; }
+      void main(){ gl_FragColor = vec4(S(vec2(0.0)) * 0.25 + (S(vec2(1.,1.)) + S(vec2(-1.,1.)) + S(vec2(1.,-1.)) + S(vec2(-1.,-1.))) * 0.125 + (S(vec2(2.,0.)) + S(vec2(-2.,0.)) + S(vec2(0.,2.)) + S(vec2(0.,-2.))) * 0.0625, 1.0); }`)
+    this.mUp = mat({ a: null, b: null, uPx: new THREE.Vector2() }, 'varying vec2 vUv; uniform sampler2D a, b; uniform vec2 uPx; void main(){ vec3 s = texture2D(b, vUv).rgb * 4.0; for (int i = -1; i <= 1; i += 2) { s += (texture2D(b, vUv + vec2(float(i), 0.0) * uPx).rgb + texture2D(b, vUv + vec2(0.0, float(i)) * uPx).rgb) * 2.0; s += texture2D(b, vUv + vec2(float(i), 1.0) * uPx).rgb + texture2D(b, vUv + vec2(float(i), -1.0) * uPx).rgb; } gl_FragColor = vec4(texture2D(a, vUv).rgb + s / 16.0, 1.0); }')
+    // wet, fade, hurt, blur (0..1), and night glass
+    this.wb = { value: new THREE.Vector3(1, 1, 1) }; this.view = { fade: 0, wet: 0, hurt: 0, flash: 0, dof: 0, focus: 5, dark: 0, still: 0 }
+    this.mOut = mat({ ...this.nf, tC: null, tB: this.ups[0].texture, tD: null, uExp: 1, uAspect: 1.78, uTime: G.uTime, uPx: new THREE.Vector2(), uA: new THREE.Vector4(), uB: new THREE.Vector4(), uSun: new THREE.Vector4(), uSunCol: G.uSunCol }, `
+      varying vec2 vUv; uniform sampler2D tC, tB, tD; ${this.Z} uniform float uExp, uAspect, uTime; uniform vec2 uPx; uniform vec4 uA, uB, uSun; uniform vec3 uSunCol; ${NOISE} ${FILM}
+      void main(){
+        vec2 u = vUv, p = (vUv - 0.5) * vec2(uAspect, 1.0) * 2.0; float r2 = dot(p, p);
+        if (uA.y > 0.003) { vec2 g = p * 3.4, id = floor(g), o = h42(id).xy * 0.6 + 0.2, q = fract(g) - o; float life = fract(h21(id + 3.0) + uTime * 0.11), rr = 0.14 * h21(id + 7.0) * (1.0 - life) * uA.y + 1e-4; u += q * (1.0 - smoothstep(rr * 0.4, rr, length(q))) * 0.2; }
+        vec2 ab = (u - 0.5) * r2 * 0.00035; vec3 c = vec3(texture2D(tC, u + ab).r, texture2D(tC, u).g, texture2D(tC, u - ab).b);
+        vec3 bx = (texture2D(tC, u + vec2(uPx.x, 0.0)).rgb + texture2D(tC, u - vec2(uPx.x, 0.0)).rgb + texture2D(tC, u + vec2(0.0, uPx.y)).rgb + texture2D(tC, u - vec2(0.0, uPx.y)).rgb) * 0.25; c = clamp(c + (c - bx) * 0.35, min(c, bx) * 0.9, max(c, bx) * 1.1 + 0.001);
+        // focus: a cheap ring blur for whatever is nearer or further than the eye is set
+        if (uB.x > 0.0) { float z = texture2D(tC, u).a, coc = clamp(uB.x * abs(1.0 / max(z, 0.2) - 1.0 / uB.y), 0.0, 1.0) * 0.012; if (coc > 0.0008) { float a0 = ign(gl_FragCoord.xy) * 6.28; vec3 s = c; for (int i = 0; i < 12; i++) { float a = a0 + float(i) * 2.4, r = sqrt((float(i) + 0.5) / 12.0) * coc; s += texture2D(tC, u + vec2(cos(a) / uAspect, sin(a)) * r).rgb; } c = s / 13.0; } }
+        vec3 bl = texture2D(tB, u).rgb; c += bl * 0.05;
+        if (uSun.w > 0.0) { float seen = 0.0; for (int i = 0; i < 8; i++) { float a = float(i) * 0.785; seen += isSky(texture2D(tD, uSun.xy + vec2(cos(a) / uAspect, sin(a)) * 0.007).x) ? 0.125 : 0.0; } seen *= uSun.w; if (seen > 0.0) { vec2 s = (uSun.xy - 0.5) * vec2(uAspect, 1.0) * 2.0, q = p - s; float l = length(q); c += uSunCol * seen * (0.012 / (l * l * 5.0 + 0.05) + 0.012 * exp(-l * 1.6)); } }
+        c *= uExp * (1.0 + uB.z * 2.0) * mix(1.0, 1.0 / (1.0 + r2 * 0.16), 0.8); float hv = smoothstep(0.35, 1.7, sqrt(r2)) * uA.z; c = mix(c, vec3(dot(c, vec3(0.3, 0.6, 0.1))) * vec3(0.75, 0.32, 0.28), hv * 0.75) * (1.0 - hv * 0.55); c *= 1.0 - uB.w * smoothstep(0.1, 1.6, sqrt(r2));
+        c = grade(c, h21(vUv * 917.0 + fract(uTime) * 31.0)); gl_FragColor = vec4(c * (1.0 - uA.x), 1.0); }`)
+    this.mOut.uniforms.uWB = this.wb; this.exposure = 1; this.fog = [0, 700, 30, 0]; this.haze = 1; this.t = new THREE.Vector3(); this.sunSeen = 1
+  }
+  // q.px is a pixel budget, so a big window costs no more than a small one; scale moves within it
+  setSize(w, h) { this.W = w; this.H = h; this.base = Math.min(2, Math.sqrt(this.q.px / (w * h))); this.applyScale() }
+  applyScale() { const k = this.base * this.scale, w = Math.max(16, Math.round((this.W * k) / 8) * 8), h = Math.max(16, Math.round((this.H * k) / 8) * 8); this.main.size(w, h); this.w = w; this.h = h; this.mips.forEach((m, i) => m.setSize(Math.max(2, w >> (i + 1)), Math.max(2, h >> (i + 1)))); this.ups.forEach((m, i) => m.setSize(Math.max(2, w >> (i + 1)), Math.max(2, h >> (i + 1)))) }
+  pass(m, target) { this.fsq.material = m; this.r.setRenderTarget(target); this.fsq.render(this.r) }
+  rays(cam) { const e = cam.matrixWorld.elements, ty = Math.tan((cam.fov * Math.PI) / 360) / cam.zoom, tx = ty * cam.aspect, R = this.ray.uRay.value; R[1].set(e[0], e[1], e[2]).multiplyScalar(2 * tx); R[2].set(e[4], e[5], e[6]).multiplyScalar(2 * ty); this.ray.uFwd.value.set(-e[8], -e[9], -e[10]); R[0].copy(this.ray.uFwd.value).addScaledVector(R[1], -0.5).addScaledVector(R[2], -0.5); this.nf.uNear.value = cam.near; this.nf.uFar.value = cam.far }
+  // the scene through the air, into frame f
+  shoot(scene, cam, f, overlay) { const r = this.r, A = this.mAir.uniforms; r.setRenderTarget(f.scene); r.render(scene, cam); this.rays(cam); A.tC.value = f.scene.texture; A.tD.value = f.scene.depthTexture; A.uFog.value.set(...this.fog); A.uAir.value.x = this.haze; this.pass(this.mAir, f.air); if (overlay) { const ac = r.autoClear; r.autoClear = false; r.setRenderTarget(f.air); r.render(overlay, cam); r.autoClear = ac } }
+  bloom(f) { let src = f.air; this.mips.forEach((m, i) => { const x = this.mDown.uniforms; x.t.value = src.texture; x.uPx.value.set(1 / src.width, 1 / src.height); x.uFirst.value = i ? 0 : 1; x.uKnee.value = this.exposure; this.pass(this.mDown, m); src = m }); for (let i = 3; i >= 0; i--) { const x = this.mUp.uniforms, b = i === 3 ? this.mips[4] : this.ups[i + 1]; x.a.value = this.mips[i].texture; x.b.value = b.texture; x.uPx.value.set(1 / b.width, 1 / b.height); this.pass(this.mUp, this.ups[i]) } }
+  finish(cam, target = null) { const f = this.main, v = this.view, o = this.mOut.uniforms; this.bloom(f); this.rays(cam); o.tC.value = f.air.texture; o.tD.value = f.scene.depthTexture; o.uExp.value = this.exposure; o.uAspect.value = this.W / this.H; o.uPx.value.set(1 / this.w, 1 / this.h); o.uA.value.set(v.fade, v.wet, v.hurt, 0); o.uB.value.set(v.dof, v.focus, v.flash, v.dark); this.t.copy(this.sunPos).multiplyScalar(1000).add(cam.position).project(cam); const k = this.sunPos.dot(this.ray.uFwd.value); o.uSun.value.set(this.t.x * 0.5 + 0.5, this.t.y * 0.5 + 0.5, k, k > 0 && Math.abs(this.t.x) < 1.1 && Math.abs(this.t.y) < 1.1 ? this.sunSeen : 0); this.pass(this.mOut, target); this.r.setRenderTarget(null) }
+}

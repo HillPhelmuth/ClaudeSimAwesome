@@ -16,6 +16,7 @@ import { addZone, tickZones } from './zones.js'
 
 export const TICK = 1 / 60
 export const DIFFS = { easy: { name: 'Squire', hp: 0.72, dmg: 0.65, scrap: 1.15 }, normal: { name: 'Keeper', hp: 1, dmg: 1, scrap: 1 }, hard: { name: 'Hollow', hp: 1.35, dmg: 1.35, scrap: 0.95 } }
+const CROWD = 0.07, BOSSES = new Set(['battery', 'crab', 'colossus'])
 export const IDLE = { mx: 0, mz: 0, yaw: 0, pitch: 0 }
 
 // The whole game state. No rendering, no clock, no browser: same seed + same inputs = same result.
@@ -82,8 +83,12 @@ export class World {
 
   // --- waves ---
   get waveCount() { return this.endless ? Infinity : this.map.waves.length }
-  waveDef(i) { return this.endless ? endlessWave(this, i) : this.map.waves[i] }
-  hpScale(i) { return this.diff.hp * (1 + 0.085 * i + (this.endless ? 0.012 * i * i : 0)) }
+  // Later waves bring more of everything but bosses, in the same time, to match how many towers fit on a map.
+  waveDef(i) {
+    const k = 1 + CROWD * i, rows = this.endless ? endlessWave(this, i) : this.map.waves[i]
+    return rows?.map(([type, n, spawn, start = 0, gap = 1]) => (BOSSES.has(type) ? [type, n, spawn, start, gap] : [type, Math.round(n * k), spawn, start, gap * n / Math.round(n * k)]))
+  }
+  hpScale(i) { return this.diff.hp * (1 + 0.12 * i + (this.endless ? 0.012 * i * i : 0)) }
   startWave() {
     const def = this.waveDef(this.wave)
     this.queue = []
@@ -135,7 +140,7 @@ export class World {
   lose() { if (this.phase === 'lost') return; this.phase = 'lost'; this.emit('lost', { wave: this.wave + 1 }) }
 
   // The defense limit grows every wave, so scrap keeps its worth to the end.
-  get duMax() { return this.map.du + Math.min(30, (this.map.def.duGrow ?? 2) * this.wave) }
+  get duMax() { return this.map.du + Math.min(80, (this.map.def.duGrow ?? 4) * this.wave) }
   command(i, c) { const h = this.heroes[i]; if (this.map.shifting && ['place', 'move', 'undo', 'redo', 'sell', 'pack', 'ready'].includes(c.type)) { this.emit('deny', { why: 'The map is shifting', pos: h.pos }); return false } return COMMANDS[c.type]?.(this, h, c) ?? false }
 
   step(inputs = []) {

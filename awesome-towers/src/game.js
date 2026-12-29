@@ -2,7 +2,7 @@ import { play, score, setListener, settings, applyVolumes, resume } from './audi
 import { CLASSES, CLASS_IDS } from './content/classes.js'
 import { ENEMIES } from './content/enemies.js'
 import { ITEMS } from './content/items.js'
-import { TOWERS, towersFor } from './content/towers.js'
+import { TOWERS, towerStats, towersFor } from './content/towers.js'
 import { Input } from './input.js'
 import { mapById } from './maps/index.js'
 import { grappleTarget } from './render/props.js'
@@ -186,12 +186,13 @@ export class Game {
   snapshot() {
     const w = this.w, h = w.heroes[0], g = this.view.view.ghost, t = this.look, boss = w.enemies.find((e) => e.def.boss), lever = w.map.hazards.find((z) => z.lever && z.state === 'ready' && dist(h.pos, z.lever) < 2.6)
     const list = towersFor(h.cls, CLASSES), near = !t && w.towers.find((x) => (x.hp < x.maxHp || x.disabled > 0) && x.carried == null && dist(x.pos, h.pos) < 4)
-    const info = (x) => x && { id: x.id, name: x.def.name, act: x.def.act, tip: x.def.tip, hp: x.hp / x.maxHp, off: x.disabled, over: x.over, building: x.building, type: x.type, back: Math.round(x.spent * (w.phase === 'build' ? 1 : 0.5 * x.hp / x.maxHp)), hybrid: !!x.def.hybrid, near: dist(x.pos, h.pos) < 5.5 }
+    const info = (x) => x && { id: x.id, name: x.def.name, act: x.def.act, tip: x.def.tip, hp: x.hp / x.maxHp, off: x.disabled, over: x.over, building: x.building, type: x.type, stats: towerStats(x.type, { rate: x.over > 0 ? 2 : 1, lit: x.flame > 0 }), back: Math.round(x.spent * (w.phase === 'build' ? 1 : 0.5 * x.hp / x.maxHp)), hybrid: !!x.def.hybrid, near: dist(x.pos, h.pos) < 5.5 }
     return {
       mode: this.mode, phase: w.phase, wave: w.wave + 1, waves: w.endless ? null : w.map.waves.length, left: w.queue.length + w.enemies.length, total: w.waveTotal, scrap: Math.floor(w.scrap), du: w.du, duMax: w.duMax, shifting: w.map.shifting > 0, layout: w.map.layout.name, layoutDesc: w.map.layout.desc,
       core: w.core.hp / w.core.maxHp, coreHit: w.core.hitT > 0, hero: { cls: h.cls, hp: h.hp, max: h.maxHp, dead: h.dead, respawn: h.respawn, cdQ: h.cdQ, cdR: h.cdR, cdB: h.cdB, cdA: h.cdA, dashes: h.dashes, items: h.items, perch: !!h.perch, latch: !!h.latch, swapCd: h.swapCd, repair: h.repair && !(w.towers.find((x) => x.id === h.repair.id)?.building > 0) ? h.repair.t : null },
       towers: list.map((id) => ({ id, name: TOWERS[id].name, cost: TOWERS[id].cost, can: w.scrap >= TOWERS[id].cost && w.du + TOWERS[id].du <= w.duMax + 2 })), pick: this.pick, moving: this.moving?.type ?? null,
-      ghost: g && { ok: g.ok, why: g.why, name: TOWERS[g.type].name, tip: TOWERS[g.type].tip, act: TOWERS[g.type].act, fuse: g.fuse ? { name: TOWERS[g.fuse.r.to].name, act: TOWERS[g.fuse.r.to].act, tip: TOWERS[g.fuse.r.to].tip } : null, keep: g.keep },
+      sel: (this.pick || this.moving) && { name: TOWERS[this.moving?.type ?? this.pick].name, stats: towerStats(this.moving?.type ?? this.pick), surf: TOWERS[this.moving?.type ?? this.pick].surf },
+      ghost: g && { ok: g.ok, why: g.why, name: TOWERS[g.type].name, tip: TOWERS[g.type].tip, act: TOWERS[g.type].act, stats: towerStats(g.type), fuse: g.fuse ? { stats: towerStats(g.fuse.r.to), name: TOWERS[g.fuse.r.to].name, act: TOWERS[g.fuse.r.to].act, tip: TOWERS[g.fuse.r.to].tip } : null, keep: g.keep },
       look: info(t), near: info(near), lever: lever && { name: lever.name, tip: lever.tip }, boss: boss && { name: boss.def.name, hp: boss.hp / boss.maxHp, ward: false, parts: boss.weak.filter((x) => !x.dead).length, partMax: boss.weak.length, tip: boss.def.tip },
       hazards: w.map.hazards.map((z) => ({ id: z.id, name: z.name, tip: z.tip, state: z.state, cool: z.state === 'cooling' ? z.t : 0 })), next: w.phase === 'build' ? summary(w) : null, offer: w.offer, toasts: this.toasts, stats: w.stats, owned: [...w.owned], gained: w.gained, undo: w.undo.length, redo: w.redo.length, difficulty: w.difficulty, endless: w.endless, map: w.map.name, mapId: w.map.id, core7: dist(h.pos, w.core.pos) < 7, pad: this.input.usingPad, waveIndex: w.wave,
     }

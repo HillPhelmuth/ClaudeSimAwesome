@@ -1,0 +1,50 @@
+// Your partner on the glass. Knows what a trained man could know: reads wind a little wrong, sees where shots go, warns of trouble.
+import { Person } from './person.js'
+import { clamp, lerp, wrapPi } from './noise.js'
+import { MIL } from './arms.js'
+import { background } from './hearing.js'
+
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], word = (n) => NUM[n] ?? String(n), COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west']
+export const compass = (yaw) => COMPASS[((Math.round((yaw / Math.PI) * 4) % 8) + 8) % 8]
+const FACE = ['young, clean shaven', 'young, fair', 'stubble, forties', 'grey beard', 'old, clean shaven', 'old, grey moustache', 'thirties, clean shaven', 'forties, clean shaven'], DOES = { smoke: 'smoking', work: 'working', sit: 'sitting', sit2: 'sitting', ground: 'sitting on the floor', idle: 'standing about', idle2: 'standing about', wary: 'looking around' }
+export class Spotter {
+  constructor(world, player, level = 'spotter') {
+    this.w = world; this.P = player; this.level = level; const p = player.p, s = Math.sin(player.yaw), c = Math.cos(player.yaw); this.man = new Person(world, { p: [p[0] - c * 1.5, 0, p[2] - s * 1.5], yaw: player.yaw, side: 'friend', outfit: 'sniper', gun: 'none', body: 'b', face: 2, camo: 2, role: 'mate' }); this.man.hold = 'glass'; Object.assign(this.man, { kind: 'mate', slot: 1, hard: 0.35, suit: player.suit, plants: 0 }); world.prey.push(this.man); this.queue = []; this.next = 0; this.done = new Map(); this.path = 0; this.last = null; this.warned = 0 }
+  // the same thing is not said twice within `again` seconds
+  say(text, { id = text, again = 0, urgent = false, wait = 0 } = {}) { const t = this.w.t; if (again && t - (this.done.get(id) ?? -1e9) < again) return false; this.done.set(id, t); const q = { text, at: t + wait, urgent }; if (urgent) this.queue.unshift(q); else this.queue.push(q); return true }
+  update(dt) {
+    const w = this.w, P = this.P, m = this.man, t = w.t; if (this.queue.length && t > this.next) { const i = this.queue.findIndex((q) => q.at <= t); if (i >= 0) { const [q] = this.queue.splice(i, 1); this.next = t + 0.7 + q.text.length * 0.045; w.emit({ k: 'say', text: q.text, urgent: q.urgent, p: m.eye(), from: 'mate' }) } } if (this.queue.length > 5) this.queue.length = 5; if (this.asked !== undefined && t > this.next && !this.queue.some((q) => q.at < t + 1.2)) { this.asked = undefined; this.answer() }
+    m.update(dt); if (!m.up) return; const d = Math.hypot(m.p[0] - P.p[0], m.p[2] - P.p[2]), c = Math.cos(P.yaw), s = Math.sin(P.yaw), at = [P.p[0] - c * 1.35 - s * 0.25, P.p[2] - s * 1.35 + c * 0.25]; this.path -= dt
+    if ((d > 4.5 || (P.speed < 0.1 && Math.hypot(m.p[0] - at[0], m.p[2] - at[1]) > 1.1)) && this.path <= 0) { this.path = d > 12 ? 1.6 : 1; const g = P.stance === 'prone' && d < 14 ? 'crawl' : P.stance === 'kneel' && d < 25 ? 'sneak' : d > 9 || P.speed > 2.6 ? 'run' : 'walk'; if (g === 'crawl') m.stance = 'prone'; m.go(at[0], at[1], g) } if (!m.moving) { m.stance = P.stance === 'prone' ? 'prone' : P.stance === 'stand' ? 'stand' : 'kneel'; m.want = P.yaw; m.hold = P.speed < 0.3 ? 'glass' : 'none'; m.look = [0, P.stance === 'prone' ? 0.15 : 0] } if (d > 160) { m.p = [at[0], w.nav.ground(at[0], at[1]), at[1]]; m.halt() } m.suit = P.suit; m.plants = P.plants
+    if (w.tick % 30 === 0) this.warn()
+  }
+  warn() {
+    const w = this.w, P = this.P, t = w.t; if (P.watched > 0.32) this.say(P.speed > 0.2 ? 'Stop. Someone is looking this way.' : 'Eyes on us. Do not move.', { id: 'eyes', again: 25, urgent: true }); P.watched = Math.max(0, (P.watched ?? 0) - 0.12)
+    for (const S of w.squads) for (const T of S.teams) for (const m of T.men) if (m.up) { const d = Math.hypot(m.p[0] - P.p[0], m.p[2] - P.p[2]); if (d < 320 && t - (T.told ?? -99) > 45 && w.T.sees(P.eye(), m.eye())) { T.told = t; this.say(`Men on foot, ${this.side(m.p)}, ${this.round(d)} metres. Coming our way.`, { urgent: true }) } }
+    for (const d of w.dogs) if (!d.unseen && (d.mode === 'track' || d.mode === 'hot')) { const r = Math.hypot(d.p[0] - P.p[0], d.p[2] - P.p[2]); if (r < 380) this.say(d.mode === 'hot' && r < 60 ? 'The dog has us. Put a round beside it, then run.' : `They have a dog on our trail, ${this.side(d.p)}, ${this.round(r)} metres. Cross water, or get downwind of it.`, { id: d.mode === 'hot' ? 'dogclose' : 'dog', again: 60, urgent: true }) }
+    if (P.S.hr > 115 && P.scoped) this.say('Your heart is racing. Give it a moment.', { id: 'hr', again: 70 }); if (P.S.rest === 'none' && P.scoped && P.S.t - P.S.moved > 2) this.say('You have nothing to rest on. Lie down, or lean on something.', { id: 'rest', again: 90 })
+  }
+  round(d) { const k = d > 500 ? 50 : d > 150 ? 25 : 10; return Math.round(d / k) * k }
+  side(p) { const P = this.P, a = wrapPi(Math.atan2(p[0] - P.p[0], -(p[2] - P.p[2])) - P.yaw), n = Math.abs(a); return n < 0.25 ? 'dead ahead' : n > 2.5 ? 'behind us' : `${a > 0 ? 'right' : 'left'}${n < 0.9 ? ', front' : n > 1.7 ? ', rear' : ''}` }
+  err(k) { return 1 + (this.w.R() * 2 - 1) * k }
+  distance(d) { return this.P.has('laser') && this.w.env.rain < 0.3 && this.w.env.fog < 0.004 ? Math.round(d) : Math.round((d * this.err(0.05)) / 5) * 5 }
+  // asked for help with whatever the rifle points at
+  ask() { this.asked = this.w.t }
+  // he finishes his sentence first, then looks where the rifle points
+  answer() {
+    const w = this.w, P = this.P, F = P.frame(), T = w.aimed(P.eye(), F.f, P.scoped ? 0.012 : 0.05); if (!T) { const h = w.T.hit(P.eye(), F.f, 2500); if (h === Infinity) return this.say('Show me what you are looking at.'); return this.wind(P.eye().map((v, i) => v + F.f[i] * h), this.distance(h), F) } const d = this.distance(T.d); if (T.who) this.say(this.describe(T.who)); this.wind(T.p, d, F, T)
+  }
+  describe(m) { const hat = m.outfit === 'officer' ? 'Officer. Peaked cap' : m.outfit === 'radioman' ? 'Radio operator' : m.role === 'worker' ? 'Civilian. Leave him' : m.role === 'gunner' ? 'Machine gunner' : m.outfit === 'crew' ? 'Gun crew' : 'Soldier', far = Math.hypot(m.p[0] - this.P.p[0], m.p[2] - this.P.p[2]), face = far < 760 && this.w.env.fog < 0.006 && (this.w.env.hour < 19.4 || far < 300) ? `, ${FACE[m.face]}` : ''; if (this.level === 'guided' && m.role === 'vip') return `${hat}${face}. That is our man.`; return `${hat}${face}, ${m.moving ? 'walking' : (DOES[m.act] ?? 'standing')}.` }
+  wind(p, d, F, T = null) {
+    const w = this.w, P = this.P, x = w.meanWind(P.eye(), p, F.r) * this.err(0.16), n = Math.abs(x), k = Math.max(0, Math.round(n * 2) / 2), g = w.wind.gust * n, txt = n < 0.4 ? 'No wind to speak of' : `Wind ${x > 0 ? 'left to right' : 'right to left'}, ${k} ${k === 1 ? 'metre' : 'metres'} a second${g > 0.9 ? `, gusting ${Math.round(n + g)}` : ''}`; this.say(`${d} metres. ${txt}.`); if (this.level === 'guided') { const s = this.solution(d, x, p); if (s) this.say(s.text) } void T }
+  // finished correction for the scope in use: clicks and hold
+  solution(d, x, p) { const P = this.P, G = P.G, rows = G.card(this.w.env, P.p[1], 1300), look = Math.atan2(p[1] - P.eye()[1], Math.max(1, Math.hypot(p[0] - P.p[0], p[2] - P.p[2]))), flat = d * Math.cos(look), i = rows.findIndex((r) => r.range >= flat); if (i < 0) return { text: 'Too far for that load.' }; const b = rows[i], a = rows[Math.max(0, i - 1)], u = a === b ? 0 : (flat - a.range) / (b.range - a.range), up = lerp(a.up, b.up, u), dr = lerp(a.drift, b.drift, u), wd = lerp(a.wind, b.wind, u) * x + dr, U = G.scope.unit === 'mil' ? 1 : MIL / (Math.PI / 10800), e = Math.round(up * U * 10) / 10, h = Math.round(Math.abs(wd * U) * 10) / 10; return { up: e, side: -Math.sign(wd) * h, text: `Dial ${e.toFixed(1)} up. ${h < 0.1 ? 'Hold centre' : `Hold ${h.toFixed(1)} ${wd > 0 ? 'left' : 'right'}`}.` } }
+  // where that one went
+  call(s) {
+    const t = this.w.t, seen = s.path?.length > 14, U = this.P.G.scope.unit === 'mil' ? 1 : 1 / 0.290888, f = (v) => { const q = Math.abs(v) * U, k = Math.round(q * (U > 1 ? 1 : 10)) / (U > 1 ? 1 : 10); return k === 0.5 ? 'half a mil' : `${k} ${U > 1 ? 'minutes' : k === 1 ? 'mil' : 'mils'}` }, wait = 0.5 + this.w.R() * 0.5; this.last = s; const h = s.hits.find((q) => q.who), pl = s.hits.find((q) => q.part); if (h) { if (h.armour) return this.say('Hit, but his plate stopped it. Again.', { wait, urgent: true }); return this.say(h.out === 'dead' ? 'Hit. He is down.' : h.out === 'down' ? 'Hit. He is down but moving.' : `Hit him in the ${h.zone}. Still up.`, { wait, urgent: true }) } if (pl) return this.say('Hit.', { wait, urgent: true }); if (!s.target || !s.miss) return seen && this.say('Did not see that one land.', { wait })
+    const m = s.miss, e = lerp(0.03, 0.09, clamp(s.target.d / 1200)), r = m.right + (this.w.R() - 0.5) * e, u = m.up + (this.w.R() - 0.5) * e; if (Math.abs(r) > 7 || Math.abs(u) > 7) return this.say('Way off. Check your knobs.', { wait, urgent: true }); const parts = []; if (Math.abs(u) > 0.07) parts.push(`${u > 0 ? 'high' : 'low'} ${f(u)}`); if (Math.abs(r) > 0.07) parts.push(`${r > 0 ? 'right' : 'left'} ${f(r)}`); this.say(parts.length ? `Miss. ${parts.join(', ')}.` : 'Miss. By a hair.', { wait, urgent: true }); if (this.level === 'guided' && parts.length) { const c = this.P.G.scope.click / MIL, n = (v) => Math.round(Math.abs(v) / c); this.say(`Come ${u > 0 ? 'down' : 'up'} ${word(n(u))} clicks, ${r > 0 ? 'left' : 'right'} ${word(n(r))}.`, { wait }) } void t }
+  // is there something loud enough to hide a shot now?
+  masked(at) { return background(this.w, at, this.w.t) }
+  struck() { const m = this.man; if (!m.up) return; m.wounds.length < 2 && this.say('I am hit! It is not bad. Keep going.', { urgent: true, id: 'hit', again: 60 }); m.stun = 1 }
+  meets(a, d, len) { const m = this.man, w = [m.p[0] - a[0], m.p[1] + (m.stance === 'prone' ? 0.15 : 0.8) - a[1], m.p[2] - a[2]], s = clamp(w[0] * d[0] + w[1] * d[1] + w[2] * d[2], 0, len); return Math.hypot(...w.map((v, i) => v - d[i] * s)) < 0.16 }
+}

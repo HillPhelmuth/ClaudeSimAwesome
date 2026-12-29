@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { CLASSES, CLASS_IDS } from '../content/classes.js'
 import { ENEMIES } from '../content/enemies.js'
 import { ITEMS, ITEM_IDS } from '../content/items.js'
-import { RECIPES, TOWERS, towersFor } from '../content/towers.js'
+import { RECIPES, TOWERS, towerStats, towersFor } from '../content/towers.js'
 import { MAPS } from '../maps/index.js'
 import { DIFFS } from '../sim/world.js'
+import { num } from './format.js'
 import { Key } from './Hud.jsx'
 import { drawMini } from './minimap.js'
 import { ITEM_ART } from './thumbs.js'
@@ -38,10 +39,14 @@ export function MapPanel({ s, game, thumbs, onClose }) {
     <h3>{s.layout}</h3><p>{s.layoutDesc}</p><h3>Set these off</h3><ul className="plain">{s.hazards.map((z) => <li key={z.id}><b>{z.name}</b> {z.tip}</li>)}</ul><h3>Enemies</h3><ul className="foes">{seen.map((t) => <li key={t}><img src={thumbs[t]} alt="" /><div><b>{ENEMIES[t].name}</b> {ENEMIES[t].tip}</div></li>)}</ul></div></div></div>
 }
 export const Fusions = ({ thumbs }) => <div className="fusions">{RECIPES.map((r) => <div key={r.to}><img src={thumbs[r.a]} alt="" /><span>+</span><img src={thumbs[r.b]} alt="" /><span>=</span><img className="to" src={thumbs[r.to]} alt="" /><div><b>{TOWERS[r.to].name}</b><small>{TOWERS[r.a].name} and {TOWERS[r.b].name}</small><p>{TOWERS[r.to].tip} {TOWERS[r.to].act}</p></div></div>)}</div>
+const Towers = ({ thumbs }) => <table className="towers"><thead><tr><th>Tower</th><th>Cost</th><th>Damage</th><th>Fire rate</th><th>Range</th><th>DPS</th><th>Hits</th></tr></thead><tbody>{Object.keys(TOWERS).map((id) => {
+  const t = TOWERS[id], v = towerStats(id)
+  return <tr key={id} className={t.hybrid ? 'hy' : ''}><th><img src={thumbs[id]} alt="" />{t.name}</th><td>{t.cost}</td>{v.none ? <><td>–</td><td>–</td><td>–</td><td>–</td><td>{v.none}</td></> : <><td>{num(v.dmg)}</td><td>{v.perSec ? num(v.perSec) + '/s' : v.when}</td><td>{v.range ? v.range + ' m' : 'Contact'}</td><td>{v.dps ? num(v.dps) : '–'}</td><td>{v.hits}</td></>}</tr>
+})}</tbody></table>
 const KEYS = [['W A S D', 'Move'], ['Space', 'Jump, again in the air, hold to glide'], ['Shift', 'Dash'], ['C', 'Slam'], ['F', 'Grapple'], ['Mouse', 'Weapon and second attack'], ['Q  R', 'Abilities'], ['E', 'Repair, levers, build faster'], ['1 to 6', 'Pick a tower'], ['Wheel  T', 'Turn it'], ['Alt', 'Place without fusing'], ['V', 'Move a tower between waves'], ['X', 'Sell'], ['Z  Y', 'Undo, redo'], ['G', 'Start the wave'], ['H', 'Class and gear'], ['Tab', 'Map'], ['Esc', 'Pause']]
 export const Controls = () => <dl className="keys">{KEYS.map(([k, t]) => <div key={k}><dt>{k.split('  ').map((x) => <Key key={x}>{x}</Key>)}</dt><dd>{t}</dd></div>)}</dl>
 const Combos = [['Oil, then fire', 'Sustained burn that spreads along the floor'], ['Water, then cold', 'Freezes at once'], ['Frozen, then slam', 'Shatters and hurts everything around'], ['Water, then lightning', 'Conducts to everyone who is wet'], ['Burning, then water', 'Steam that blinds'], ['Frozen, then fire', 'Cracks armor']]
-export const Guide = ({ thumbs }) => <><h3>Controls</h3><Controls /><h3>Elements</h3><dl className="combos">{Combos.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><h3>Fusions</h3><p className="muted">Place the two towers next to each other.</p><Fusions thumbs={thumbs} /></>
+export const Guide = ({ thumbs }) => <><h3>Controls</h3><Controls /><h3>Elements</h3><dl className="combos">{Combos.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><h3>Towers</h3><p className="muted">DPS is damage per second to one enemy that takes every hit. Extra targets and burning come on top. A fusion costs what its two towers cost.</p><Towers thumbs={thumbs} /><h3>Fusions</h3><p className="muted">Place the two towers next to each other.</p><Fusions thumbs={thumbs} /></>
 
 export function Options({ opt, onChange, onWipe }) {
   const [sure, setSure] = useState(false), set = (k) => (v) => onChange({ ...opt, [k]: v })

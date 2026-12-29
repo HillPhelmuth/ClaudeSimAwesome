@@ -6,7 +6,7 @@ m.blurb = 'The water decides which way they come.'
 m.bounds = { min: [-33, -12, -33], max: [33, 22, 33] }
 m.killY = -10
 m.core = [0, 7, 0]; m.heroSpawn = [0, 7.1, 5]; m.heroYaw = 0
-m.du = 46; m.duGrow = 2; m.scrap = 480; m.water = -1.2
+m.du = 92; m.duGrow = 5; m.scrap = 720; m.water = -1.2
 // lower floor with two drains
 m.box([-20, -2, -20, 13, 0, -10], 'tile').box([13, -2, -20, 20, 0, -17], 'tile').box([19, -2, -17, 20, 0, -10], 'tile')
 m.box([-20, -2, -10, 20, 0, 11], 'tile')

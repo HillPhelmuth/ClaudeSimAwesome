@@ -137,6 +137,8 @@ nav a[aria-current='page'] {
   color: #fff;
 }
 .github {
+  display: flex;
+  align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
@@ -574,9 +576,15 @@ iframe {
     padding-top: 12px;
   }
 
+  /* Wide enough to start a second row, with room left for the GitHub icon. */
   nav {
-    order: 3;
-    width: 100%;
+    order: 1;
+    flex: 1 0 70%;
+  }
+
+  .github {
+    order: 2;
+    margin-right: -9px;
   }
 
   #random {
@@ -646,6 +654,22 @@ iframe {
     overflow: hidden;
     font-size: 16px;
     text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 385px) {
+  header {
+    column-gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 17px;
+  }
+
+  #random {
+    padding: 0 9px;
+    font-size: 14px;
   }
 }
 

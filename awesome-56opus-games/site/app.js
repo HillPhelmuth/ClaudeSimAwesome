@@ -42,6 +42,16 @@ const games = [
     colors: ['#ff7a1a', '#14161a'],
   },
   {
+    id: 'sniper',
+    title: 'Cold Bore',
+    genre: 'Sniper',
+    image: '/covers/sniper.webp',
+    description:
+      'Plan, pack and walk into an alpine valley. Measure the distance, read the wind, hide the shot under a noise, then get out while they hunt you.',
+    controls: 'Keyboard and mouse, or gamepad',
+    colors: ['#3b5631', '#ffffff'],
+  },
+  {
     id: 'snowboard',
     title: 'Awesome Snowboard',
     genre: 'Sports',

@@ -6,7 +6,7 @@ m.blurb = 'Three crossings over a chasm, one hall to hold.'
 m.bounds = { min: [-29, -12, -49], max: [29, 16, 45] }
 m.killY = -10
 m.core = [0, 0, 34]; m.heroSpawn = [0, 0.1, 26]; m.heroYaw = 0
-m.du = 38; m.duGrow = 1; m.scrap = 340
+m.du = 76; m.duGrow = 4; m.scrap = 540
 // ground
 m.box([-16, -2, -48, 28, 0, -4], 'cobble').box([-28, -2, 4, 28, 0, 44], 'cobble')
 m.box([17, -2, -4, 27, 0, 4], 'cobble')

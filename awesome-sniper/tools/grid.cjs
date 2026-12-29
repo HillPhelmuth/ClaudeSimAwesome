@@ -1,0 +1,3 @@
+// Several screenshots as one contact sheet. Usage: node tools/grid.cjs out.jpg columns width a.png b.png ...
+const sharp = require('sharp')
+;(async () => { const [out, cols, w, ...f] = process.argv.slice(2), C = +cols, W = +w, L = await Promise.all(f.map((n) => sharp(n).resize({ width: W }).png().toBuffer({ resolveWithObject: true }))), H = Math.max(...L.map((l) => l.info.height)); await sharp({ create: { width: C * (W + 4), height: Math.ceil(f.length / C) * (H + 4), channels: 3, background: '#111' } }).composite(L.map((l, i) => ({ input: l.data, left: (i % C) * (W + 4), top: Math.floor(i / C) * (H + 4) }))).jpeg({ quality: 88 }).toFile(out) })()

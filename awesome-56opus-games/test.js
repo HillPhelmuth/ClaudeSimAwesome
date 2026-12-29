@@ -53,6 +53,14 @@ const enter = {
     await frame.waitForFunction((z) => Math.abs(window.game.w.player.pos[2] - z) > 2, from)
     await frame.page().keyboard.up('KeyW')
   },
+  async sniper(frame) {
+    await frame.waitForFunction(() => window.game?.ready)
+    await button(frame, /The Range/).click()
+    await frame.locator('.go').click()
+    await frame.waitForFunction(() => window.game.state.mode === 'play' && !!document.pointerLockElement)
+    await frame.page().keyboard.press('KeyZ')
+    await frame.waitForFunction(() => window.game.w.player.stance === 'prone')
+  },
   async snowboard(frame) {
     await button(frame, /^Drop in/).click()
     await frame.waitForFunction(() => window.game.ui.get().screen !== 'menu')
@@ -187,6 +195,8 @@ try {
   await page.reload()
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
   assert(await fits(), 'library fits a phone')
+  const middle = (selector) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().top + el.offsetHeight / 2)
+  assert(Math.abs((await middle('.github')) - (await middle('nav'))) < 4, 'GitHub icon shares a row with the tabs')
   await shot('phone')
   await page.locator('article a').first().click()
   await page.waitForSelector('#exit')

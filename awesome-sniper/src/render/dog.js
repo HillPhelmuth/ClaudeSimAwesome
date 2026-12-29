@@ -1,0 +1,19 @@
+// The tracking dog: five meshes (trunk, head, upper leg, lower leg, tail) hinged by hand. x is forward, y up, z right; the ground is y = 0.
+import { clamp, lerp, smooth } from '../sim/noise.js'
+import { mesh } from './shapes.js'
+
+const TAN = [0.58, 0.43, 0.27], DARK = [0.1, 0.08, 0.065], CREAM = [0.8, 0.66, 0.47], ball = (c, h, t = TAN, t2 = null) => ({ k: 'ball', c, h, m: 'bark', t, t2 }), cone = (a, b, r, r2, t = TAN) => ({ k: 'cyl', a, b, r, r2, m: 'bark', t, n: 10 })
+const FRONT = [0.25, 0.49], HIND = [-0.3, 0.5], NECK = [0.27, 0.58], UP = 0.23, LOW = 0.275
+export const PARTS = {
+  dogTrunk: () => mesh([ball([0.19, 0.53, 0], [0.2, 0.158, 0.118], TAN, DARK), ball([-0.03, 0.535, 0], [0.29, 0.128, 0.108], TAN, DARK), ball([-0.27, 0.535, 0], [0.17, 0.14, 0.108], TAN, DARK), ball([0.24, 0.45, 0.075], [0.075, 0.12, 0.045]), ball([0.24, 0.45, -0.075], [0.075, 0.12, 0.045]), ball([-0.29, 0.46, 0.07], [0.1, 0.13, 0.05]), ball([-0.29, 0.46, -0.07], [0.1, 0.13, 0.05]), { k: 'ball', c: [0.1, 0.535, 0], h: [0.032, 0.16, 0.123], m: 'canvas', t: [0.06, 0.065, 0.045] }]),
+  dogHead: () => mesh([cone([-0.03, -0.03, 0], [0.17, 0.14, 0], 0.112, 0.072, TAN), ball([0.05, 0.075, 0], [0.13, 0.085, 0.07], DARK, DARK), ball([0.215, 0.17, 0], [0.095, 0.075, 0.07], TAN, DARK), cone([0.26, 0.155, 0], [0.4, 0.13, 0], 0.046, 0.031, DARK), ball([0.33, 0.115, 0], [0.075, 0.022, 0.028], CREAM), ball([0.408, 0.14, 0], [0.018, 0.016, 0.02], [0.02, 0.02, 0.02]), ...[-1, 1].flatMap((s) => [cone([0.18, 0.225, 0.042 * s], [0.165, 0.335, 0.05 * s], 0.034, 0.004, DARK), ball([0.283, 0.185, 0.043 * s], [0.011, 0.011, 0.011], [0.01, 0.006, 0.003])])]),
+  dogUpper: () => mesh([cone([0, 0.03, 0], [0, -UP, 0], 0.056, 0.031), ball([0, -UP, 0], [0.032, 0.032, 0.03])]), dogLower: () => mesh([cone([0, 0, 0], [0, -LOW + 0.03, 0], 0.03, 0.021), ball([0.022, -LOW + 0.018, 0], [0.05, 0.022, 0.03], CREAM)]), dogTail: () => mesh([cone([0, 0, 0], [-0.13, -0.1, 0], 0.036, 0.044, DARK), cone([-0.13, -0.1, 0], [-0.24, -0.3, 0], 0.044, 0.012, DARK)]),
+}
+const add = (p, a, x, b, y, c = p, z = 0) => p.map((v, i) => v + a[i] * x + b[i] * y + c[i] * z)
+export function pose(dog, T, k, put) {
+  const y = dog.yaw, v = dog.v, F0 = [Math.sin(y), 0, -Math.cos(y)], R = [Math.cos(y), 0, Math.sin(y)], p = dog.p, s = clamp(Math.atan2(T.height(p[0] + F0[0] * 0.35, p[2] + F0[2] * 0.35) - T.height(p[0] - F0[0] * 0.35, p[2] - F0[2] * 0.35), 0.7), -0.6, 0.6), turn = (f, u, a) => { const c = Math.cos(a), d = Math.sin(a); return [f.map((q, i) => q * c + u[i] * d), u.map((q, i) => q * c - f[i] * d)] }
+  const run = smooth(4, 5.6, v), gait = clamp(v / 1.4), ph = dog.phase, [F, U] = turn(F0, [0, 1, 0], s + run * Math.sin(ph) * 0.09), o = add(p, U, gait * Math.abs(Math.sin(ph)) * (0.018 + run * 0.05), F, 0), at = (q, z = 0) => add(o, F, q[0], U, q[1], R, z), M = (f, u, q) => [...f, 0, ...u, 0, ...R, 0, ...q, 1]
+  put('dogTrunk', k, M(F, U, o)); const bark = Math.max(0, 1 - (dog.w.t - dog.barked) * 5), [hf, hu] = turn(F, U, -dog.down * 0.95 + bark * 0.35 + Math.sin(ph) * 0.05 * gait); put('dogHead', k, M(hf, hu, at(NECK))); const [tf, tu] = turn(F, U, dog.mode === 'hot' ? -0.75 : -0.15 * gait + Math.sin(dog.w.t * 5) * 0.05); put('dogTail', k, M(tf, tu, at([-0.42, 0.57])))
+  // trot: opposite corners together. Gallop: the two in front, then the two behind
+  for (let i = 0; i < 4; i++) { const hind = i > 1, side = i % 2 ? 1 : -1, q = ph + lerp((i === 0 || i === 3 ? 0 : Math.PI), (hind ? Math.PI * 0.9 : 0) + side * 0.25, run), swing = Math.sin(q) * gait * lerp(0.42, 0.78, run), lift = Math.max(0, Math.cos(q)) * gait * lerp(0.75, 1.15, run), [f, u] = turn(F, U, swing + (hind ? 0.22 : -0.08)), h = at(hind ? HIND : FRONT, side * 0.078), knee = add(h, u, -UP, f, 0), [f2, u2] = turn(F, U, swing * 0.75 + (hind ? -0.24 : 0.07) - lift); put('dogUpper', k * 4 + i, M(f, u, h)); put('dogLower', k * 4 + i, M(f2, u2, knee)) }
+}

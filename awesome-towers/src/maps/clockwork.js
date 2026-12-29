@@ -6,7 +6,7 @@ m.blurb = 'Three tiers, sliding bridges, and something climbing outside.'
 m.bounds = { min: [-26, -14, -26], max: [26, 24, 26] }
 m.killY = -14
 m.core = [-2, 16, 16]; m.heroSpawn = [-2, 16.1, 21.5]; m.heroYaw = 0
-m.du = 48; m.duGrow = 2; m.scrap = 480
+m.du = 96; m.duGrow = 5; m.scrap = 720
 // tier 1
 m.box([-24, -2, -24, 24, 0, 24], 'cobble')
 m.ramp([-24, 0, 4, -18, 8, 20], 'z', -1, 'brass')

@@ -1,0 +1,33 @@
+// Cuts loops out of the CMU motion captures and moves them onto the game's skeleton, facing +z, travel removed and its speed noted.
+// Rotations are world-space turns away from the resting pose. Usage: node scripts/assets/build-motion.js
+import fs from 'node:fs'
+import path from 'node:path'
+import zlib from 'node:zlib'
+import { between, qmul, qnorm, qrot, readBvh } from './bvh.js'
+const ROOT = path.resolve(import.meta.dirname, '../..'), raw = zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'public/assets/people/a.bin'))), J = JSON.parse(raw.subarray(4, 4 + raw.readUInt32LE(0))).joints
+export const BONES = ['root', 'spine05', 'spine04', 'spine03', 'spine02', 'spine01', 'neck01', 'neck02', 'neck03', 'head', 'clavicle.L', 'upperarm01.L', 'lowerarm01.L', 'wrist.L', 'clavicle.R', 'upperarm01.R', 'lowerarm01.R', 'wrist.R', 'upperleg01.L', 'lowerleg01.L', 'foot.L', 'upperleg01.R', 'lowerleg01.R', 'foot.R']
+const D = (a, b) => [J[b][0] - J[a][0], J[b][1] - J[a][1], J[b][2] - J[a][2]]
+const arm = (s, S) => ({ [`upperarm01.${s}`]: [`${S}Arm`, D(`upperarm01.${s}`, `lowerarm01.${s}`), `${S}ForeArm`], [`lowerarm01.${s}`]: [`${S}ForeArm`, D(`lowerarm01.${s}`, `wrist.${s}`), `${S}Hand`], [`wrist.${s}`]: [`${S}Hand`, D(`lowerarm01.${s}`, `wrist.${s}`), `${S}Hand`] })
+const leg = (s, S) => ({ [`upperleg01.${s}`]: [`${S}UpLeg`, D(`upperleg01.${s}`, `lowerleg01.${s}`), `${S}Leg`], [`lowerleg01.${s}`]: [`${S}Leg`, D(`lowerleg01.${s}`, `foot.${s}`), `${S}Foot`], [`foot.${s}`]: [`${S}Foot`] })
+const MAP = { root: ['Hips'], spine05: ['Hips', null, null, 'LowerBack'], spine04: ['LowerBack'], spine03: ['Spine'], spine02: ['Spine1'], spine01: ['Spine1'], neck01: ['Spine1', null, null, 'Neck'], neck02: ['Neck'], neck03: ['Neck1'], head: ['Head'], 'clavicle.L': ['LeftShoulder'], 'clavicle.R': ['RightShoulder'], ...arm('L', 'Left'), ...arm('R', 'Right'), ...leg('L', 'Left'), ...leg('R', 'Right') }
+const qy = (a) => [0, Math.sin(a / 2), 0, Math.cos(a / 2)], tLeg = Math.hypot(...D('upperleg01.L', 'lowerleg01.L')) + Math.hypot(...D('lowerleg01.L', 'foot.L'))
+// name: file, first and last frame to search, shortest and longest loop in seconds; go: a travelling loop
+const CLIPS = {
+  walk: ['35_01', 20, 350, 0.9, 1.3, 1], run: ['35_22', 10, 165, 0.6, 0.9, 1], sneak: ['136_09', 420, 1120, 1, 1.9, 1], alert: ['77_14', 380, 980, 0.9, 1.6, 1], crawl: ['133_01', 560, 900, 0.9, 2.4, 1],
+  idle: ['40_10', 60, 640, 3.2, 4.6], idle2: ['40_10', 2000, 6100, 4, 6], smoke: ['80_25', 330, 1000, 3, 5], work: ['80_28', 260, 1150, 3, 6], wary: ['77_01', 640, 1080, 2, 3.4], sit: ['13_04', 480, 940, 2.4, 3.6], sit2: ['14_30', 330, 600, 1.4, 2.2], ground: ['82_05', 250, 2200, 4, 6], duck: ['139_09', 700, 860, 0.8, 1.3],
+}
+const out = { bones: BONES, fps: 30, clips: {} }, enc = (a, k) => Buffer.from(Int16Array.from(a, (v) => Math.round(Math.max(-1, Math.min(1, v / k)) * 32767)).buffer).toString('base64'), files = {}
+for (const [name, [file, f0, f1, lo, hi, go]] of Object.entries(CLIPS)) {
+  const b = (files[file] ??= readBvh(path.join(ROOT, `assets-src/mocap/${file}.bvh`))), I = b.idx, F = b.frames, S = tLeg / (Math.hypot(...b.joints[I.LeftLeg].off) + Math.hypot(...b.joints[I.LeftFoot].off)), end = Math.min(f1, F.length - 1), keys = ['LeftFoot', 'RightFoot', 'LeftLeg', 'RightLeg', 'LeftHand', 'RightHand', 'Head', 'LeftForeArm', 'RightForeArm'].map((k) => I[k])
+  const face = (f) => { const p = F[f].p; return Math.atan2(-(p[I.LeftUpLeg][2] - p[I.RightUpLeg][2]), p[I.LeftUpLeg][0] - p[I.RightUpLeg][0]) }, rel = (f, y) => { const p = F[f].p, h = p[I.Hips], Q = qy(-y); return keys.map((k) => qrot(Q, [p[k][0] - h[0], p[k][1], p[k][2] - h[2]])) }
+  // best seam: the pair of frames whose poses, and motions, agree most
+  let best = [1e9]; const dir = (a, z) => (go ? Math.atan2(F[z].p[I.Hips][0] - F[a].p[I.Hips][0], F[z].p[I.Hips][2] - F[a].p[I.Hips][2]) : face(a)), T = (s) => Math.round(s / b.dt); for (let a = f0; a < end - T(lo) - 6; a += 4) { const A = rel(a, face(a)), A2 = rel(a + 5, face(a)); for (let z = a + T(lo); z < Math.min(end - 5, a + T(hi)); z += 3) { const B = rel(z, face(z)), B2 = rel(z + 5, face(z)); let e = 0; for (let k = 0; k < keys.length; k++) for (let c = 0; c < 3; c++) e += (A[k][c] - B[k][c]) ** 2 + 3 * (A2[k][c] - A[k][c] - B2[k][c] + B[k][c]) ** 2; e /= go ? 1 : 1 + (z - a) * 0.002; if (e < best[0]) best = [e, a, z] } }
+  const [err, a, z] = best, n = Math.round(((z - a) * b.dt) * 30), yaw = dir(a, z), H0 = F[a].p[I.Hips], H1 = F[z].p[I.Hips], dy = face(z) - face(a), fr = [], X = Math.min(Math.round(n * 0.3), 14), at = (f) => { const f2 = Math.min(F.length - 1, Math.max(0, f)); return F[f2] }
+  const conv = (f, u) => { const P = at(f), y = yaw + (go ? 0 : Math.atan2(Math.sin(dy), Math.cos(dy)) * u), Y = qy(-y), q = []; for (const nme of BONES) { const [src, d, next, mix] = MAP[nme]; let r = P.q[I[src]]; if (mix) { const m = P.q[I[mix]], s = r[0] * m[0] + r[1] * m[1] + r[2] * m[2] + r[3] * m[3] < 0 ? -1 : 1; r = qnorm(r.map((v, i) => v + m[i] * s)) } if (d) r = qmul(r, between(d, b.joints[I[next]].off)); q.push(...qnorm(qmul(Y, r))) } const h = P.p[I.Hips], c = [H0[0] + (H1[0] - H0[0]) * u, H0[2] + (H1[2] - H0[2]) * u]; return { q, root: qrot(Y, [(h[0] - c[0]) * S, h[1] * S, (h[2] - c[1]) * S]) } }
+  for (let i = 0; i < n; i++) { const u = i / n; fr.push(conv(Math.round(a + u * (z - a)), u)) }
+  // the last frames ease into what came before the first, so the loop has no seam
+  for (let i = n - X; i < n; i++) { const t = (i - (n - X)) / X, k = t * t * (3 - 2 * t), u = i / n, G = conv(Math.round(a - (1 - u) * (z - a)), u - 1), A = fr[i]; if (a - (1 - u) * (z - a) < 0) continue; for (let j = 0; j < BONES.length; j++) { let s = 0; for (let c = 0; c < 4; c++) s += A.q[j * 4 + c] * G.q[j * 4 + c]; const m = [0, 1, 2, 3].map((c) => A.q[j * 4 + c] * (1 - k) + G.q[j * 4 + c] * (s < 0 ? -k : k)); qnorm(m).forEach((v, c) => (A.q[j * 4 + c] = v)) } A.root = A.root.map((v, c) => v * (1 - k) + G.root[c] * k) }
+  for (let i = 1; i < n; i++) for (let j = 0; j < BONES.length; j++) { let s = 0; for (let c = 0; c < 4; c++) s += fr[i].q[j * 4 + c] * fr[i - 1].q[j * 4 + c]; if (s < 0) for (let c = 0; c < 4; c++) fr[i].q[j * 4 + c] *= -1 }
+  const speed = go ? (Math.hypot(H1[0] - H0[0], H1[2] - H0[2]) * S) / (n / 30) : 0; out.clips[name] = { n, speed: +speed.toFixed(3), q: enc(fr.flatMap((f) => f.q), 1), root: enc(fr.flatMap((f) => f.root), 4) }; console.log(name.padEnd(7), file, a, z, `${(n / 30).toFixed(2)}s seam ${err.toFixed(1)} speed ${speed.toFixed(2)} hip ${fr[0].root[1].toFixed(2)}`)
+}
+const buf = zlib.gzipSync(JSON.stringify(out), { level: 9 }); fs.writeFileSync(path.join(ROOT, 'public/assets/people/motion.bin'), buf); console.log((buf.length / 1e3).toFixed(0), 'KB')

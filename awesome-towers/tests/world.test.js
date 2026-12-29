@@ -100,4 +100,14 @@ describe('simulation', () => {
     run(w, 6); h.latch = { id: b.id }; run(w, 0.1); const at = b.pos, yaw = Math.atan2(-(at[0] - h.pos[0]), -(at[2] - h.pos[2]))
     run(w, 4, { mx: 0, mz: 0, yaw, pitch: 0, fireH: true, fireP: true }); expect(core.hp).toBeLessThan(1150 - 200)
   })
+  it.each(['gate', 'cistern', 'clockwork'])('%s has room for 25 towers at once, and more every wave', (map) => {
+    const w = world({ map }), first = w.duMax; expect(first / 3).toBeGreaterThanOrEqual(25)
+    w.wave = 5; expect(w.duMax).toBeGreaterThan(first)
+  })
+  it('later waves are bigger but no longer, and still bring one boss', () => {
+    const w = world({ map: 'clockwork' }), i = w.map.waves.length - 1, raw = w.map.waves[i], big = w.waveDef(i)
+    expect(w.waveDef(0)).toEqual(w.map.waves[0].map(([t, n, s, a = 0, g = 1]) => [t, n, s, a, g]))
+    expect(big.find((x) => x[0] === 'colossus')[1]).toBe(1)
+    big.forEach(([type, n, , , gap], k) => { if (type !== 'colossus') { expect(n).toBeGreaterThan(raw[k][1]); expect(n * gap).toBeCloseTo(raw[k][1] * (raw[k][4] ?? 1)) } })
+  })
 })

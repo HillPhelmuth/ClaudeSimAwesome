@@ -1,0 +1,3 @@
+// Lays baked pictures side by side for a look. Usage: node tools/sheet.cjs out.png width a.webp b.webp ...
+const sharp = require('sharp')
+;(async () => { const [out, w, ...f] = process.argv.slice(2), W = +w, L = []; let x = 0, h = 0; for (const n of f) { const b = await sharp(n).flip().flatten({ background: '#8fa3b8' }).resize({ width: W }).png().toBuffer(), m = await sharp(b).metadata(); L.push({ input: b, left: x, top: 0 }); x += W + 6; h = Math.max(h, m.height) } await sharp({ create: { width: x, height: h, channels: 3, background: '#222' } }).composite(L).png().toFile(out) })()

@@ -1,0 +1,15 @@
+import { expect, test } from 'vitest'
+import { SOUNDS, utter } from '../src/audio/synth.js'
+import { Echo } from '../src/audio/echo.js'
+import { amp } from '../src/audio/audio.js'
+import { crack, delay, drowned, loss, report, LOUD } from '../src/sim/hearing.js'
+import { RIFLES } from '../src/sim/arms.js'
+
+test('every sound is clean: no gaps in the numbers, full use of the range, no click at the end', () => { for (const k of ['gun_kestrel', 'can_kestrel', 'sub_hush', 'crack0', 'far0', 'steel0', 'glass0', 'flesh0', 'step_gravel0', 'magin', 'heart', 'bird2', 'whistle']) { const a = SOUNDS[k](); let p = 0; for (const v of a) { expect(Number.isFinite(v)).toBe(true); p = Math.max(p, Math.abs(v)) } expect(p).toBeGreaterThan(0.9); expect(p).toBeLessThanOrEqual(1); expect(Math.abs(a.at(-1))).toBeLessThan(0.12) } expect(utter('Contact, north ridge!', 2).length).toBeGreaterThan(20000) })
+test('a suppressor and a slow bullet each take a lot off the report', () => { const L = RIFLES.drover.loads, R = RIFLES.drover; expect(report(R, L.match, false)).toBe(LOUD.rifle); expect(report(R, L.match, false) - report(R, L.match, true)).toBeGreaterThan(25); expect(report(R, L.match, true) - report(R, L.sub, true)).toBeGreaterThan(12) })
+test('the crack comes before the report and from beside the path, never behind the muzzle', () => { const c = 340, path = Array.from({ length: 60 }, (_, i) => ({ p: [i * 10, 0, 0], t: (i * 10) / 800, mach: 2.3 })), k = crack(path, [500, 0, 20], c); expect(k.t).toBeLessThan(Math.hypot(500, 20) / c); expect(k.p[0]).toBeGreaterThan(380); expect(k.p[0]).toBeLessThan(500); expect(crack(path, [-80, 0, 5], c)).toBeNull(); expect(crack(path.map((q) => ({ ...q, mach: 0.9 })), [500, 0, 20], c)).toBeNull() })
+test('sound needs its time, and hills and distance wear it down', () => { const flat = { T: { canopy: () => 0, sees: () => true }, air: { c: 340 }, near: (a, b, k, f) => f() }, hill = { ...flat, T: { canopy: () => 0, sees: () => false } }; expect(delay(flat, [0, 0, 0], [680, 0, 0])).toBeCloseTo(2, 5); expect(loss(flat, [0, 0, 0], [100, 0, 0])).toBeCloseTo(40.55, 1); expect(loss(hill, [0, 0, 0], [100, 0, 0]) - loss(flat, [0, 0, 0], [100, 0, 0])).toBeCloseTo(13, 5); expect(amp(60)).toBeLessThan(amp(80)) })
+test('thunder covers a crack only while it rolls', () => { const w = { air: { c: 340 }, noises: [{ p: [0, 500, 1000], db: 180, dur: 4, t: 0, low: true }] }, d = Math.hypot(500, 1000) / 340; expect(drowned(w, [0, 0, 0], 1)).toBe(0); expect(drowned(w, [0, 0, 0], d + 0.5)).toBeGreaterThan(9); expect(drowned(w, [0, 0, 0], d + 5)).toBe(0) })
+test('a wall answers after the way there and back', () => {
+  // flat floor with a cliff along x = 600 facing west
+  const T = { half: 900, rock: 1, wood: 2, normal: (x, z, n) => { const s = Math.abs(x - 600) < 40; n[0] = s ? -0.96 : 0; n[1] = s ? 0.28 : 1; n[2] = 0; return n }, map: () => 1, canopy: () => 0, height: () => 0, sees: () => true }, e = new Echo(T, 20), P = e.paths([0, 2, 0], [0, 2, 0], 340); expect(P.length).toBeGreaterThan(0); expect(P[0].delay).toBeGreaterThan(3.2); expect(P[0].delay).toBeLessThan(3.9); expect(P[0].gain).toBeLessThan(0.05) })

@@ -1,6 +1,6 @@
 # Claude 5.6 Opus Games
 
-Seven games that run in the browser, and one website to play them from.
+Eight games that run in the browser, and one website to play them from.
 
 | Game | Genre | What you do |
 |---|---|---|
@@ -8,6 +8,7 @@ Seven games that run in the browser, and one website to play them from.
 | [The Long Count](./awesome-boxing) | Sports | Fight one heavyweight night from the ring walks to the scorecards, and work your own corner between rounds. |
 | [Coldfront](./awesome-rts) | Strategy | Lead one of three very different armies through a long winter, in lessons, skirmishes, raids and a survival mode. |
 | [Cinder Psalm](./awesome-shooter) | Shooter | Dash, hook and kick through five levels of gothic machine-hell, with no reloading and no cover. |
+| [Cold Bore](./awesome-sniper) | Sniper | Learn the rifle on the range, then take five contracts in an alpine valley: measure, read the wind, hide the shot and get out. |
 | [Awesome Snowboard](./awesome-snowboard) | Sports | Ride an open 8 x 8 km mountain: pistes, backcountry, a terrain park and village streets. |
 | [Awesome Fighter](./awesome-fighter) | Fighting | Pick one of six fighters for the arcade ladder, two-player matches or a detailed training room. |
 | [Hollowspire](./awesome-towers) | Tower Defense | Build and fuse towers without a timer, then fight beside them across three maps. |
