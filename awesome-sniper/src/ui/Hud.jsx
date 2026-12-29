@@ -27,7 +27,7 @@ export default function Hud({ game, panel, quiet }) {
     const cv = E.compass, seen = hud && !optic && !fly && !g.over && panel !== 'map'; show(cv, seen); if (seen) strip(cv, S.yaw, g, w)
     // spoken words
     const now = w.t, L = g.lines.filter((l) => now - l.t < 3.2 + l.text.length * 0.06).slice(-4), sig = L.map((l) => l.id).join(); if (E.said._s !== sig) { E.said._s = sig; E.said.replaceChildren(...L.map((l) => { const p = document.createElement('p'); p.className = `${l.who ?? 'own'}${l.urgent ? ' urgent' : ''}`; p.textContent = l.text; return p })) }
-    const les = lessonOf(g); if (les?.i !== E.les) { E.les = les?.i; setLesson(les) }
+    const les = lessonOf(g); if (les?.text !== E.les) { E.les = les?.text; setLesson(les) }
   }) }, [game, panel])
   return (
     <div className="hud" ref={root} data-quiet={quiet || undefined}>

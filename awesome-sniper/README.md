@@ -33,8 +33,9 @@ Everything can be changed under Settings.
 
 ## Shooting
 
-- **Start on the range.** It teaches zeroing, measuring with the reticle, wind and heat shimmer, and firing under a noise.
+- **Start on the range.** It teaches focus, zeroing, measuring with the reticle, leading a walking man, wind, and firing under a noise. Pale steel men stand still; the orange ones walk, run or pop up. All of them fall when hit and get up again.
 - **Nothing on the screen measures for you.** Use the reticle (it is true at every power) or the laser, which rain, fog and leaves can fool.
+- **Focus on the distance you shoot at** (4 and the wheel). A wrong setting blurs the target. The blur is about three times that of a real scope, so that it shows on a screen.
 - **Dial or hold.** The data card gives the elevation for your cartridge in today's air. The wind is yours to judge: grass, trees, smoke, and the way the shimmer drifts at the distance you focus on.
 - **Lie down, use the bipod, let your heart slow.** Then breathe out and fire. Holding your breath helps for a few seconds and hurts after that.
 - **Hide the shot.** The crack and the report travel at the speed of sound. A shot is masked only if thunder, mortars or a jet reach the enemy's ears at the same time. Count from the flash to the thunder.
@@ -65,7 +66,7 @@ The first five run without a screen. The rest drive installed Chrome and need `n
 
 | Command | What it does |
 |---|---|
-| `npm test` | Flight against published tables, knobs, wind, penetration, sound times, body, dog, saves |
+| `npm test` | Flight against published tables, knobs, wind, penetration, sound times, body, dog, range targets, saves |
 | `npm run validate` | Every hide, target and exit can be reached; every target can be hit from at least three hides |
 | `npm run senses` | Shade, suits, movement, masked shots, and that their guess is no better than their evidence |
 | `npm run beginner` | A clumsy simulated player: a man at 400 m, and contract 1 from start to escape. `N=20` for fewer tries |
